@@ -33,7 +33,7 @@ Copia `.env.example` como `.env` y completa solo los valores disponibles:
 
 | Variable | Uso |
 | --- | --- |
-| `VITE_SITE_URL` | URL canónica del sitio; genera las URLs absolutas del sitemap y la referencia en `robots.txt`. |
+| `VITE_SITE_URL` | URL canónica del sitio; configurada para `https://oraculo-dorado.vercel.app` en producción. Cámbiala si se usa otro dominio. |
 | `VITE_WHATSAPP_NUMBER` | Número internacional con código de país, solo dígitos. Mientras esté vacío, WhatsApp permanece desactivado. |
 | `VITE_CONTACT_EMAIL` | Dirección de recepción. Permite que el formulario prepare el mensaje en la aplicación de correo del visitante. |
 | `VITE_FACEBOOK_URL` / `VITE_INSTAGRAM_URL` | Enlaces sociales; por defecto usan los perfiles proporcionados por el cliente y pueden sobrescribirse. |
@@ -45,6 +45,6 @@ No se inicializan etiquetas de analítica sin un ID válido. Si configuras GA4 d
 
 ## SEO y dominio
 
-Los títulos, descripciones, idioma, canonical, Open Graph y `hreflang` se actualizan por página e idioma. Las rutas públicas comienzan con `/es/` y `/en/`; las rutas españolas anteriores redirigen a su equivalente nuevo. Para generar entradas válidas y absolutas en `dist/sitemap.xml`, configura `VITE_SITE_URL` en `.env` o en el entorno de build. Sin dominio configurado, el sitemap se deja intencionalmente vacío y `robots.txt` no anuncia una URL inventada.
+Los títulos, descripciones, idioma, canonical, Open Graph y `hreflang` se actualizan por página e idioma. Las rutas públicas comienzan con `/es/` y `/en/`; las rutas españolas anteriores redirigen a su equivalente nuevo. `.env.production` configura el dominio confirmado para generar las URLs absolutas de `dist/sitemap.xml` y la referencia correspondiente en `robots.txt`. Sobrescribe `VITE_SITE_URL` en el entorno de build si cambia el dominio.
 
 Los enlaces de Facebook e Instagram suministrados por el cliente ya están conectados; las variables `VITE_FACEBOOK_URL` y `VITE_INSTAGRAM_URL` permiten reemplazarlos si cambia la configuración.
