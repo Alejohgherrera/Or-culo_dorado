@@ -45,6 +45,6 @@ No se inicializan etiquetas de analítica sin un ID válido. Si configuras GA4 d
 
 ## SEO y dominio
 
-Los títulos, descripciones, idioma, canonical, Open Graph y `hreflang` se actualizan por página e idioma. Las rutas públicas comienzan con `/es/` y `/en/`; las rutas españolas anteriores redirigen a su equivalente nuevo. `.env.production` configura el dominio confirmado para generar las URLs absolutas de `dist/sitemap.xml` y la referencia correspondiente en `robots.txt`. Sobrescribe `VITE_SITE_URL` en el entorno de build si cambia el dominio.
+Los títulos, descripciones, idioma, canonical, Open Graph y `hreflang` se actualizan por página e idioma. Las rutas públicas comienzan con `/es/` y `/en/`; las rutas españolas anteriores redirigen a su equivalente nuevo. `.env.production` configura el dominio confirmado para generar las URLs absolutas de `dist/sitemap.xml` y la referencia correspondiente en `robots.txt`. `vercel.json` ejecuta el build completo y configura el fallback de rutas de la SPA. Sobrescribe `VITE_SITE_URL` en el entorno de build si cambia el dominio.
 
 Los enlaces de Facebook e Instagram suministrados por el cliente ya están conectados; las variables `VITE_FACEBOOK_URL` y `VITE_INSTAGRAM_URL` permiten reemplazarlos si cambia la configuración.
