@@ -32,34 +32,64 @@ const en = {
   },
   seo: {
     home: {
-      title: 'El Oráculo Dorado | Spiritual guidance and tarot',
+      title: 'Tarot & Spiritual Guidance in Houston, TX | El Oráculo Dorado',
       description:
-        'A space for spiritual guidance, tarot and personal harmony. Explore your path with calm and clarity.',
+        'Explore tarot, spiritual readings and personal reflection. If you are in Houston, confirm format and availability; no physical address is published.',
     },
     about: {
-      title: 'About | El Oráculo Dorado',
+      title: 'Our Approach | El Oráculo Dorado',
       description:
         'Discover the vision of El Oráculo Dorado: a space for listening, reflection and spiritual guidance.',
     },
     services: {
-      title: 'Services | El Oráculo Dorado',
+      title: 'Tarot & Spiritual Guidance Services in Houston',
       description:
-        'Explore spiritual and tarot readings, energy cleansing and other traditional guidance practices.',
+        'Explore tarot readings, spiritual guidance, energy cleansing and traditional practices. Ask about availability and format in Houston, TX.',
     },
     faq: {
-      title: 'FAQ | El Oráculo Dorado',
+      title: 'Tarot and Consultation FAQs | El Oráculo Dorado',
       description:
         'Find answers about consultations, tarot and the guidance offered by El Oráculo Dorado.',
     },
     contact: {
-      title: 'Contact | El Oráculo Dorado',
+      title: 'Contact | Tarot & Spiritual Guidance in Houston',
       description:
-        'Contact El Oráculo Dorado to learn more about our spiritual guidance services.',
+        'Contact El Oráculo Dorado to ask about tarot and spiritual guidance. Confirm format and availability for Houston, TX.',
     },
     privacy: {
       title: 'Privacy | El Oráculo Dorado',
       description:
         'Learn what information is used when visiting El Oráculo Dorado and how the contact form works.',
+    },
+    spiritual: {
+      title: 'Spiritual Guidance in Houston, TX | El Oráculo Dorado',
+      description:
+        'Learn about a reflective space for exploring personal questions. Ask about the format and availability of spiritual guidance in Houston.',
+    },
+    tarot: {
+      title: 'Tarot Reading in Houston, TX | El Oráculo Dorado',
+      description:
+        'A symbolic tarot reading to explore questions and perspectives. Confirm availability and format in Houston; no predictions or outcomes are guaranteed.',
+    },
+    sweetening: {
+      title: 'Traditional Sweetening Rituals in Houston | El Oráculo Dorado',
+      description:
+        'Learn about traditional sweetening rituals as personal reflection and self-care, without promises or control over another person.',
+    },
+    love: {
+      title: 'Traditional Love Rituals in Houston | El Oráculo Dorado',
+      description:
+        'Explore traditional love rituals as personal reflection. They do not promise changes or interfere with another person’s choices.',
+    },
+    cleansing: {
+      title: 'Energy Cleansing in Houston, TX | El Oráculo Dorado',
+      description:
+        'Information about symbolic energy cleansing and personal wellbeing. Ask about Houston availability; it does not replace professional care.',
+    },
+    harmony: {
+      title: 'Spiritual Harmony in Houston | El Oráculo Dorado',
+      description:
+        'Explore reflective practices for personal calm and balance. Confirm format and availability in Houston; no supernatural outcomes are promised.',
     },
   },
   home: {
@@ -88,35 +118,67 @@ const en = {
   },
   tarotDraw: {
     eyebrow: 'A moment for you',
-    title: 'Reveal a card and make room for reflection',
+    title: 'Choose a tarot card for reflection',
     description:
-      'Pause and discover a symbol from our collection, together with a question to explore. The selection is random and does not offer predictions.',
-    instruction: 'Your card and reflection will appear here.',
-    revealButton: 'Reveal my card',
-    reselectButton: 'Choose another card',
+      'Take a symbolic pause to explore the cards. If you are looking for a tarot reading in Houston, TX, contact us to confirm format and availability; no physical address is listed.',
+    instruction: 'Focus on what you would like to explore and choose one of the three cards.',
+    reselectButton: 'Choose again',
+    discoverInterpretation: 'Discover interpretation',
+    reflectionLabel: 'Your reflection',
+    chooseCard: 'Choose your card',
+    selectedCard: 'Selected card',
+    selectedMarker: 'Selected',
+    imagePending: 'Illustration not available yet.',
     disclaimer:
-      'A symbolic spiritual entertainment experience; not a prediction, diagnosis or guarantee about the future.',
+      'A symbolic spiritual entertainment experience; not a prediction, diagnosis or guarantee about the future. Illustrations presented by El Oráculo Dorado; some are AI-generated and are not original Rider-Waite-Smith reproductions.',
     cards: {
       star: {
         name: 'The Star',
-        theme: 'Hope · renewal',
-        reflection:
+        romanNumeral: 'XVII',
+        imageAlt: 'Digital reinterpretation of The Star, card XVII.',
+        interpretation:
           'The Star is often associated with pausing, trust and the possibility of regaining perspective after a demanding moment.',
-        question: 'What small gesture could help you care for yourself today?',
+        reflection: 'What small gesture could help you care for yourself today?',
       },
-      temperance: {
-        name: 'Temperance',
-        theme: 'Balance · patience',
-        reflection:
-          'Temperance invites you to notice how your needs and boundaries can coexist, without expecting everything to resolve at once.',
-        question: 'What could you adjust to feel more balanced this week?',
+      highPriestess: {
+        name: 'The High Priestess',
+        romanNumeral: 'II',
+        imageAlt: 'Digital reinterpretation of The High Priestess, card II.',
+        interpretation:
+          'The High Priestess is associated with quiet observation, intuition and what you may understand when you give yourself time to listen.',
+        reflection: 'What might you notice if you pause before seeking an outside answer?',
+      },
+      sun: {
+        name: 'The Sun',
+        romanNumeral: 'XIX',
+        imageAlt: 'Digital reinterpretation of The Sun, card XIX.',
+        interpretation:
+          'The Sun symbolically represents vitality, clarity and the chance to recognize what gives you energy in the present.',
+        reflection: 'What part of your life deserves your attention and gratitude today?',
       },
       hermit: {
         name: 'The Hermit',
-        theme: 'Pause · introspection',
-        reflection:
+        romanNumeral: 'IX',
+        imageAlt: 'Digital reinterpretation of The Hermit, card IX.',
+        interpretation:
           'The Hermit represents a moment to quiet outside noise and listen closely to your own perspective.',
-        question: 'What do you notice when you give yourself a moment of quiet?',
+        reflection: 'What do you notice when you give yourself a moment of quiet?',
+      },
+      temperance: {
+        name: 'Temperance',
+        romanNumeral: 'XIV',
+        imageAlt: 'Digital reinterpretation of Temperance, card XIV.',
+        interpretation:
+          'Temperance invites you to notice how your needs and boundaries can coexist, without expecting everything to resolve at once.',
+        reflection: 'What could you adjust to feel more balanced this week?',
+      },
+      empress: {
+        name: 'The Empress',
+        romanNumeral: 'III',
+        imageAlt: 'Illustration of The Empress, card III.',
+        interpretation:
+          'The Empress is symbolically connected with care, creativity and the conditions that help something meaningful grow.',
+        reflection: 'What project or relationship would you like to nurture with more intention?',
       },
     },
   },
@@ -191,7 +253,10 @@ const en = {
     eyebrow: 'Spaces for guidance',
     title: 'Our services',
     intro:
-      'Explore the practices available and freely choose what best connects with your present needs.',
+      'Explore spiritual readings, tarot and symbolic practices. If you are in Houston, confirm format and availability before booking; no physical address is listed on this site.',
+    catalogTitle: 'Explore each service',
+    catalogDescription:
+      'Read what each practice involves, its boundaries and how to ask for details before deciding.',
     items: {
       spiritual: {
         title: 'Spiritual readings',
@@ -229,6 +294,137 @@ const en = {
     closingTitle: 'Not sure what to choose?',
     closingDescription:
       'Get in touch and we will explain each option clearly, so you can decide without pressure.',
+    relatedTitle: 'Explore related services',
+    relatedDescription:
+      'Compare other guidance options and freely choose what best fits the questions you want to explore.',
+  },
+  serviceDetails: {
+    spiritual: {
+      intro:
+        'A space for conversation and introspection to consider your concerns from a reflective perspective. If you are seeking spiritual guidance in Houston, ask about the format and availability before booking.',
+      sections: [
+        {
+          title: 'What you can explore',
+          body: 'A reading can help you put your concerns into words and consider different perspectives on your present situation.',
+          points: ['Identify the question you want to explore', 'Recognize your needs and boundaries', 'Choose your own next steps'],
+        },
+        {
+          title: 'How to prepare',
+          body: 'You do not need to arrive with a defined answer. An open question and a little time to reflect can be a useful starting point.',
+          points: ['Focus on your own experience and choices', 'Share only what you feel comfortable sharing'],
+        },
+      ],
+      expectationsTitle: 'A reflective approach',
+      expectations:
+        'Spiritual guidance offers no certainty and does not replace medical, psychological, legal or financial support. Ask about Houston availability and format; no physical address is published.',
+      localNote:
+        'For spiritual guidance in Houston, contact us to confirm availability and format. No physical location is advertised.',
+    },
+    tarot: {
+      intro:
+        'A tarot reading can be a starting point for exploring a question through symbols and interpretation. Ask about availability and format if you are looking for tarot in Houston, TX.',
+      sections: [
+        {
+          title: 'Tarot as a symbolic tool',
+          body: 'Cards do not determine what will happen. A reading offers themes to discuss, observe and relate to your own experience.',
+          points: ['Choose a concern that depends on you', 'Notice the associations the symbols bring up', 'Keep the freedom to accept or set aside an idea'],
+        },
+        {
+          title: 'Preparing a question',
+          body: 'Open questions can support reflection better than seeking an absolute answer about the future or another person.',
+          points: ['Ask what you can understand or decide', 'Avoid sharing unnecessary sensitive information'],
+        },
+      ],
+      expectationsTitle: 'No guaranteed predictions',
+      expectations:
+        'Tarot is presented as symbolic reflection, not certainty, diagnosis or professional advice. Confirm Houston availability and format by contacting us; no physical address is published.',
+      localNote:
+        'For a tarot reading in Houston, TX, contact us to confirm availability and format before booking.',
+    },
+    sweetening: {
+      intro:
+        'Traditional sweetening rituals are presented as symbolic practices connected with personal intention and self-care. Ask about availability in Houston before booking.',
+      sections: [
+        {
+          title: 'An intention centered on you',
+          body: 'The conversation focuses on what you want to cultivate in your own life, without claiming that a ritual can change someone else’s feelings or decisions.',
+          points: ['Clarify what personal area you want to focus on', 'Consider everyday actions that support your intention', 'Always respect other people’s boundaries'],
+        },
+        {
+          title: 'Tradition and expectations',
+          body: 'Practices vary by tradition and practitioner. Before proceeding, ask what is included and decide whether you are comfortable with it.',
+          points: ['Ask for a clear explanation of the practice', 'Do not accept promises of guaranteed results'],
+        },
+      ],
+      expectationsTitle: 'Respect and autonomy',
+      expectations:
+        'No outcomes are guaranteed, and no practice is offered to control another person. Confirm Houston availability and format by contacting us; no physical location is listed.',
+      localNote:
+        'If you are looking for traditional sweetening rituals in Houston, contact us to confirm availability and format; no studio address is listed.',
+    },
+    love: {
+      intro:
+        'Traditional love rituals are approached as symbolic practices for personal reflection, without promises of reconciliation or influence over another person’s will.',
+      sections: [
+        {
+          title: 'A practice with clear boundaries',
+          body: 'Guidance can open a conversation about your needs, expectations and ways to care for relationships with mutual respect.',
+          points: ['Reflect on what you need in a relationship', 'Prioritize communication and consent', 'Respect each person’s autonomy'],
+        },
+        {
+          title: 'Before booking',
+          body: 'Ask about the practice’s approach and what to expect. The decision to participate is always yours.',
+          points: ['Be cautious of guarantees about someone else’s feelings', 'Do not share private information about others'],
+        },
+      ],
+      expectationsTitle: 'No promises about other people',
+      expectations:
+        'No ritual guarantees an outcome or ensures a change in a relationship. Ask about Houston availability and format by contacting us; no physical address is published.',
+      localNote:
+        'Contact us to ask whether traditional love rituals are available in Houston. No physical location is advertised.',
+    },
+    cleansing: {
+      intro:
+        'Energy cleansing is described as a symbolic ritual for renewal and personal pause. If you are looking for energy cleansing in Houston, ask about format and availability first.',
+      sections: [
+        {
+          title: 'A moment to renew your intention',
+          body: 'The practice can offer space to mark a transition and consider which habits or boundaries you want to care for going forward.',
+          points: ['Define the personal change you want to reflect on', 'Choose safe actions that respect your boundaries', 'Treat the experience as reflection, not certainty'],
+        },
+        {
+          title: 'Safety and wellbeing',
+          body: 'Do not ingest substances or perform actions that may cause harm. You can ask about each step before agreeing to any practice.',
+          points: ['Request an explanation beforehand', 'Stop if anything makes you uncomfortable'],
+        },
+      ],
+      expectationsTitle: 'A symbolic complement',
+      expectations:
+        'Energy cleansing does not diagnose or treat health conditions and does not replace professional care. Confirm Houston availability and format; no physical location is listed.',
+      localNote:
+        'Energy cleansing availability and format in Houston are confirmed by contacting us; no service address is published.',
+    },
+    harmony: {
+      intro:
+        'Spiritual harmony brings together reflective practices intended to nurture a personal sense of calm and balance, without promising supernatural effects.',
+      sections: [
+        {
+          title: 'Notice your own balance',
+          body: 'The process invites you to notice which routines, spaces and relationships help you feel present, and which you might want to reconsider.',
+          points: ['Recognize what helps you feel calm', 'Choose one small change within your control', 'Review your needs without judgment'],
+        },
+        {
+          title: 'A process at your pace',
+          body: 'You can ask how the practice works and freely decide whether it makes sense for you. You do not need to accept an interpretation as absolute truth.',
+          points: ['Share only what you want to discuss', 'Keep your personal choices and boundaries'],
+        },
+      ],
+      expectationsTitle: 'Calm without guarantees',
+      expectations:
+        'Spiritual harmony is a symbolic practice and does not replace professional services. Ask about Houston availability and format; no physical address is published.',
+      localNote:
+        'For spiritual harmony in Houston, confirm availability and format before booking. No physical location is advertised.',
+    },
   },
   faq: {
     eyebrow: 'A little clarity',
@@ -260,6 +456,11 @@ const en = {
         question: 'How can I find out about pricing and availability?',
         answer:
           'Contact us through the available channels to ask for current details. We do not publish prices or availability until confirmed with you.',
+      },
+      {
+        question: 'Can I enquire from Houston, Texas?',
+        answer:
+          'Contact us to confirm availability in your area and the service format. This site does not publish an in-person address.',
       },
       {
         question: 'Is my information kept private?',

@@ -27,7 +27,7 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ serviceKey, index }: ServiceCardProps) {
-  const { t, pathFor } = useLocale();
+  const { t, pathForService } = useLocale();
   const service = t.services.items[serviceKey];
   const Icon = serviceIcons[serviceKey];
 
@@ -39,8 +39,8 @@ export default function ServiceCard({ serviceKey, index }: ServiceCardProps) {
       </div>
       <h3>{service.title}</h3>
       <p>{service.description}</p>
-      <Link className="text-link" to={pathFor('contact')}>
-        {t.shared.consultation}
+      <Link className="text-link" to={pathForService(serviceKey)}>
+        {t.shared.readMore}
         <ArrowUpRight size={15} aria-hidden="true" />
       </Link>
     </article>

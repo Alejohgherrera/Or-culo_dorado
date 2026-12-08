@@ -2,14 +2,15 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import en from './en';
 import es from './es';
-import { getPageKey, routes } from './paths';
-import type { Language, Translation } from './types';
+import { getPageKey, getServiceKey, routes, serviceRoutes } from './paths';
+import type { Language, ServiceKey, Translation } from './types';
 
 interface LocaleContextValue {
   language: Language;
   t: Translation;
   switchLanguage: (language: Language) => void;
   pathFor: (page: keyof typeof routes) => string;
+  pathForService: (service: ServiceKey) => string;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -26,8 +27,14 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       language,
       t: language === 'en' ? en : es,
       pathFor: (page) => routes[page][language],
+      pathForService: (service) => serviceRoutes[service][language],
       switchLanguage: (nextLanguage) => {
-        navigate(routes[getPageKey(location.pathname)][nextLanguage]);
+        const serviceKey = getServiceKey(location.pathname);
+        navigate(
+          serviceKey
+            ? serviceRoutes[serviceKey][nextLanguage]
+            : routes[getPageKey(location.pathname)][nextLanguage],
+        );
       },
     }),
     [language, location.pathname, navigate],

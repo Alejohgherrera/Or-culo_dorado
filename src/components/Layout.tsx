@@ -1,15 +1,22 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { initializeAnalytics } from '../config/analytics';
+import { initializeAnalytics, trackPageView } from '../config/analytics';
 import { useLocale } from '../i18n/LocaleContext';
 import Footer from './Footer';
 import Header from './Header';
 import TarotDraw from './TarotDraw';
 
 function Analytics() {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     initializeAnalytics();
   }, []);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => trackPageView(pathname));
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
 
   return null;
 }

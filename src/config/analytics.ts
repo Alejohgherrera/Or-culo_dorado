@@ -26,7 +26,7 @@ export const initializeAnalytics = () => {
     window.dataLayer = window.dataLayer ?? [];
     window.gtag = (...args: unknown[]) => window.dataLayer?.push(args);
     window.gtag('js', new Date());
-    window.gtag('config', ga4Id);
+    window.gtag('config', ga4Id, { send_page_view: false });
   }
 
   if (/^GTM-[A-Z0-9]+$/i.test(gtmId)) {
@@ -51,7 +51,27 @@ export const initializeAnalytics = () => {
       'https://connect.facebook.net/en_US/fbevents.js',
     );
     window.fbq('init', metaPixelId);
-    window.fbq('track', 'PageView');
+  }
+};
+
+export const trackPageView = (pathname: string) => {
+  const { ga4Id, gtmId, metaPixelId } = analyticsConfig;
+  const pageData = {
+    page_path: pathname,
+    page_location: window.location.href,
+    page_title: document.title,
+  };
+
+  if (/^G-[A-Z0-9]+$/i.test(ga4Id) && !/^GTM-[A-Z0-9]+$/i.test(gtmId)) {
+    window.gtag?.('event', 'page_view', pageData);
+  }
+
+  if (/^GTM-[A-Z0-9]+$/i.test(gtmId)) {
+    window.dataLayer?.push({ event: 'virtual_page_view', ...pageData });
+  }
+
+  if (/^\d+$/.test(metaPixelId)) {
+    window.fbq?.('track', 'PageView');
   }
 };
 

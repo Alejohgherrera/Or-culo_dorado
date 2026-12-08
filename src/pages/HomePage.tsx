@@ -8,8 +8,9 @@ import ServiceCard from '../components/ServiceCard';
 import { contactConfig, whatsappUrl } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
-import portada from '../logos/Portada.jpeg';
-import logo from '../logos/logo.jpeg';
+import logo from '../assets/webp/brand-mark.webp';
+
+const portada = '/cover.webp';
 
 const serviceKeys: ServiceKey[] = [
   'tarot',

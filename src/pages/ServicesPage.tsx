@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
+import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
@@ -29,6 +30,12 @@ export default function ServicesPage() {
       </section>
       <section className="section">
         <div className="container">
+          <SectionHeading
+            centered
+            description={t.services.catalogDescription}
+            eyebrow={t.services.eyebrow}
+            title={t.services.catalogTitle}
+          />
           <div className="service-grid">
             {serviceKeys.map((key, index) => (
               <ServiceCard index={index} key={key} serviceKey={key} />

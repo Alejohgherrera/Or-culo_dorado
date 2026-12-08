@@ -32,34 +32,64 @@ const es = {
   },
   seo: {
     home: {
-      title: 'El Oráculo Dorado | Orientación espiritual y tarot',
+      title: 'Tarot en español en Houston, TX | El Oráculo Dorado',
       description:
-        'Un espacio de orientación espiritual, tarot y armonización personal. Explora tu camino con calma y claridad.',
+        'Explora el tarot, las lecturas espirituales y la reflexión personal. Si estás en Houston, confirma modalidad y disponibilidad; no publicamos dirección física.',
     },
     about: {
-      title: 'Nosotros | El Oráculo Dorado',
+      title: 'Nuestra filosofía | El Oráculo Dorado',
       description:
         'Conoce la visión de El Oráculo Dorado: un espacio de escucha, reflexión y acompañamiento espiritual.',
     },
     services: {
-      title: 'Servicios | El Oráculo Dorado',
+      title: 'Tarot y orientación espiritual en Houston | Servicios',
       description:
-        'Explora lecturas espirituales y de tarot, limpiezas energéticas y otras prácticas tradicionales de acompañamiento.',
+        'Conoce lecturas de tarot, orientación espiritual, limpiezas energéticas y prácticas tradicionales. Consulta disponibilidad en Houston, TX.',
     },
     faq: {
-      title: 'Preguntas frecuentes | El Oráculo Dorado',
+      title: 'Preguntas sobre tarot y consultas | El Oráculo Dorado',
       description:
         'Resuelve tus dudas sobre las consultas, el tarot y el acompañamiento ofrecido por El Oráculo Dorado.',
     },
     contact: {
-      title: 'Contacto | El Oráculo Dorado',
+      title: 'Contacto | Tarot y orientación espiritual en Houston',
       description:
-        'Ponte en contacto con El Oráculo Dorado para conocer más sobre nuestros servicios de orientación espiritual.',
+        'Contacta a El Oráculo Dorado para conocer las opciones de tarot y orientación espiritual. Consulta modalidad y disponibilidad para Houston, TX.',
     },
     privacy: {
       title: 'Privacidad | El Oráculo Dorado',
       description:
         'Conoce qué información se utiliza al visitar El Oráculo Dorado y cómo funciona el formulario de contacto.',
+    },
+    spiritual: {
+      title: 'Orientación espiritual en Houston, TX | El Oráculo Dorado',
+      description:
+        'Conoce un espacio de orientación espiritual y reflexión para explorar tus preguntas. Consulta modalidad y disponibilidad en Houston, sin promesas ni certezas.',
+    },
+    tarot: {
+      title: 'Lectura de tarot en Houston, TX | El Oráculo Dorado',
+      description:
+        'Una lectura simbólica de tarot para explorar preguntas y perspectivas. Consulta modalidad y disponibilidad en Houston; no ofrece predicciones ni resultados garantizados.',
+    },
+    sweetening: {
+      title: 'Endulzamientos tradicionales en Houston | El Oráculo Dorado',
+      description:
+        'Conoce los endulzamientos tradicionales desde la intención personal y el autocuidado. Sin promesas ni control sobre las decisiones de otras personas.',
+    },
+    love: {
+      title: 'Rituales tradicionales del amor en Houston | El Oráculo Dorado',
+      description:
+        'Explora los rituales del amor como práctica reflexiva y personal. No prometen cambios ni intervienen en las decisiones de otras personas.',
+    },
+    cleansing: {
+      title: 'Limpieza energética en Houston, TX | El Oráculo Dorado',
+      description:
+        'Información sobre limpiezas energéticas con enfoque simbólico y de bienestar personal. Consulta disponibilidad para Houston; no sustituye atención profesional.',
+    },
+    harmony: {
+      title: 'Armonización espiritual en Houston | El Oráculo Dorado',
+      description:
+        'Explora prácticas reflexivas para cultivar calma y equilibrio personal. Consulta modalidad y disponibilidad en Houston, sin promesas sobrenaturales.',
     },
   },
   home: {
@@ -89,35 +119,69 @@ const es = {
   },
   tarotDraw: {
     eyebrow: 'Una experiencia para ti',
-    title: 'Revela una carta, abre un espacio de reflexión',
+    title: 'Elige una carta de tarot para reflexionar',
     description:
-      'Haz una pausa y descubre un símbolo de nuestra colección junto con una pregunta para explorar. La selección es aleatoria y no ofrece predicciones.',
-    instruction: 'Tu carta y su reflexión aparecerán aquí.',
-    revealButton: 'Revelar mi carta',
-    reselectButton: 'Volver a seleccionar',
+      'Haz una pausa simbólica para explorar las cartas. Si buscas una lectura de tarot en Houston, TX, consulta la modalidad y disponibilidad antes de reservar; no publicamos una dirección física.',
+    instruction:
+      'Concéntrate en aquello que deseas explorar y elige una de las tres cartas.',
+    reselectButton: 'Volver a elegir',
+    discoverInterpretation: 'Descubrir interpretación',
+    reflectionLabel: 'Tu reflexión',
+    chooseCard: 'Elige tu carta',
+    selectedCard: 'Carta seleccionada',
+    selectedMarker: 'Seleccionada',
+    imagePending: 'Ilustración no disponible por ahora.',
     disclaimer:
-      'Experiencia simbólica y de entretenimiento espiritual; no es una predicción, diagnóstico ni garantía sobre el futuro.',
+      'Experiencia simbólica y de entretenimiento espiritual; no es una predicción, diagnóstico ni garantía sobre el futuro. Ilustraciones presentadas por El Oráculo Dorado; algunas fueron generadas con IA y no son reproducciones originales Rider-Waite-Smith.',
     cards: {
       star: {
         name: 'La Estrella',
-        theme: 'Esperanza · renovación',
-        reflection:
+        romanNumeral: 'XVII',
+        imageAlt: 'Reinterpretación digital de La Estrella, carta XVII.',
+        interpretation:
           'La Estrella suele asociarse con la pausa, la confianza y la posibilidad de recuperar perspectiva después de un momento exigente.',
-        question: '¿Qué gesto pequeño podría ayudarte a cuidar de ti hoy?',
+        reflection: '¿Qué gesto pequeño podría ayudarte a cuidar de ti hoy?',
       },
-      temperance: {
-        name: 'La Templanza',
-        theme: 'Equilibrio · paciencia',
+      highPriestess: {
+        name: 'La Sacerdotisa',
+        romanNumeral: 'II',
+        imageAlt: 'Reinterpretación digital de La Sacerdotisa, carta II.',
+        interpretation:
+          'La Sacerdotisa se asocia con la observación serena, la intuición y aquello que puedes comprender al darte tiempo para escuchar.',
         reflection:
-          'La Templanza invita a observar cómo conviven tus necesidades y tus límites, sin exigir que todo se resuelva de inmediato.',
-        question: '¿Qué podrías ajustar para sentir más equilibrio esta semana?',
+          '¿Qué podrías notar si haces una pausa antes de buscar una respuesta externa?',
+      },
+      sun: {
+        name: 'El Sol',
+        romanNumeral: 'XIX',
+        imageAlt: 'Reinterpretación digital de El Sol, carta XIX.',
+        interpretation:
+          'El Sol representa simbólicamente la vitalidad, la claridad y la posibilidad de reconocer lo que te aporta energía en el presente.',
+        reflection: '¿Qué aspecto de tu vida merece hoy tu atención y gratitud?',
       },
       hermit: {
         name: 'El Ermitaño',
-        theme: 'Pausa · introspección',
-        reflection:
+        romanNumeral: 'IX',
+        imageAlt: 'Reinterpretación digital de El Ermitaño, carta IX.',
+        interpretation:
           'El Ermitaño representa un momento para bajar el ruido externo y escuchar con atención tu propia perspectiva.',
-        question: '¿Qué notas cuando te das un instante de silencio?',
+        reflection: '¿Qué notas cuando te das un instante de silencio?',
+      },
+      temperance: {
+        name: 'La Templanza',
+        romanNumeral: 'XIV',
+        imageAlt: 'Reinterpretación digital de La Templanza, carta XIV.',
+        interpretation:
+          'La Templanza invita a observar cómo conviven tus necesidades y tus límites, sin exigir que todo se resuelva de inmediato.',
+        reflection: '¿Qué podrías ajustar para sentir más equilibrio esta semana?',
+      },
+      empress: {
+        name: 'La Emperatriz',
+        romanNumeral: 'III',
+        imageAlt: 'Ilustración de La Emperatriz, carta III.',
+        interpretation:
+          'La Emperatriz se relaciona simbólicamente con el cuidado, la creatividad y las condiciones que ayudan a algo valioso a crecer.',
+        reflection: '¿Qué proyecto o vínculo te gustaría cuidar con más intención?',
       },
     },
   },
@@ -192,7 +256,10 @@ const es = {
     eyebrow: 'Espacios de acompañamiento',
     title: 'Nuestros servicios',
     intro:
-      'Conoce las prácticas disponibles y elige con libertad la que mejor conecte con tus necesidades actuales.',
+      'Explora lecturas espirituales, tarot y prácticas simbólicas. Si estás en Houston, Texas, confirma modalidad y disponibilidad antes de reservar; este sitio no publica una dirección física.',
+    catalogTitle: 'Conoce cada servicio',
+    catalogDescription:
+      'Consulta qué ofrece cada práctica, sus límites y cómo pedir información antes de decidir.',
     items: {
       spiritual: {
         title: 'Lecturas espirituales',
@@ -230,6 +297,137 @@ const es = {
     closingTitle: '¿Tienes dudas sobre qué elegir?',
     closingDescription:
       'Escríbenos y te explicaremos cada opción con claridad, para que decidas sin presión.',
+    relatedTitle: 'Explora otros servicios',
+    relatedDescription:
+      'Compara otras opciones de acompañamiento y consulta con libertad la que mejor responda a tus preguntas.',
+  },
+  serviceDetails: {
+    spiritual: {
+      intro:
+        'Un espacio de conversación e introspección para observar tus inquietudes desde una perspectiva reflexiva. Si buscas orientación espiritual en Houston, confirma la modalidad y disponibilidad antes de reservar.',
+      sections: [
+        {
+          title: 'Qué puedes explorar',
+          body: 'Una lectura puede ayudarte a poner en palabras aquello que ocupa tu atención y considerar distintas perspectivas sobre tu momento presente.',
+          points: ['Identificar qué pregunta quieres explorar', 'Reconocer tus necesidades y límites', 'Elegir tus propios próximos pasos'],
+        },
+        {
+          title: 'Cómo prepararte',
+          body: 'No necesitas llegar con una respuesta definida. Una pregunta abierta y un momento para pensar pueden ser un buen punto de partida.',
+          points: ['Enfócate en tu experiencia y decisiones', 'Comparte solo la información que te resulte cómoda'],
+        },
+      ],
+      expectationsTitle: 'Un enfoque reflexivo',
+      expectations:
+        'La orientación espiritual no ofrece certezas ni reemplaza apoyo médico, psicológico, legal o financiero. No se publica una dirección física; consulta disponibilidad y modalidad para Houston.',
+      localNote:
+        'Para lecturas espirituales en Houston, escribe para confirmar disponibilidad y modalidad. No se anuncia un local físico.',
+    },
+    tarot: {
+      intro:
+        'Una lectura de tarot puede servir como punto de partida para explorar una pregunta mediante símbolos e interpretaciones. Consulta la modalidad y disponibilidad si buscas tarot en Houston, TX.',
+      sections: [
+        {
+          title: 'El tarot como herramienta simbólica',
+          body: 'Las cartas no determinan lo que ocurrirá. Su lectura ofrece temas para conversar, observar y relacionar con tu propia experiencia.',
+          points: ['Elige una inquietud que dependa de ti', 'Considera qué asociaciones despiertan los símbolos', 'Conserva la libertad de aceptar o descartar una idea'],
+        },
+        {
+          title: 'Preparar una pregunta',
+          body: 'Las preguntas abiertas suelen facilitar una reflexión más útil que buscar una respuesta absoluta sobre el futuro o sobre otra persona.',
+          points: ['Pregunta qué puedes comprender o decidir', 'Evita compartir datos sensibles innecesarios'],
+        },
+      ],
+      expectationsTitle: 'Sin predicciones garantizadas',
+      expectations:
+        'El tarot se presenta como una práctica simbólica y de reflexión, no como certeza, diagnóstico ni sustituto de asesoría profesional. La modalidad para Houston se confirma por contacto; no se publica una dirección física.',
+      localNote:
+        'Para una lectura de tarot en Houston, TX, contacta para confirmar disponibilidad y modalidad antes de reservar.',
+    },
+    sweetening: {
+      intro:
+        'Los endulzamientos tradicionales se presentan aquí como una práctica simbólica vinculada con la intención personal y el autocuidado. Consulta disponibilidad para Houston antes de reservar.',
+      sections: [
+        {
+          title: 'Intención centrada en ti',
+          body: 'La conversación se enfoca en lo que quieres cultivar en tu propia vida, sin afirmar que un ritual pueda cambiar los sentimientos o las decisiones de alguien más.',
+          points: ['Aclara qué aspecto personal quieres atender', 'Considera acciones cotidianas que acompañen tu intención', 'Respeta siempre los límites de otras personas'],
+        },
+        {
+          title: 'Tradición y expectativas',
+          body: 'Las prácticas varían según la tradición y la persona. Antes de continuar, pregunta qué incluye la consulta y decide si te sientes cómodo con ella.',
+          points: ['Pide una explicación clara de la práctica', 'No aceptes promesas de resultados asegurados'],
+        },
+      ],
+      expectationsTitle: 'Respeto y autonomía',
+      expectations:
+        'No se garantizan resultados ni se ofrecen prácticas para controlar a otra persona. La disponibilidad y modalidad para Houston deben confirmarse por contacto; no se publica una sede física.',
+      localNote:
+        'Si buscas endulzamientos tradicionales en Houston, confirma por contacto la disponibilidad y el formato; este sitio no indica un local.',
+    },
+    love: {
+      intro:
+        'Los rituales tradicionales del amor se abordan como prácticas simbólicas de reflexión personal, sin prometer reconciliaciones ni influir en la voluntad de otras personas.',
+      sections: [
+        {
+          title: 'Una práctica con límites claros',
+          body: 'El acompañamiento puede abrir una conversación sobre tus necesidades, expectativas y formas de cuidar tus vínculos desde el respeto mutuo.',
+          points: ['Reflexiona sobre lo que necesitas en una relación', 'Prioriza la comunicación y el consentimiento', 'Respeta la autonomía de cada persona'],
+        },
+        {
+          title: 'Antes de reservar',
+          body: 'Pregunta cuál es el enfoque de la práctica y qué puedes esperar. La decisión de participar siempre es tuya.',
+          points: ['Desconfía de garantías sobre sentimientos ajenos', 'No compartas información privada de terceros'],
+        },
+      ],
+      expectationsTitle: 'Sin promesas sobre otras personas',
+      expectations:
+        'Ningún ritual garantiza un resultado ni puede asegurar cambios en una relación. Consulta por contacto la disponibilidad y modalidad para Houston; no se publica una dirección física.',
+      localNote:
+        'Para conocer si hay disponibilidad de rituales tradicionales del amor en Houston, consulta directamente. No se anuncia una sede física.',
+    },
+    cleansing: {
+      intro:
+        'Las limpiezas energéticas se describen como rituales simbólicos de renovación y pausa personal. Si buscas una limpieza energética en Houston, consulta primero la modalidad y disponibilidad.',
+      sections: [
+        {
+          title: 'Un momento para renovar la intención',
+          body: 'La práctica puede ofrecer un espacio para marcar una transición y pensar qué hábitos o límites te gustaría cuidar en adelante.',
+          points: ['Define qué cambio personal quieres acompañar', 'Elige acciones seguras y acordes con tus límites', 'Toma la experiencia como reflexión, no como certeza'],
+        },
+        {
+          title: 'Seguridad y bienestar',
+          body: 'No se deben ingerir sustancias ni realizar acciones que puedan causar daño. Puedes preguntar por los pasos antes de aceptar cualquier práctica.',
+          points: ['Solicita una explicación previa', 'Detén la actividad si algo te incomoda'],
+        },
+      ],
+      expectationsTitle: 'Un complemento simbólico',
+      expectations:
+        'Una limpieza energética no diagnostica ni trata condiciones de salud y no sustituye atención profesional. Para Houston, confirma modalidad y disponibilidad; el sitio no publica un local.',
+      localNote:
+        'La modalidad y disponibilidad de limpiezas energéticas en Houston se confirman por contacto; no se indica una dirección de atención.',
+    },
+    harmony: {
+      intro:
+        'La armonización espiritual reúne prácticas reflexivas orientadas a cultivar una sensación personal de calma y equilibrio, sin prometer efectos sobrenaturales.',
+      sections: [
+        {
+          title: 'Observar tu propio equilibrio',
+          body: 'El proceso invita a notar qué rutinas, espacios y relaciones te ayudan a sentirte más presente, y cuáles quisieras revisar.',
+          points: ['Reconoce qué te aporta calma', 'Elige un cambio pequeño que dependa de ti', 'Revisa tus necesidades sin juzgarte'],
+        },
+        {
+          title: 'Un proceso a tu ritmo',
+          body: 'Puedes preguntar cómo se desarrolla la práctica y decidir con libertad si tiene sentido para ti. No necesitas aceptar una interpretación como una verdad absoluta.',
+          points: ['Comparte solo lo que quieras conversar', 'Mantén tus decisiones y límites personales'],
+        },
+      ],
+      expectationsTitle: 'Calma sin garantías',
+      expectations:
+        'La armonización espiritual es una práctica simbólica y no reemplaza servicios profesionales. Consulta por contacto la disponibilidad y modalidad para Houston; no se publica una sede física.',
+      localNote:
+        'Para armonización espiritual en Houston, confirma la disponibilidad y el formato antes de reservar. No se anuncia una ubicación física.',
+    },
   },
   faq: {
     eyebrow: 'Un poco de claridad',
@@ -261,6 +459,11 @@ const es = {
         question: '¿Cómo puedo saber el precio y la disponibilidad?',
         answer:
           'Escríbenos mediante los canales disponibles para consultar detalles actualizados. No publicamos precios ni disponibilidad hasta confirmarlos contigo.',
+      },
+      {
+        question: '¿Puedo consultar desde Houston, Texas?',
+        answer:
+          'Escríbenos para confirmar si hay disponibilidad para tu zona y cuál es la modalidad. Este sitio no publica una dirección de atención presencial.',
       },
       {
         question: '¿Mi información se mantiene privada?',

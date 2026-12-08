@@ -1,27 +1,27 @@
 import { ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import hermitImage from '../assets/webp/tarot-hermit.webp';
+import highPriestessImage from '../assets/webp/tarot-high-priestess.webp';
+import starImage from '../assets/webp/tarot-star.webp';
+import sunImage from '../assets/webp/tarot-sun.webp';
+import temperanceImage from '../assets/webp/tarot-temperance.webp';
 import { useLocale } from '../i18n/LocaleContext';
 import type { TarotCardKey } from '../i18n/types';
-import TarotArtwork from './TarotArtwork';
 
-const cardKeys: TarotCardKey[] = ['star', 'temperance', 'hermit'];
-
-const drawCard = (excluding?: TarotCardKey): TarotCardKey => {
-  const availableCards = excluding ? cardKeys.filter((key) => key !== excluding) : cardKeys;
-  return availableCards[Math.floor(Math.random() * availableCards.length)];
+const visibleCardKeys: TarotCardKey[] = ['star', 'highPriestess', 'sun'];
+const cardImages: Record<TarotCardKey, string | null> = {
+  star: starImage,
+  highPriestess: highPriestessImage,
+  sun: sunImage,
+  hermit: hermitImage,
+  temperance: temperanceImage,
+  empress: null,
 };
 
 export default function TarotDraw() {
   const { t, pathFor } = useLocale();
-  const [selectedCard, setSelectedCard] = useState<TarotCardKey>(() => drawCard());
-  const [isRevealed, setIsRevealed] = useState(false);
-  const card = t.tarotDraw.cards[selectedCard];
-
-  const selectAgain = () => {
-    setSelectedCard((currentCard) => drawCard(currentCard));
-    setIsRevealed(false);
-  };
+  const [selectedCardKey, setSelectedCardKey] = useState<TarotCardKey | null>(null);
 
   return (
     <section className="tarot-experience" aria-labelledby="tarot-experience-title">
@@ -40,63 +40,99 @@ export default function TarotDraw() {
         </div>
 
         <div className="tarot-experience-stage">
-          <div className={`tarot-card-scene${isRevealed ? ' is-revealed' : ''}`}>
-            <div className="tarot-flip-inner">
-              <div className="tarot-face tarot-face-back" aria-hidden={isRevealed}>
-                <span className="tarot-card-back-frame">
-                  <span className="tarot-card-back-name">{t.brand.name}</span>
-                  <span className="tarot-card-back-symbol" aria-hidden="true">✦</span>
-                  <span className="tarot-card-back-caption">✧ · ✧ · ✧</span>
-                </span>
-              </div>
-              <div className="tarot-face tarot-face-front" aria-hidden={!isRevealed}>
-                <TarotArtwork
-                  className="tarot-card-art"
-                  label={`${card.name} — ${card.theme}`}
-                  tarotCard={selectedCard}
-                />
-                <span className="tarot-card-title">{card.name}</span>
-                <span className="tarot-card-theme">{card.theme}</span>
-              </div>
-            </div>
-          </div>
+          {selectedCardKey === null && (
+            <p className="tarot-card-prompt">{t.tarotDraw.instruction}</p>
+          )}
 
-          <div
-            aria-atomic="true"
-            aria-live="polite"
-            className="tarot-card-details"
-            id="tarot-card-details"
-          >
-            {isRevealed ? (
-              <>
-                <span className="eyebrow">{card.theme}</span>
-                <h2>{card.name}</h2>
-                <p>{card.reflection}</p>
-                <strong>{card.question}</strong>
-              </>
-            ) : (
-              <p className="tarot-card-prompt">{t.tarotDraw.instruction}</p>
-            )}
-          </div>
+          {visibleCardKeys.map((cardKey, index) => {
+            const card = t.tarotDraw.cards[cardKey];
+            const isSelected = selectedCardKey === cardKey;
+            const image = cardImages[cardKey];
 
-          <div className="tarot-card-actions">
-            {isRevealed ? (
-              <button className="button button-outline" onClick={selectAgain} type="button">
-                <RotateCcw size={16} aria-hidden="true" />
-                {t.tarotDraw.reselectButton}
-              </button>
-            ) : (
+            return (
               <button
-                aria-controls="tarot-card-details"
-                className="button button-primary"
-                onClick={() => setIsRevealed(true)}
+                aria-disabled={selectedCardKey !== null}
+                aria-label={
+                  isSelected
+                    ? `${t.tarotDraw.selectedCard}: ${card.name}, ${card.romanNumeral}`
+                    : `${t.tarotDraw.chooseCard} ${index + 1}`
+                }
+                aria-pressed={isSelected}
+                className={`tarot-card-scene${isSelected ? ' is-selected' : ''}`}
+                key={cardKey}
+                onClick={() => {
+                  if (selectedCardKey === null) {
+                    setSelectedCardKey(cardKey);
+                  }
+                }}
                 type="button"
               >
-                <Sparkles size={16} aria-hidden="true" />
-                {t.tarotDraw.revealButton}
+                <span className="tarot-flip-inner">
+                  <span className="tarot-face tarot-face-back" aria-hidden={isSelected}>
+                    <span className="tarot-card-back-frame">
+                      <span className="tarot-card-back-name">{t.brand.name}</span>
+                      <span className="tarot-card-back-symbol" aria-hidden="true">✦</span>
+                      <span className="tarot-card-back-caption">✧ · ✧ · ✧</span>
+                    </span>
+                  </span>
+                  {isSelected && (
+                    <span className="tarot-face tarot-face-front">
+                      {image ? (
+                        <img
+                          alt={card.imageAlt}
+                          className="tarot-card-art"
+                          decoding="async"
+                          loading="lazy"
+                          src={image}
+                        />
+                      ) : (
+                        <span className="tarot-image-pending">
+                          <span className="tarot-card-number">{card.romanNumeral}</span>
+                          <span className="tarot-card-title">{card.name}</span>
+                          <span className="tarot-image-pending-note">
+                            {t.tarotDraw.imagePending}
+                          </span>
+                        </span>
+                      )}
+                      <span className="tarot-card-selected-marker">
+                        {t.tarotDraw.selectedMarker}
+                      </span>
+                    </span>
+                  )}
+                </span>
               </button>
-            )}
-          </div>
+            );
+          })}
+
+          {selectedCardKey !== null && (
+            <>
+              <div aria-atomic="true" aria-live="polite" className="tarot-card-details">
+                <span className="eyebrow">{t.tarotDraw.discoverInterpretation}</span>
+                <h2>
+                  <span className="tarot-card-number">
+                    {t.tarotDraw.cards[selectedCardKey].romanNumeral}
+                  </span>{' '}
+                  {t.tarotDraw.cards[selectedCardKey].name}
+                </h2>
+                <p>{t.tarotDraw.cards[selectedCardKey].interpretation}</p>
+                <strong>{t.tarotDraw.reflectionLabel}</strong>
+                <p className="tarot-reflection">
+                  {t.tarotDraw.cards[selectedCardKey].reflection}
+                </p>
+              </div>
+
+              <div className="tarot-card-actions">
+                <button
+                  className="button button-outline"
+                  onClick={() => setSelectedCardKey(null)}
+                  type="button"
+                >
+                  <RotateCcw size={16} aria-hidden="true" />
+                  {t.tarotDraw.reselectButton}
+                </button>
+              </div>
+            </>
+          )}
         </div>
 
         <p className="tarot-disclaimer">{t.tarotDraw.disclaimer}</p>

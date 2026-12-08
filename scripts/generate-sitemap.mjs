@@ -18,13 +18,22 @@ const routes = [
   ['/es/preguntas-frecuentes', '/en/faq'],
   ['/es/contacto', '/en/contact'],
   ['/es/privacidad', '/en/privacy'],
+  ['/es/servicios/lecturas-espirituales', '/en/services/spiritual-readings'],
+  ['/es/servicios/lecturas-de-tarot', '/en/services/tarot-readings'],
+  ['/es/servicios/endulzamientos-tradicionales', '/en/services/traditional-sweetening-rituals'],
+  ['/es/servicios/rituales-tradicionales-del-amor', '/en/services/traditional-love-rituals'],
+  ['/es/servicios/limpiezas-energeticas', '/en/services/energy-cleansing'],
+  ['/es/servicios/armonizacion-espiritual', '/en/services/spiritual-harmony'],
 ];
 
+const escapeXml = (value) =>
+  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+const canonicalSiteUrl = siteUrl ? new URL(siteUrl).origin : '';
 const entries = siteUrl
   ? routes
       .flatMap(([spanish, english]) => [
-        `<url><loc>${siteUrl}${spanish}</loc><xhtml:link rel="alternate" hreflang="es" href="${siteUrl}${spanish}"/><xhtml:link rel="alternate" hreflang="en" href="${siteUrl}${english}"/><xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/es/"/></url>`,
-        `<url><loc>${siteUrl}${english}</loc><xhtml:link rel="alternate" hreflang="es" href="${siteUrl}${spanish}"/><xhtml:link rel="alternate" hreflang="en" href="${siteUrl}${english}"/><xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}/es/"/></url>`,
+        `<url><loc>${escapeXml(canonicalSiteUrl + spanish)}</loc><xhtml:link rel="alternate" hreflang="es" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="es-US" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="en" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="en-US" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(canonicalSiteUrl + spanish)}"/></url>`,
+        `<url><loc>${escapeXml(canonicalSiteUrl + english)}</loc><xhtml:link rel="alternate" hreflang="es" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="es-US" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="en" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="en-US" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(canonicalSiteUrl + spanish)}"/></url>`,
       ])
       .join('\n')
   : '';
@@ -37,12 +46,11 @@ ${entries}
 
 await mkdir(outputDirectory, { recursive: true });
 await writeFile(resolve(outputDirectory, 'sitemap.xml'), sitemap);
+await writeFile(
+  resolve(outputDirectory, 'robots.txt'),
+  `User-agent: *\nAllow: /\n${siteUrl ? `Sitemap: ${canonicalSiteUrl}/sitemap.xml\n` : ''}`,
+);
 
-if (siteUrl) {
-  await writeFile(
-    resolve(outputDirectory, 'robots.txt'),
-    `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`,
-  );
-} else {
+if (!siteUrl) {
   console.warn('VITE_SITE_URL is not set; sitemap is empty and robots.txt omits its sitemap URL.');
 }

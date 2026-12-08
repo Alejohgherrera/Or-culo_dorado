@@ -1,6 +1,13 @@
 export type Language = 'es' | 'en';
 export type PageKey = 'home' | 'about' | 'services' | 'faq' | 'contact' | 'privacy';
-export type TarotCardKey = 'star' | 'temperance' | 'hermit';
+export type SeoPageKey = PageKey | ServiceKey;
+export type TarotCardKey =
+  | 'star'
+  | 'highPriestess'
+  | 'sun'
+  | 'hermit'
+  | 'temperance'
+  | 'empress';
 export type ServiceKey =
   | 'spiritual'
   | 'tarot'
@@ -32,7 +39,7 @@ export interface Translation {
     backHome: string;
     ethicalNote: string;
   };
-  seo: Record<PageKey, { title: string; description: string }>;
+  seo: Record<SeoPageKey, { title: string; description: string }>;
   home: {
     eyebrow: string;
     titleLineOne: string;
@@ -58,14 +65,20 @@ export interface Translation {
     title: string;
     description: string;
     instruction: string;
-    revealButton: string;
     reselectButton: string;
+    discoverInterpretation: string;
+    reflectionLabel: string;
+    chooseCard: string;
+    selectedCard: string;
+    selectedMarker: string;
+    imagePending: string;
     disclaimer: string;
     cards: Record<TarotCardKey, {
       name: string;
-      theme: string;
+      romanNumeral: string;
+      imageAlt: string;
+      interpretation: string;
       reflection: string;
-      question: string;
     }>;
   };
   process: {
@@ -94,11 +107,22 @@ export interface Translation {
     eyebrow: string;
     title: string;
     intro: string;
+    catalogTitle: string;
+    catalogDescription: string;
     items: Record<ServiceKey, { title: string; description: string }>;
     disclaimer: string;
     closingTitle: string;
     closingDescription: string;
+    relatedTitle: string;
+    relatedDescription: string;
   };
+  serviceDetails: Record<ServiceKey, {
+    intro: string;
+    sections: { title: string; body: string; points: string[] }[];
+    expectationsTitle: string;
+    expectations: string;
+    localNote: string;
+  }>;
   faq: {
     eyebrow: string;
     title: string;
