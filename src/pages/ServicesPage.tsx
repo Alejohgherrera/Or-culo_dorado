@@ -1,0 +1,50 @@
+import { Link } from 'react-router-dom';
+import PageMetadata from '../components/PageMetadata';
+import ServiceCard from '../components/ServiceCard';
+import { useLocale } from '../i18n/LocaleContext';
+import type { ServiceKey } from '../i18n/types';
+
+const serviceKeys: ServiceKey[] = [
+  'spiritual',
+  'tarot',
+  'sweetening',
+  'love',
+  'cleansing',
+  'harmony',
+];
+
+export default function ServicesPage() {
+  const { t, pathFor } = useLocale();
+
+  return (
+    <>
+      <PageMetadata page="services" />
+      <section className="page-hero">
+        <div className="page-hero-glow" aria-hidden="true" />
+        <div className="container page-hero-content">
+          <span className="eyebrow">{t.services.eyebrow}</span>
+          <h1>{t.services.title}</h1>
+          <p>{t.services.intro}</p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="service-grid">
+            {serviceKeys.map((key, index) => (
+              <ServiceCard index={index} key={key} serviceKey={key} />
+            ))}
+          </div>
+          <p className="ethical-disclaimer">{t.services.disclaimer}</p>
+        </div>
+      </section>
+      <section className="closing-cta closing-cta-compact">
+        <span className="eyebrow">{t.brand.name}</span>
+        <h2>{t.services.closingTitle}</h2>
+        <p>{t.services.closingDescription}</p>
+        <Link className="button button-primary" to={pathFor('contact')}>
+          {t.shared.contactUs}
+        </Link>
+      </section>
+    </>
+  );
+}
