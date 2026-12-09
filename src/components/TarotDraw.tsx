@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import brandMark from '../assets/webp/brand-mark.webp';
 import empressImage from '../assets/webp/tarot-empress.webp';
@@ -11,7 +11,13 @@ import temperanceImage from '../assets/webp/tarot-temperance.webp';
 import { useLocale } from '../i18n/LocaleContext';
 import type { Language, TarotCardKey } from '../i18n/types';
 
-type ExperiencePhase = 'intro' | 'shuffling' | 'revealing' | 'revealed' | 'leaving';
+type ExperiencePhase =
+  | 'intro'
+  | 'shuffling'
+  | 'stopping'
+  | 'revealing'
+  | 'revealed'
+  | 'leaving';
 
 const cardKeys: TarotCardKey[] = [
   'highPriestess',
@@ -42,25 +48,94 @@ export default function TarotDraw() {
   const { t, pathFor, language, switchLanguage } = useLocale();
   const [phase, setPhase] = useState<ExperiencePhase>('intro');
   const [selectedCardKey, setSelectedCardKey] = useState<TarotCardKey | null>(null);
+  const [cardFlipped, setCardFlipped] = useState(false);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const stopAnimationsRef = useRef<Animation[]>([]);
+  const exploreTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (phase !== 'intro' && phase !== 'revealing') return undefined;
+    const phaseTransitions: Partial<Record<ExperiencePhase, {
+      next: ExperiencePhase;
+      delay: number;
+    }>> = {
+      intro: { next: 'shuffling', delay: 1900 },
+      stopping: { next: 'revealing', delay: 1150 },
+      revealing: { next: 'revealed', delay: 950 },
+    };
+    const transition = phaseTransitions[phase];
+    if (!transition) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const delay = reducedMotion ? 0 : phase === 'intro' ? 1900 : 950;
-    const nextPhase = phase === 'intro' ? 'shuffling' : 'revealed';
-    const timeout = window.setTimeout(() => setPhase(nextPhase), delay);
+    const timeout = window.setTimeout(
+      () => setPhase(transition.next),
+      reducedMotion ? 0 : transition.delay,
+    );
 
     return () => window.clearTimeout(timeout);
   }, [phase]);
 
+  useEffect(() => {
+    if (phase !== 'revealing') {
+      if (phase !== 'revealed') setCardFlipped(false);
+      return undefined;
+    }
+
+    const frame = window.requestAnimationFrame(() => setCardFlipped(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [phase]);
+
+  useEffect(() => () => {
+    stopAnimationsRef.current.forEach((animation) => animation.cancel());
+    stopAnimationsRef.current = [];
+    if (exploreTimeoutRef.current !== null) {
+      window.clearTimeout(exploreTimeoutRef.current);
+    }
+  }, []);
+
   const stopDeck = () => {
-    const selectedCard = cardKeys[Math.floor(Math.random() * cardKeys.length)];
+    if (phase !== 'shuffling') return;
+
+    const selectedIndex = Math.floor(Math.random() * cardKeys.length);
+    const selectedCard = cardKeys[selectedIndex];
+    const deckIndex = selectedIndex % 5;
+    stopAnimationsRef.current.forEach((animation) => animation.cancel());
+    stopAnimationsRef.current = [];
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      deckRef.current?.querySelectorAll<HTMLElement>('.tarot-cinema-deck-card').forEach(
+        (card, index) => {
+          const isSelected = index === deckIndex;
+          const currentStyle = window.getComputedStyle(card);
+          const animation = card.animate(
+            [
+              { transform: currentStyle.transform, opacity: currentStyle.opacity },
+              {
+                transform: isSelected
+                  ? 'translate3d(0, 0, 105px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.05)'
+                  : 'translate3d(0, 0, -135px) rotateX(8deg) rotateY(-5deg) rotateZ(3deg) scale(0.78)',
+                opacity: isSelected ? 1 : 0,
+              },
+            ],
+            {
+              duration: isSelected ? 1120 : 840,
+              delay: isSelected ? 0 : index * 35,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'forwards',
+            },
+          );
+          stopAnimationsRef.current.push(animation);
+        },
+      );
+    }
+
     setSelectedCardKey(selectedCard);
-    setPhase('revealing');
+    setPhase('stopping');
   };
 
   const chooseAgain = () => {
+    stopAnimationsRef.current.forEach((animation) => animation.cancel());
+    stopAnimationsRef.current = [];
     setSelectedCardKey(null);
     setPhase('shuffling');
   };
@@ -68,7 +143,11 @@ export default function TarotDraw() {
   const exploreSite = () => {
     setPhase('leaving');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.setTimeout(() => {
+    if (exploreTimeoutRef.current !== null) {
+      window.clearTimeout(exploreTimeoutRef.current);
+    }
+    exploreTimeoutRef.current = window.setTimeout(() => {
+      exploreTimeoutRef.current = null;
       document.getElementById('main-content')?.scrollIntoView({
         behavior: reducedMotion ? 'auto' : 'smooth',
       });
@@ -77,7 +156,6 @@ export default function TarotDraw() {
 
   const selectedCard = selectedCardKey ? t.tarotDraw.cards[selectedCardKey] : null;
   const selectedImage = selectedCardKey ? cardImages[selectedCardKey] : null;
-  const hasRevealedCard = phase === 'revealing' || phase === 'revealed';
 
   return (
     <section
@@ -129,23 +207,31 @@ export default function TarotDraw() {
         </span>
         <h1 id="tarot-experience-title">{t.tarotDraw.title}</h1>
 
-        <div aria-hidden="true" className={`tarot-cinema-deck${hasRevealedCard ? ' is-hidden' : ''}`}>
+        <div
+          aria-hidden="true"
+          ref={deckRef}
+          className={[
+            'tarot-cinema-deck',
+            phase === 'revealed' ? 'is-hidden' : '',
+            phase === 'revealing' ? 'is-leaving' : '',
+          ].filter(Boolean).join(' ')}
+        >
           {[0, 1, 2, 3, 4].map((card) => (
             <span className="tarot-cinema-deck-card" key={card}>
-              <span className="tarot-cinema-card-sigil">✦</span>
+                <span className="tarot-cinema-card-sigil">✦</span>
             </span>
           ))}
         </div>
 
-        {selectedCard && selectedCardKey && (
+        {selectedCard && selectedCardKey && phase !== 'stopping' && (
           <div
             aria-atomic="true"
             aria-live="polite"
-            className={`tarot-cinema-revelation${hasRevealedCard ? ' is-visible' : ''}`}
+            className={`tarot-cinema-revelation${cardFlipped ? ' is-visible' : ''}`}
             key={selectedCardKey}
           >
             <div className="tarot-cinema-flip-card">
-              <div className={`tarot-cinema-flip-inner${hasRevealedCard ? ' is-flipped' : ''}`}>
+              <div className={`tarot-cinema-flip-inner${cardFlipped ? ' is-flipped' : ''}`}>
                 <div aria-hidden="true" className="tarot-cinema-card-back">
                   <span>✦</span>
                 </div>
