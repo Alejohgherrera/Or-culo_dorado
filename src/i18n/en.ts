@@ -44,7 +44,7 @@ const en = {
     services: {
       title: 'Tarot & Spiritual Guidance Services in Houston',
       description:
-        'Explore tarot readings, spiritual guidance, energy cleansing and traditional practices. Ask about availability and format in Houston, TX.',
+        'Explore tarot readings, love and union rituals, sweetening, spiritual cleansing and despojos. Reflective practices with no guaranteed outcomes.',
     },
     faq: {
       title: 'Tarot and Consultation FAQs | El Oráculo Dorado',
@@ -72,17 +72,17 @@ const en = {
         'A symbolic tarot reading to explore questions and perspectives. Confirm availability and format in Houston; no predictions or outcomes are guaranteed.',
     },
     sweetening: {
-      title: 'Traditional Sweetening Rituals in Houston | El Oráculo Dorado',
+      title: 'Sweetening Rituals in Houston | El Oráculo Dorado',
       description:
         'Learn about traditional sweetening rituals as personal reflection and self-care, without promises or control over another person.',
     },
     love: {
-      title: 'Traditional Love Rituals in Houston | El Oráculo Dorado',
+      title: 'Love and Union Rituals in Houston | El Oráculo Dorado',
       description:
         'Explore traditional love rituals as personal reflection. They do not promise changes or interfere with another person’s choices.',
     },
     cleansing: {
-      title: 'Energy Cleansing in Houston, TX | El Oráculo Dorado',
+      title: 'Spiritual Cleansing in Houston | El Oráculo Dorado',
       description:
         'Information about symbolic energy cleansing and personal wellbeing. Ask about Houston availability; it does not replace professional care.',
     },
@@ -90,6 +90,11 @@ const en = {
       title: 'Spiritual Harmony in Houston | El Oráculo Dorado',
       description:
         'Explore reflective practices for personal calm and balance. Confirm format and availability in Houston; no supernatural outcomes are promised.',
+    },
+    despojos: {
+      title: 'Traditional Cleansing Rituals and Despojos | El Oráculo Dorado',
+      description:
+        'Learn about despojos as traditional spiritual cleansing and renewal practices, without guarantees or replacing professional support.',
     },
   },
   home: {
@@ -251,12 +256,16 @@ const en = {
   },
   services: {
     eyebrow: 'Spaces for guidance',
-    title: 'Our services',
+    title: 'What would you like to transform in your life?',
     intro:
-      'Explore spiritual readings, tarot and symbolic practices. If you are in Houston, confirm format and availability before booking; no physical address is listed on this site.',
+      'Every story is different, and every intention deserves a special space. Explore our spiritual guidance and support services.',
     catalogTitle: 'Explore each service',
     catalogDescription:
-      'Read what each practice involves, its boundaries and how to ask for details before deciding.',
+      'Each option offers a different space for listening, reflection and support. Explore at your own pace and choose what resonates with your intention.',
+    discoverButton: 'Discover service',
+    guideButton: 'Talk to a spiritual guide',
+    whatsappButton: 'Enquire on WhatsApp',
+    detailFaqTitle: 'Frequently asked questions',
     items: {
       spiritual: {
         title: 'Spiritual readings',
@@ -266,34 +275,39 @@ const en = {
       tarot: {
         title: 'Tarot readings',
         description:
-          'A symbolic reading to reflect on concerns and explore questions with openness and curiosity.',
+          'Explore concerns about love, work and important decisions. A reading to reflect on the present and discover new perspectives.',
       },
       sweetening: {
-        title: 'Traditional sweetening rituals',
+        title: 'Sweetening rituals',
         description:
-          'A symbolic folk tradition practice focused on personal intention and self-care.',
+          'Symbolic rituals focused on harmony, sweetness and personal intentions in your relationships.',
       },
       love: {
-        title: 'Traditional love rituals',
+        title: 'Love and union rituals',
         description:
-          'Personal reflection rituals inspired by tradition, without interfering with anyone else’s free will.',
+          'Explore traditional practices centered on affection and reflection about relationships, always respecting each person’s autonomy and choices.',
       },
       cleansing: {
-        title: 'Energy cleansing',
+        title: 'Spiritual cleansing',
         description:
-          'A symbolic renewal ritual to support moments of change, pause and personal wellbeing.',
+          'A symbolic space for renewal for those looking to close one chapter and begin a new one.',
       },
       harmony: {
         title: 'Spiritual harmony',
         description:
           'Reflective practices to nurture a sense of calm, balance and connection with yourself.',
       },
+      despojos: {
+        title: 'Traditional cleansing rituals',
+        description:
+          'Learn about traditional spiritual cleansing and renewal practices.',
+      },
     },
     disclaimer:
-      'These services are spiritual, symbolic and reflective in nature. They do not guarantee results or replace professional care.',
-    closingTitle: 'Not sure what to choose?',
+      'These practices are spiritual, symbolic and reflective. They do not guarantee results, control another person’s choices or replace professional care.',
+    closingTitle: 'Not sure which service to choose?',
     closingDescription:
-      'Get in touch and we will explain each option clearly, so you can decide without pressure.',
+      'Tell us what you are looking for and we will guide you through the available options.',
     relatedTitle: 'Explore related services',
     relatedDescription:
       'Compare other guidance options and freely choose what best fits the questions you want to explore.',
@@ -340,6 +354,16 @@ const en = {
         'Tarot is presented as symbolic reflection, not certainty, diagnosis or professional advice. Confirm Houston availability and format by contacting us; no physical address is published.',
       localNote:
         'For a tarot reading in Houston, TX, contact us to confirm availability and format before booking.',
+      faqs: [
+        {
+          question: 'Does a reading predict the future?',
+          answer: 'No. Tarot is offered as a symbolic practice for reflection; it does not guarantee outcomes or replace professional advice.',
+        },
+        {
+          question: 'What should I prepare?',
+          answer: 'You can share the concern you would like to explore. Ask us about the consultation format and details when you get in touch.',
+        },
+      ],
     },
     sweetening: {
       intro:
@@ -361,6 +385,16 @@ const en = {
         'No outcomes are guaranteed, and no practice is offered to control another person. Confirm Houston availability and format by contacting us; no physical location is listed.',
       localNote:
         'If you are looking for traditional sweetening rituals in Houston, contact us to confirm availability and format; no studio address is listed.',
+      faqs: [
+        {
+          question: 'Does a sweetening ritual guarantee changes in a relationship?',
+          answer: 'No. It is symbolic and does not guarantee results or change another person’s choices or wishes.',
+        },
+        {
+          question: 'What does the practice include?',
+          answer: 'Available details are explained before any decision. This page does not list materials, duration or conditions.',
+        },
+      ],
     },
     love: {
       intro:
@@ -382,6 +416,16 @@ const en = {
         'No ritual guarantees an outcome or ensures a change in a relationship. Ask about Houston availability and format by contacting us; no physical address is published.',
       localNote:
         'Contact us to ask whether traditional love rituals are available in Houston. No physical location is advertised.',
+      faqs: [
+        {
+          question: 'Can a love-binding ritual control someone else’s choices?',
+          answer: 'No. The approach respects each person’s autonomy and does not promise to influence or guarantee changes in their feelings or decisions.',
+        },
+        {
+          question: 'Can I ask questions before deciding?',
+          answer: 'Yes. You can ask about the scope, format and availability before freely deciding whether to continue.',
+        },
+      ],
     },
     cleansing: {
       intro:
@@ -403,6 +447,16 @@ const en = {
         'Energy cleansing does not diagnose or treat health conditions and does not replace professional care. Confirm Houston availability and format; no physical location is listed.',
       localNote:
         'Energy cleansing availability and format in Houston are confirmed by contacting us; no service address is published.',
+      faqs: [
+        {
+          question: 'Does spiritual cleansing replace professional care?',
+          answer: 'No. It is a symbolic practice for reflection and does not diagnose or treat health conditions.',
+        },
+        {
+          question: 'How does the practice work?',
+          answer: 'Specific information about the approach and format is confirmed when you enquire; this page does not list steps, materials or duration.',
+        },
+      ],
     },
     harmony: {
       intro:
@@ -424,6 +478,44 @@ const en = {
         'Spiritual harmony is a symbolic practice and does not replace professional services. Ask about Houston availability and format; no physical address is published.',
       localNote:
         'For spiritual harmony in Houston, confirm availability and format before booking. No physical location is advertised.',
+    },
+    despojos: {
+      intro:
+        'Learn about despojos as traditional spiritual cleansing and renewal practices, presented from a symbolic and reflective perspective.',
+      sections: [
+        {
+          title: 'What it involves',
+          body: 'Despojos are part of different spiritual traditions. This page provides general information and does not attribute guaranteed outcomes to the practice.',
+          points: [
+            'Explore what the practice means to you',
+            'Ask about its approach before deciding',
+            'Maintain your personal boundaries and choices',
+          ],
+        },
+        {
+          title: 'How it works',
+          body: 'Steps, format and any other details are explained directly when you enquire. Materials, duration and specific conditions are not published.',
+          points: [
+            'Request clear information before proceeding',
+            'Freely decide whether the option is right for you',
+          ],
+        },
+      ],
+      expectationsTitle: 'Clear information, no guarantees',
+      expectations:
+        'Despojos are presented as a traditional, symbolic practice. They do not guarantee changes, replace professional care or promise health or financial outcomes.',
+      localNote:
+        'Format and availability are confirmed by contacting us. No physical address or specific information about materials or duration is published.',
+      faqs: [
+        {
+          question: 'What does a traditional cleansing ritual (despojo) involve?',
+          answer: 'Specific details are not published and should be confirmed before deciding. Materials and duration are not listed.',
+        },
+        {
+          question: 'Are outcomes guaranteed?',
+          answer: 'No. This is described as a traditional, symbolic practice, without guarantees or replacing professional support.',
+        },
+      ],
     },
   },
   faq: {

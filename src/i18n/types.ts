@@ -14,7 +14,8 @@ export type ServiceKey =
   | 'sweetening'
   | 'love'
   | 'cleansing'
-  | 'harmony';
+  | 'harmony'
+  | 'despojos';
 
 export interface Translation {
   brand: {
@@ -109,6 +110,10 @@ export interface Translation {
     intro: string;
     catalogTitle: string;
     catalogDescription: string;
+    discoverButton: string;
+    guideButton: string;
+    whatsappButton: string;
+    detailFaqTitle: string;
     items: Record<ServiceKey, { title: string; description: string }>;
     disclaimer: string;
     closingTitle: string;
@@ -122,6 +127,7 @@ export interface Translation {
     expectationsTitle: string;
     expectations: string;
     localNote: string;
+    faqs?: { question: string; answer: string }[];
   }>;
   faq: {
     eyebrow: string;

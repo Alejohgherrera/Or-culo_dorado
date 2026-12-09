@@ -24,6 +24,7 @@ const routes = [
   ['/es/servicios/rituales-tradicionales-del-amor', '/en/services/traditional-love-rituals'],
   ['/es/servicios/limpiezas-energeticas', '/en/services/energy-cleansing'],
   ['/es/servicios/armonizacion-espiritual', '/en/services/spiritual-harmony'],
+  ['/es/servicios/despojos', '/en/services/spiritual-cleansings'],
 ];
 
 const escapeXml = (value) =>

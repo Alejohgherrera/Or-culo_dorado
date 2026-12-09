@@ -2,16 +2,16 @@ import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
+import { whatsappUrl } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
 const serviceKeys: ServiceKey[] = [
-  'spiritual',
   'tarot',
-  'sweetening',
   'love',
+  'sweetening',
   'cleansing',
-  'harmony',
+  'despojos',
 ];
 
 export default function ServicesPage() {
@@ -28,7 +28,7 @@ export default function ServicesPage() {
           <p>{t.services.intro}</p>
         </div>
       </section>
-      <section className="section">
+      <section className="section services-catalog-section">
         <div className="container">
           <SectionHeading
             centered
@@ -36,9 +36,9 @@ export default function ServicesPage() {
             eyebrow={t.services.eyebrow}
             title={t.services.catalogTitle}
           />
-          <div className="service-grid">
+          <div className="service-grid service-catalog-grid">
             {serviceKeys.map((key, index) => (
-              <ServiceCard index={index} key={key} serviceKey={key} />
+              <ServiceCard index={index} key={key} serviceKey={key} variant="visual" />
             ))}
           </div>
           <p className="ethical-disclaimer">{t.services.disclaimer}</p>
@@ -48,9 +48,23 @@ export default function ServicesPage() {
         <span className="eyebrow">{t.brand.name}</span>
         <h2>{t.services.closingTitle}</h2>
         <p>{t.services.closingDescription}</p>
-        <Link className="button button-primary" to={pathFor('contact')}>
-          {t.shared.contactUs}
-        </Link>
+        {whatsappUrl ? (
+          <a
+            className="button button-primary"
+            href={whatsappUrl}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {t.services.guideButton}
+          </a>
+        ) : (
+          <>
+            <Link className="button button-primary" to={pathFor('contact')}>
+              {t.services.guideButton}
+            </Link>
+            <p className="services-whatsapp-note">{t.contact.whatsappUnavailable}</p>
+          </>
+        )}
       </section>
     </>
   );

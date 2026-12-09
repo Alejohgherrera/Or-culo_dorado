@@ -1,6 +1,8 @@
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import ServiceCard from '../components/ServiceCard';
+import { whatsappUrl } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
@@ -11,6 +13,7 @@ const relatedServices: Record<ServiceKey, ServiceKey[]> = {
   love: ['sweetening', 'tarot', 'spiritual'],
   cleansing: ['harmony', 'spiritual', 'tarot'],
   harmony: ['cleansing', 'spiritual', 'tarot'],
+  despojos: ['cleansing', 'spiritual', 'harmony'],
 };
 
 export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceKey }) {
@@ -48,15 +51,50 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
             <h2>{detail.expectationsTitle}</h2>
             <p>{detail.expectations}</p>
             <p className="service-local-note">{detail.localNote}</p>
-            <Link className="button button-primary" to={pathFor('contact')}>
-              {t.shared.contactUs}
-            </Link>
+            {whatsappUrl ? (
+              <a
+                className="button button-primary"
+                href={whatsappUrl}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <MessageCircle aria-hidden="true" size={16} />
+                {t.services.whatsappButton}
+                <ArrowUpRight aria-hidden="true" size={15} />
+              </a>
+            ) : (
+              <>
+                <Link className="button button-primary" to={pathFor('contact')}>
+                  {t.shared.contactUs}
+                </Link>
+                <p className="service-whatsapp-note">{t.contact.whatsappUnavailable}</p>
+              </>
+            )}
             <Link className="text-link" to={pathFor('faq')}>
               {t.shared.readMore} · {t.nav.faq}
             </Link>
           </aside>
         </div>
       </section>
+
+      {detail.faqs && (
+        <section aria-labelledby="service-detail-faq-title" className="section service-detail-faq-section">
+          <div className="container">
+            <div className="section-heading">
+              <span className="eyebrow">{service.title}</span>
+              <h2 id="service-detail-faq-title">{t.services.detailFaqTitle}</h2>
+            </div>
+            <div className="service-detail-faq-list">
+              {detail.faqs.map(({ question, answer }) => (
+                <details className="service-detail-faq" key={question}>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="related-services-title" className="section service-related-section">
         <div className="container">

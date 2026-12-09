@@ -44,7 +44,7 @@ const es = {
     services: {
       title: 'Tarot y orientación espiritual en Houston | Servicios',
       description:
-        'Conoce lecturas de tarot, orientación espiritual, limpiezas energéticas y prácticas tradicionales. Consulta disponibilidad en Houston, TX.',
+        'Conoce lecturas de tarot, amarres y rituales de unión, endulzamientos, limpiezas espirituales y despojos. Prácticas reflexivas, sin resultados garantizados.',
     },
     faq: {
       title: 'Preguntas sobre tarot y consultas | El Oráculo Dorado',
@@ -72,17 +72,17 @@ const es = {
         'Una lectura simbólica de tarot para explorar preguntas y perspectivas. Consulta modalidad y disponibilidad en Houston; no ofrece predicciones ni resultados garantizados.',
     },
     sweetening: {
-      title: 'Endulzamientos tradicionales en Houston | El Oráculo Dorado',
+      title: 'Endulzamientos en Houston | El Oráculo Dorado',
       description:
         'Conoce los endulzamientos tradicionales desde la intención personal y el autocuidado. Sin promesas ni control sobre las decisiones de otras personas.',
     },
     love: {
-      title: 'Rituales tradicionales del amor en Houston | El Oráculo Dorado',
+      title: 'Amarres y rituales de unión en Houston | El Oráculo Dorado',
       description:
         'Explora los rituales del amor como práctica reflexiva y personal. No prometen cambios ni intervienen en las decisiones de otras personas.',
     },
     cleansing: {
-      title: 'Limpieza energética en Houston, TX | El Oráculo Dorado',
+      title: 'Limpiezas espirituales en Houston | El Oráculo Dorado',
       description:
         'Información sobre limpiezas energéticas con enfoque simbólico y de bienestar personal. Consulta disponibilidad para Houston; no sustituye atención profesional.',
     },
@@ -90,6 +90,11 @@ const es = {
       title: 'Armonización espiritual en Houston | El Oráculo Dorado',
       description:
         'Explora prácticas reflexivas para cultivar calma y equilibrio personal. Consulta modalidad y disponibilidad en Houston, sin promesas sobrenaturales.',
+    },
+    despojos: {
+      title: 'Despojos y renovación espiritual | El Oráculo Dorado',
+      description:
+        'Conoce los despojos como prácticas tradicionales de limpieza y renovación espiritual, sin garantías ni sustitución de apoyo profesional.',
     },
   },
   home: {
@@ -253,12 +258,16 @@ const es = {
   },
   services: {
     eyebrow: 'Espacios de acompañamiento',
-    title: 'Nuestros servicios',
+    title: '¿Qué te gustaría transformar en tu vida?',
     intro:
-      'Explora lecturas espirituales, tarot y prácticas simbólicas. Si estás en Houston, Texas, confirma modalidad y disponibilidad antes de reservar; este sitio no publica una dirección física.',
+      'Cada historia es diferente y cada intención merece un espacio especial. Descubre nuestros servicios de orientación y acompañamiento espiritual.',
     catalogTitle: 'Conoce cada servicio',
     catalogDescription:
-      'Consulta qué ofrece cada práctica, sus límites y cómo pedir información antes de decidir.',
+      'Cada opción abre un espacio distinto de escucha, reflexión y acompañamiento. Explora con calma y elige qué conecta con tu intención.',
+    discoverButton: 'Descubrir servicio',
+    guideButton: 'Hablar con un guía espiritual',
+    whatsappButton: 'Consultar por WhatsApp',
+    detailFaqTitle: 'Preguntas frecuentes',
     items: {
       spiritual: {
         title: 'Lecturas espirituales',
@@ -268,34 +277,39 @@ const es = {
       tarot: {
         title: 'Lecturas de tarot',
         description:
-          'Una lectura simbólica para reflexionar sobre inquietudes y explorar preguntas con apertura y curiosidad.',
+          'Explora tus inquietudes sobre el amor, el trabajo y las decisiones importantes. Una lectura para reflexionar sobre tu presente y descubrir nuevas perspectivas.',
       },
       sweetening: {
-        title: 'Endulzamientos tradicionales',
+        title: 'Endulzamientos',
         description:
-          'Práctica simbólica de tradición popular enfocada en la intención personal y el autocuidado.',
+          'Rituales simbólicos enfocados en la armonía, la dulzura y las intenciones personales en tus relaciones.',
       },
       love: {
-        title: 'Rituales tradicionales del amor',
+        title: 'Amarres y rituales de unión',
         description:
-          'Rituales de reflexión personal inspirados en tradiciones, sin intervenir en la voluntad de otras personas.',
+          'Conoce nuestras prácticas tradicionales de intención afectiva y reflexión sobre los vínculos sentimentales. Siempre respetando la voluntad y autonomía de cada persona.',
       },
       cleansing: {
-        title: 'Limpiezas energéticas',
+        title: 'Limpiezas espirituales',
         description:
-          'Un ritual de renovación simbólica para acompañar momentos de cambio, pausa y bienestar personal.',
+          'Un espacio de renovación simbólica para quienes desean cerrar etapas y comenzar un nuevo ciclo.',
       },
       harmony: {
         title: 'Armonización espiritual',
         description:
           'Prácticas reflexivas para cultivar una sensación de calma, equilibrio y conexión contigo.',
       },
+      despojos: {
+        title: 'Despojos',
+        description:
+          'Conoce nuestras prácticas tradicionales de limpieza y renovación espiritual.',
+      },
     },
     disclaimer:
-      'Estos servicios tienen un carácter espiritual, simbólico y reflexivo. No garantizan resultados ni sustituyen atención profesional.',
-    closingTitle: '¿Tienes dudas sobre qué elegir?',
+      'Las prácticas son de carácter espiritual, simbólico y reflexivo. No garantizan resultados, no controlan las decisiones de otras personas ni sustituyen atención profesional.',
+    closingTitle: '¿No sabes qué servicio elegir?',
     closingDescription:
-      'Escríbenos y te explicaremos cada opción con claridad, para que decidas sin presión.',
+      'Cuéntanos qué estás buscando y te orientaremos sobre las opciones disponibles.',
     relatedTitle: 'Explora otros servicios',
     relatedDescription:
       'Compara otras opciones de acompañamiento y consulta con libertad la que mejor responda a tus preguntas.',
@@ -342,6 +356,16 @@ const es = {
         'El tarot se presenta como una práctica simbólica y de reflexión, no como certeza, diagnóstico ni sustituto de asesoría profesional. La modalidad para Houston se confirma por contacto; no se publica una dirección física.',
       localNote:
         'Para una lectura de tarot en Houston, TX, contacta para confirmar disponibilidad y modalidad antes de reservar.',
+      faqs: [
+        {
+          question: '¿La lectura predice el futuro?',
+          answer: 'No. El tarot se ofrece como una práctica simbólica para reflexionar; no garantiza resultados ni reemplaza asesoría profesional.',
+        },
+        {
+          question: '¿Qué necesito preparar?',
+          answer: 'Puedes compartir la inquietud que deseas explorar. La modalidad y cualquier detalle de la consulta se confirman al contactar.',
+        },
+      ],
     },
     sweetening: {
       intro:
@@ -363,6 +387,16 @@ const es = {
         'No se garantizan resultados ni se ofrecen prácticas para controlar a otra persona. La disponibilidad y modalidad para Houston deben confirmarse por contacto; no se publica una sede física.',
       localNote:
         'Si buscas endulzamientos tradicionales en Houston, confirma por contacto la disponibilidad y el formato; este sitio no indica un local.',
+      faqs: [
+        {
+          question: '¿Un endulzamiento garantiza cambios en una relación?',
+          answer: 'No. Es una práctica simbólica y no garantiza resultados ni cambia la voluntad o las decisiones de otra persona.',
+        },
+        {
+          question: '¿Qué incluye la práctica?',
+          answer: 'Los detalles disponibles se explican antes de cualquier decisión. Esta página no anuncia materiales, duración ni condiciones.',
+        },
+      ],
     },
     love: {
       intro:
@@ -384,6 +418,16 @@ const es = {
         'Ningún ritual garantiza un resultado ni puede asegurar cambios en una relación. Consulta por contacto la disponibilidad y modalidad para Houston; no se publica una dirección física.',
       localNote:
         'Para conocer si hay disponibilidad de rituales tradicionales del amor en Houston, consulta directamente. No se anuncia una sede física.',
+      faqs: [
+        {
+          question: '¿Un amarre puede controlar la voluntad de otra persona?',
+          answer: 'No. El enfoque respeta la autonomía de cada persona y no promete influir ni garantizar cambios en sus sentimientos o decisiones.',
+        },
+        {
+          question: '¿Puedo consultar antes de decidir?',
+          answer: 'Sí. Puedes preguntar por el alcance, la modalidad y la disponibilidad antes de decidir libremente si quieres continuar.',
+        },
+      ],
     },
     cleansing: {
       intro:
@@ -405,6 +449,16 @@ const es = {
         'Una limpieza energética no diagnostica ni trata condiciones de salud y no sustituye atención profesional. Para Houston, confirma modalidad y disponibilidad; el sitio no publica un local.',
       localNote:
         'La modalidad y disponibilidad de limpiezas energéticas en Houston se confirman por contacto; no se indica una dirección de atención.',
+      faqs: [
+        {
+          question: '¿Una limpieza espiritual sustituye atención profesional?',
+          answer: 'No. Es una práctica simbólica de reflexión y no diagnostica ni trata condiciones de salud.',
+        },
+        {
+          question: '¿Cómo se desarrolla la práctica?',
+          answer: 'La información concreta sobre el enfoque y la modalidad se confirma al consultar; no se publican pasos, materiales ni duración.',
+        },
+      ],
     },
     harmony: {
       intro:
@@ -426,6 +480,44 @@ const es = {
         'La armonización espiritual es una práctica simbólica y no reemplaza servicios profesionales. Consulta por contacto la disponibilidad y modalidad para Houston; no se publica una sede física.',
       localNote:
         'Para armonización espiritual en Houston, confirma la disponibilidad y el formato antes de reservar. No se anuncia una ubicación física.',
+    },
+    despojos: {
+      intro:
+        'Conoce los despojos como prácticas tradicionales de limpieza y renovación espiritual, presentadas desde una perspectiva simbólica y reflexiva.',
+      sections: [
+        {
+          title: 'En qué consiste',
+          body: 'Los despojos forman parte de distintas tradiciones espirituales. Esta página ofrece información general y no atribuye resultados garantizados a la práctica.',
+          points: [
+            'Explorar qué significa esta práctica para ti',
+            'Preguntar por su enfoque antes de decidir',
+            'Mantener tus límites y decisiones personales',
+          ],
+        },
+        {
+          title: 'Cómo se desarrolla',
+          body: 'Los pasos, la modalidad y cualquier otro detalle se explican directamente al consultar. No se publican materiales, duración ni condiciones específicas.',
+          points: [
+            'Solicitar información clara antes de continuar',
+            'Decidir libremente si la opción es adecuada para ti',
+          ],
+        },
+      ],
+      expectationsTitle: 'Información clara, sin garantías',
+      expectations:
+        'Los despojos se presentan como una práctica tradicional y simbólica. No garantizan cambios, no sustituyen atención profesional y no implican resultados de salud o económicos.',
+      localNote:
+        'La modalidad y disponibilidad se confirman al contactar. No se publica una dirección física ni información específica sobre materiales o duración.',
+      faqs: [
+        {
+          question: '¿Qué incluye un despojo?',
+          answer: 'Los detalles concretos no están publicados y se deben consultar antes de decidir. No se anuncian materiales ni duración.',
+        },
+        {
+          question: '¿Se garantizan resultados?',
+          answer: 'No. Se describe como una práctica tradicional y simbólica, sin garantías ni sustitución de apoyo profesional.',
+        },
+      ],
     },
   },
   faq: {

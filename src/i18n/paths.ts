@@ -34,6 +34,10 @@ export const serviceRoutes: Record<ServiceKey, Record<Language, string>> = {
     es: '/es/servicios/armonizacion-espiritual',
     en: '/en/services/spiritual-harmony',
   },
+  despojos: {
+    es: '/es/servicios/despojos',
+    en: '/en/services/spiritual-cleansings',
+  },
 };
 
 const normalizePath = (pathname: string) => pathname.replace(/\/+$/, '') || '/';
