@@ -118,17 +118,17 @@ const en = {
   },
   tarotDraw: {
     eyebrow: 'A moment for you',
-    title: 'Choose a tarot card for reflection',
+    title: 'Listen to what the cards awaken within you',
     description:
       'Take a symbolic pause to explore the cards. If you are looking for a tarot reading in Houston, TX, contact us to confirm format and availability; no physical address is listed.',
-    instruction: 'Focus on what you would like to explore and choose one of the three cards.',
+    introDescription: 'A moment of stillness. A question worth listening to.',
+    instruction: 'Focus on what you would like to explore.',
+    stopButton: 'Stop the deck',
     reselectButton: 'Choose again',
     discoverInterpretation: 'Discover interpretation',
     reflectionLabel: 'Your reflection',
-    chooseCard: 'Choose your card',
-    selectedCard: 'Selected card',
-    selectedMarker: 'Selected',
-    imagePending: 'Illustration not available yet.',
+    reserveButton: 'Book a reading',
+    exploreButton: 'Explore El Oráculo Dorado',
     disclaimer:
       'A symbolic spiritual entertainment experience; not a prediction, diagnosis or guarantee about the future. Illustrations presented by El Oráculo Dorado; some are AI-generated and are not original Rider-Waite-Smith reproductions.',
     cards: {

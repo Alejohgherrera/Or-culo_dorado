@@ -2784,3 +2784,585 @@ img {
     grid-template-columns: 1fr;
   }
 }
+/* Cinematic tarot introduction */
+.tarot-cinema {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  place-items: center;
+  padding: clamp(88px, 12vh, 132px) 24px 48px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(84, 33, 111, 0.28), transparent 42%),
+    radial-gradient(ellipse at 50% 100%, rgba(84, 33, 111, 0.12), transparent 52%),
+    #0b0b0b;
+  transition: opacity 650ms ease, transform 650ms ease, min-height 650ms ease;
+}
+
+.tarot-cinema::before {
+  position: absolute;
+  z-index: -1;
+  inset: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  content: "";
+  pointer-events: none;
+}
+
+.tarot-cinema-glow {
+  position: absolute;
+  z-index: -2;
+  top: 28%;
+  left: 50%;
+  width: min(680px, 90vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(84, 33, 111, 0.14);
+  filter: blur(85px);
+  pointer-events: none;
+}
+
+.tarot-cinema-particles {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tarot-cinema-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+  animation: tarot-particle-drift 8s ease-in-out infinite;
+  opacity: 0.48;
+}
+
+.tarot-cinema-topbar {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: clamp(30px, 6vw, 80px);
+}
+
+.tarot-cinema-language {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tarot-cinema-language button {
+  padding: 8px 5px;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 231, 193, 0.5);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.tarot-cinema-language button[aria-pressed="true"] {
+  color: var(--gold-light);
+}
+
+.tarot-cinema-content {
+  position: relative;
+  display: flex;
+  width: min(920px, 100%);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tarot-cinema-brand {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-bottom: 27px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tarot-cinema-brand img {
+  width: 76px;
+  height: 76px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.62);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 42px rgba(84, 33, 111, 0.5);
+}
+
+.tarot-cinema-brand-tagline {
+  color: rgba(245, 231, 193, 0.55);
+  font-family: "DM Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+}
+
+.tarot-cinema-eyebrow {
+  justify-content: center;
+  color: var(--gold-light);
+}
+
+.tarot-cinema-content > h1 {
+  max-width: 720px;
+  margin: 15px 0 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.tarot-cinema-deck {
+  position: relative;
+  width: clamp(145px, 18vw, 190px);
+  aspect-ratio: 0.66;
+  margin: 27px 0 22px;
+  perspective: 900px;
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.tarot-cinema-deck.is-hidden {
+  display: none;
+}
+
+.tarot-cinema-deck-card {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.66);
+  border-radius: 7px;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(84, 33, 111, 0.65), transparent 55%),
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(212, 175, 55, 0.06) 10px 11px),
+    linear-gradient(145deg, #21152a, #0d0b10 72%);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(212, 175, 55, 0.035);
+  color: var(--gold-light);
+  place-items: center;
+  transform-origin: 50% 85%;
+}
+
+.tarot-cinema-deck-card::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(212, 175, 55, 0.27);
+  content: "";
+}
+
+.tarot-cinema-card-sigil {
+  display: grid;
+  width: 66px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(212, 175, 55, 0.15);
+  font-size: 37px;
+  place-items: center;
+}
+
+.tarot-cinema-deck-card:nth-child(1) {
+  transform: rotate(-9deg) translate(-9px, 3px);
+}
+
+.tarot-cinema-deck-card:nth-child(2) {
+  transform: rotate(-5deg) translate(-5px, 1px);
+}
+
+.tarot-cinema-deck-card:nth-child(3) {
+  transform: rotate(-1deg);
+}
+
+.tarot-cinema-deck-card:nth-child(4) {
+  transform: rotate(4deg) translate(5px, -1px);
+}
+
+.tarot-cinema-deck-card:nth-child(5) {
+  transform: rotate(8deg) translate(9px, -2px);
+}
+
+.tarot-cinema[data-phase="shuffling"] .tarot-cinema-deck-card:nth-child(1) {
+  animation: tarot-shuffle-left 1.55s ease-in-out infinite;
+}
+
+.tarot-cinema[data-phase="shuffling"] .tarot-cinema-deck-card:nth-child(2) {
+  animation: tarot-shuffle-left 1.8s ease-in-out -0.45s infinite;
+}
+
+.tarot-cinema[data-phase="shuffling"] .tarot-cinema-deck-card:nth-child(3) {
+  animation: tarot-shuffle-center 1.65s ease-in-out -0.2s infinite;
+}
+
+.tarot-cinema[data-phase="shuffling"] .tarot-cinema-deck-card:nth-child(4) {
+  animation: tarot-shuffle-right 1.7s ease-in-out -0.65s infinite;
+}
+
+.tarot-cinema[data-phase="shuffling"] .tarot-cinema-deck-card:nth-child(5) {
+  animation: tarot-shuffle-right 1.5s ease-in-out -0.3s infinite;
+}
+
+.tarot-cinema-prompt {
+  max-width: 540px;
+  min-height: 27px;
+  margin: 0 0 20px;
+  color: rgba(245, 231, 193, 0.84);
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.4vw, 25px);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.tarot-cinema-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tarot-cinema-action {
+  min-height: 48px;
+}
+
+.tarot-cinema-explore {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 0;
+  background: transparent;
+  color: var(--gold-light);
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  transition: color 180ms ease;
+}
+
+.tarot-cinema-explore:hover {
+  color: var(--ivory);
+}
+
+.tarot-cinema-revelation {
+  display: grid;
+  width: min(940px, 100%);
+  grid-template-columns: minmax(180px, 0.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 70px);
+  margin: 27px 0 30px;
+  text-align: left;
+}
+
+.tarot-cinema-flip-card {
+  width: min(100%, 260px);
+  aspect-ratio: 0.68;
+  justify-self: center;
+  perspective: 1200px;
+}
+
+.tarot-cinema-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 950ms cubic-bezier(0.2, 0.72, 0.24, 1);
+}
+
+.tarot-cinema-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-cinema-card-back,
+.tarot-cinema-card-front {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.82);
+  border-radius: 6px;
+  backface-visibility: hidden;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.48), 0 0 42px rgba(84, 33, 111, 0.22);
+}
+
+.tarot-cinema-card-back {
+  display: grid;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(84, 33, 111, 0.52), transparent 51%),
+    repeating-linear-gradient(45deg, transparent 0 8px, rgba(212, 175, 55, 0.055) 8px 9px),
+    linear-gradient(150deg, #21152a, #0d0b10 72%);
+  color: var(--gold-light);
+  font-size: 68px;
+  place-items: center;
+}
+
+.tarot-cinema-card-back::before,
+.tarot-cinema-card-back::after {
+  position: absolute;
+  content: "";
+}
+
+.tarot-cinema-card-back::before {
+  inset: 11px;
+  border: 1px solid rgba(212, 175, 55, 0.54);
+}
+
+.tarot-cinema-card-back::after {
+  inset: 21px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.tarot-cinema-card-front {
+  display: grid;
+  padding: 8px;
+  transform: rotateY(180deg);
+  background: #100e11;
+  place-items: center;
+}
+
+.tarot-cinema-card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tarot-cinema-card-pending {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.27);
+  color: var(--gold-light);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+
+.tarot-cinema-card-pending-star {
+  font-size: 64px;
+  text-shadow: 0 0 28px rgba(212, 175, 55, 0.3);
+}
+
+.tarot-cinema-card-pending strong {
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.tarot-cinema-reading .eyebrow {
+  color: var(--gold-light);
+}
+
+.tarot-cinema-reading h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin: 12px 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(33px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.tarot-cinema-reading h2 span {
+  color: var(--gold-light);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+.tarot-cinema-reading > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.tarot-cinema-reading > strong {
+  display: block;
+  margin: 20px 0 6px;
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.tarot-cinema-reading > p.tarot-cinema-reflection {
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.tarot-cinema-reading > p.tarot-cinema-art-note {
+  margin-top: 15px;
+  color: rgba(183, 173, 156, 0.8);
+  font-size: 11px;
+}
+
+.tarot-cinema-disclaimer {
+  position: absolute;
+  right: 30px;
+  bottom: 17px;
+  left: 30px;
+  max-width: 860px;
+  margin: 0 auto;
+  color: rgba(183, 173, 156, 0.62);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tarot-cinema[data-phase="intro"] .tarot-cinema-brand,
+.tarot-cinema[data-phase="intro"] .tarot-cinema-eyebrow,
+.tarot-cinema[data-phase="intro"] .tarot-cinema-content > h1,
+.tarot-cinema[data-phase="intro"] .tarot-cinema-prompt {
+  animation: tarot-appear 1.2s ease both;
+}
+
+.tarot-cinema[data-phase="intro"] .tarot-cinema-deck {
+  animation: tarot-deck-appear 1.4s 0.2s ease both;
+}
+
+.tarot-cinema.is-leaving {
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+}
+
+@keyframes tarot-appear {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes tarot-deck-appear {
+  from {
+    transform: translateY(20px) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes tarot-particle-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(var(--particle-drift), -24px, 0);
+    opacity: 0.72;
+  }
+}
+
+@keyframes tarot-shuffle-left {
+  0%, 100% {
+    transform: rotate(-9deg) translate(-9px, 3px);
+  }
+  50% {
+    transform: rotate(-17deg) translate(-27px, -10px);
+  }
+}
+
+@keyframes tarot-shuffle-center {
+  0%, 100% {
+    transform: rotate(-1deg) translateY(0);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-15px);
+  }
+}
+
+@keyframes tarot-shuffle-right {
+  0%, 100% {
+    transform: rotate(8deg) translate(9px, -2px);
+  }
+  50% {
+    transform: rotate(17deg) translate(27px, -9px);
+  }
+}
+
+@media (max-width: 700px) {
+  .tarot-cinema {
+    min-height: 100svh;
+    padding: 88px 24px 64px;
+  }
+
+  .tarot-cinema::before {
+    inset: 9px;
+  }
+
+  .tarot-cinema-revelation {
+    width: min(500px, 100%);
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 22px 0;
+  }
+
+  .tarot-cinema-flip-card {
+    width: clamp(148px, 44vw, 210px);
+  }
+
+  .tarot-cinema-reading {
+    text-align: center;
+  }
+
+  .tarot-cinema-reading h2 {
+    justify-content: center;
+  }
+
+  .tarot-cinema-topbar {
+    top: 14px;
+    right: 25px;
+  }
+
+  .tarot-cinema-disclaimer {
+    right: 22px;
+    left: 22px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 420px) {
+  .tarot-cinema {
+    padding-inline: 18px;
+  }
+
+  .tarot-cinema-brand {
+    font-size: 16px;
+    letter-spacing: 0.12em;
+  }
+
+  .tarot-cinema-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .tarot-cinema-action {
+    padding-inline: 13px;
+    font-size: 11px;
+  }
+}

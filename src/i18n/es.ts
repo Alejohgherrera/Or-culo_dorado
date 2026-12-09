@@ -119,18 +119,17 @@ const es = {
   },
   tarotDraw: {
     eyebrow: 'Una experiencia para ti',
-    title: 'Elige una carta de tarot para reflexionar',
+    title: 'Escucha lo que las cartas despiertan en ti',
     description:
       'Haz una pausa simbólica para explorar las cartas. Si buscas una lectura de tarot en Houston, TX, consulta la modalidad y disponibilidad antes de reservar; no publicamos una dirección física.',
-    instruction:
-      'Concéntrate en aquello que deseas explorar y elige una de las tres cartas.',
+    introDescription: 'Un instante de calma. Una pregunta que merece ser escuchada.',
+    instruction: 'Concéntrate en aquello que deseas explorar.',
+    stopButton: 'Detener el mazo',
     reselectButton: 'Volver a elegir',
     discoverInterpretation: 'Descubrir interpretación',
     reflectionLabel: 'Tu reflexión',
-    chooseCard: 'Elige tu carta',
-    selectedCard: 'Carta seleccionada',
-    selectedMarker: 'Seleccionada',
-    imagePending: 'Ilustración no disponible por ahora.',
+    reserveButton: 'Reservar una lectura',
+    exploreButton: 'Explorar El Oráculo Dorado',
     disclaimer:
       'Experiencia simbólica y de entretenimiento espiritual; no es una predicción, diagnóstico ni garantía sobre el futuro. Ilustraciones presentadas por El Oráculo Dorado; algunas fueron generadas con IA y no son reproducciones originales Rider-Waite-Smith.',
     cards: {

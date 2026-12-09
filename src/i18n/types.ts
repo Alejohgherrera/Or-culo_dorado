@@ -64,14 +64,14 @@ export interface Translation {
     eyebrow: string;
     title: string;
     description: string;
+    introDescription: string;
     instruction: string;
+    stopButton: string;
     reselectButton: string;
     discoverInterpretation: string;
     reflectionLabel: string;
-    chooseCard: string;
-    selectedCard: string;
-    selectedMarker: string;
-    imagePending: string;
+    reserveButton: string;
+    exploreButton: string;
     disclaimer: string;
     cards: Record<TarotCardKey, {
       name: string;

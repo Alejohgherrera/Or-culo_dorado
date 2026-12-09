@@ -14,6 +14,7 @@ optimizer resizes large images without upscaling and writes its outputs to
 | `tarot-sun.webp` | `src/cartas/el sol.jpeg` |
 | `tarot-hermit.webp` | `src/cartas/El Hermitaño.jpeg` |
 | `tarot-temperance.webp` | `src/cartas/la templanza.jpeg` |
+| `tarot-empress.webp` | `src/cartas/La Emperatriz_ Reina de la Naturaleza.png` |
 
 ## Tarot image provenance and rights
 

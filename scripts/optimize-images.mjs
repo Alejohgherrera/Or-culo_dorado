@@ -10,6 +10,7 @@ const images = [
   { input: 'src/cartas/el sol.jpeg', output: 'src/assets/webp/tarot-sun.webp', max: 960, quality: 82 },
   { input: 'src/cartas/El Hermitan\u0303o.jpeg', output: 'src/assets/webp/tarot-hermit.webp', max: 960, quality: 82 },
   { input: 'src/cartas/la templanza.jpeg', output: 'src/assets/webp/tarot-temperance.webp', max: 960, quality: 72 },
+  { input: 'src/cartas/La Emperatriz_ Reina de la Naturaleza.png', output: 'src/assets/webp/tarot-empress.webp', max: 960, quality: 82 },
 ];
 
 for (const image of images) {
