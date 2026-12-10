@@ -28,13 +28,13 @@ const cardKeys: TarotCardKey[] = [
   'sun',
 ];
 
-const cardImages: Record<TarotCardKey, string> = {
-  highPriestess: highPriestessImage,
-  empress: empressImage,
-  hermit: hermitImage,
-  temperance: temperanceImage,
-  star: starImage,
-  sun: sunImage,
+const cardImages: Record<TarotCardKey, { src: string; width: number; height: number }> = {
+  highPriestess: { src: highPriestessImage, width: 640, height: 960 },
+  empress: { src: empressImage, width: 640, height: 960 },
+  hermit: { src: hermitImage, width: 672, height: 960 },
+  temperance: { src: temperanceImage, width: 347, height: 517 },
+  star: { src: starImage, width: 640, height: 960 },
+  sun: { src: sunImage, width: 597, height: 960 },
 };
 
 const particles = Array.from({ length: 22 }, (_, index) => ({
@@ -48,9 +48,11 @@ export default function TarotDraw() {
   const { t, pathFor, language, switchLanguage } = useLocale();
   const [phase, setPhase] = useState<ExperiencePhase>('intro');
   const [selectedCardKey, setSelectedCardKey] = useState<TarotCardKey | null>(null);
+  const [loadedCardKey, setLoadedCardKey] = useState<TarotCardKey | null>(null);
   const [cardFlipped, setCardFlipped] = useState(false);
   const deckRef = useRef<HTMLDivElement>(null);
   const stopAnimationsRef = useRef<Animation[]>([]);
+  const preloadedImagesRef = useRef(new Map<TarotCardKey, HTMLImageElement>());
   const exploreTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export default function TarotDraw() {
       next: ExperiencePhase;
       delay: number;
     }>> = {
-      intro: { next: 'shuffling', delay: 1900 },
+      intro: { next: 'shuffling', delay: 750 },
       stopping: { next: 'revealing', delay: 1150 },
       revealing: { next: 'revealed', delay: 950 },
     };
@@ -98,6 +100,14 @@ export default function TarotDraw() {
     const selectedIndex = Math.floor(Math.random() * cardKeys.length);
     const selectedCard = cardKeys[selectedIndex];
     const deckIndex = selectedIndex % 5;
+    setLoadedCardKey(null);
+    if (!preloadedImagesRef.current.has(selectedCard)) {
+      const image = new Image();
+      image.decoding = 'async';
+      image.fetchPriority = 'high';
+      image.src = cardImages[selectedCard].src;
+      preloadedImagesRef.current.set(selectedCard, image);
+    }
     stopAnimationsRef.current.forEach((animation) => animation.cancel());
     stopAnimationsRef.current = [];
 
@@ -137,6 +147,7 @@ export default function TarotDraw() {
     stopAnimationsRef.current.forEach((animation) => animation.cancel());
     stopAnimationsRef.current = [];
     setSelectedCardKey(null);
+    setLoadedCardKey(null);
     setPhase('shuffling');
   };
 
@@ -239,9 +250,13 @@ export default function TarotDraw() {
                   {selectedImage && (
                     <img
                       alt={selectedCard.imageAlt}
-                      className="tarot-cinema-card-art"
+                      className={`tarot-cinema-card-art${loadedCardKey === selectedCardKey ? ' is-loaded' : ''}`}
                       decoding="async"
-                      src={selectedImage}
+                      height={selectedImage.height}
+                      loading="eager"
+                      onLoad={() => setLoadedCardKey(selectedCardKey)}
+                      src={selectedImage.src}
+                      width={selectedImage.width}
                     />
                   )}
                 </div>
