@@ -32,6 +32,7 @@ export interface Translation {
     viewAll: string;
     consultation: string;
     whatsapp: string;
+    whatsappMessage: string;
     unavailable: string;
     menu: string;
     closeMenu: string;

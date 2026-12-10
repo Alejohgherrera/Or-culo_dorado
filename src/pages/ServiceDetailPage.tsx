@@ -2,7 +2,7 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import ServiceCard from '../components/ServiceCard';
-import { whatsappUrl } from '../config/contact';
+import { whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
@@ -18,6 +18,7 @@ const relatedServices: Record<ServiceKey, ServiceKey[]> = {
 
 export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceKey }) {
   const { t, pathFor } = useLocale();
+  const whatsappUrl = whatsappUrlWithMessage(t.shared.whatsappMessage);
   const service = t.services.items[serviceKey];
   const detail = t.serviceDetails[serviceKey];
 

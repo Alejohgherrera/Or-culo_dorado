@@ -22,6 +22,7 @@ const es = {
     viewAll: 'Ver todos los servicios',
     consultation: 'Consultar',
     whatsapp: 'Consultar por WhatsApp',
+    whatsappMessage: 'Hola, quiero obtener información sobre sus servicios.',
     unavailable: 'Próximamente',
     menu: 'Abrir menú',
     closeMenu: 'Cerrar menú',

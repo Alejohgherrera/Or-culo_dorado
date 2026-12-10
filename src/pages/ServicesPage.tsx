@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
-import { whatsappUrl } from '../config/contact';
+import { whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
@@ -16,6 +16,7 @@ const serviceKeys: ServiceKey[] = [
 
 export default function ServicesPage() {
   const { t, pathFor } = useLocale();
+  const whatsappUrl = whatsappUrlWithMessage(t.shared.whatsappMessage);
 
   return (
     <>

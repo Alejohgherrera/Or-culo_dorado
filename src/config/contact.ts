@@ -12,6 +12,6 @@ export const contactConfig = {
   instagramUrl: import.meta.env.VITE_INSTAGRAM_URL?.trim() || providedSocialLinks.instagramUrl,
 };
 
-export const whatsappUrl = contactConfig.whatsappNumber
-  ? `https://wa.me/${contactConfig.whatsappNumber}`
+export const whatsappUrlWithMessage = (message: string) => contactConfig.whatsappNumber
+  ? `https://wa.me/${contactConfig.whatsappNumber}?text=${encodeURIComponent(message)}`
   : undefined;

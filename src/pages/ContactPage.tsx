@@ -1,11 +1,12 @@
 import { ArrowUpRight, Facebook, Instagram, Mail, MessageCircle } from 'lucide-react';
 import PageMetadata from '../components/PageMetadata';
 import ContactForm from '../components/ContactForm';
-import { contactConfig, whatsappUrl } from '../config/contact';
+import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 
 export default function ContactPage() {
   const { t } = useLocale();
+  const whatsappUrl = whatsappUrlWithMessage(t.shared.whatsappMessage);
 
   return (
     <>

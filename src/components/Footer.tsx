@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { contactConfig, whatsappUrl } from '../config/contact';
+import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { PageKey } from '../i18n/types';
 import BrandMark from './BrandMark';
@@ -9,6 +9,7 @@ const navItems: PageKey[] = ['about', 'services', 'faq', 'contact', 'privacy'];
 
 export default function Footer() {
   const { t, pathFor } = useLocale();
+  const whatsappUrl = whatsappUrlWithMessage(t.shared.whatsappMessage);
 
   return (
     <footer className="site-footer">
