@@ -22,11 +22,13 @@ export const initializeAnalytics = () => {
   const { ga4Id, gtmId, metaPixelId } = analyticsConfig;
 
   if (/^G-[A-Z0-9]+$/i.test(ga4Id)) {
-    injectScript('ga4-script', `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`);
     window.dataLayer = window.dataLayer ?? [];
-    window.gtag = (...args: unknown[]) => window.dataLayer?.push(args);
+    window.gtag = function () {
+      window.dataLayer?.push(arguments);
+    };
     window.gtag('js', new Date());
     window.gtag('config', ga4Id, { send_page_view: false });
+    injectScript('ga4-script', `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`);
   }
 
   if (/^GTM-[A-Z0-9]+$/i.test(gtmId)) {
