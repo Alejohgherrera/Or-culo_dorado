@@ -114,6 +114,7 @@ export interface Translation {
     discoverButton: string;
     guideButton: string;
     whatsappButton: string;
+    emailButton: string;
     detailFaqTitle: string;
     items: Record<ServiceKey, { title: string; description: string; imageAlt: string }>;
     disclaimer: string;

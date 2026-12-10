@@ -266,6 +266,7 @@ const en = {
     discoverButton: 'Discover service',
     guideButton: 'Talk to a spiritual guide',
     whatsappButton: 'Enquire on WhatsApp',
+    emailButton: 'Enquire by email',
     detailFaqTitle: 'Frequently asked questions',
     items: {
       spiritual: {

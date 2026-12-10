@@ -1,8 +1,8 @@
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import ServiceCard from '../components/ServiceCard';
-import { whatsappUrlWithMessage } from '../config/contact';
+import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
@@ -52,25 +52,37 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
             <h2>{detail.expectationsTitle}</h2>
             <p>{detail.expectations}</p>
             <p className="service-local-note">{detail.localNote}</p>
-            {whatsappUrl ? (
-              <a
-                className="button button-primary"
-                href={whatsappUrl}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <MessageCircle aria-hidden="true" size={16} />
-                {t.services.whatsappButton}
-                <ArrowUpRight aria-hidden="true" size={15} />
-              </a>
-            ) : (
-              <>
-                <Link className="button button-primary" to={pathFor('contact')}>
-                  {t.shared.contactUs}
-                </Link>
-                <p className="service-whatsapp-note">{t.contact.whatsappUnavailable}</p>
-              </>
-            )}
+            <div className="service-detail-actions">
+              {whatsappUrl ? (
+                <a
+                  className="button button-primary"
+                  href={whatsappUrl}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <MessageCircle aria-hidden="true" size={16} />
+                  {t.services.whatsappButton}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </a>
+              ) : (
+                <>
+                  <Link className="button button-primary" to={pathFor('contact')}>
+                    {t.shared.contactUs}
+                  </Link>
+                  <p className="service-whatsapp-note">{t.contact.whatsappUnavailable}</p>
+                </>
+              )}
+              {contactConfig.email && (
+                <a
+                  className="button button-ghost"
+                  href={`mailto:${contactConfig.email}`}
+                >
+                  <Mail aria-hidden="true" size={16} />
+                  {t.services.emailButton}
+                  <ArrowUpRight aria-hidden="true" size={15} />
+                </a>
+              )}
+            </div>
             <Link className="text-link" to={pathFor('faq')}>
               {t.shared.readMore} · {t.nav.faq}
             </Link>

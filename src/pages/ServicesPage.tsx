@@ -1,8 +1,9 @@
+import { Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
-import { whatsappUrlWithMessage } from '../config/contact';
+import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
@@ -49,22 +50,30 @@ export default function ServicesPage() {
         <span className="eyebrow">{t.brand.name}</span>
         <h2>{t.services.closingTitle}</h2>
         <p>{t.services.closingDescription}</p>
-        {whatsappUrl ? (
-          <a
-            className="button button-primary"
-            href={whatsappUrl}
-            rel="noreferrer"
-            target="_blank"
-          >
-            {t.services.guideButton}
-          </a>
-        ) : (
-          <>
+        <div className="closing-cta-actions">
+          {whatsappUrl ? (
+            <a
+              className="button button-primary"
+              href={whatsappUrl}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {t.services.guideButton}
+            </a>
+          ) : (
             <Link className="button button-primary" to={pathFor('contact')}>
               {t.services.guideButton}
             </Link>
-            <p className="services-whatsapp-note">{t.contact.whatsappUnavailable}</p>
-          </>
+          )}
+          {contactConfig.email && (
+            <a className="button button-ghost" href={`mailto:${contactConfig.email}`}>
+              <Mail aria-hidden="true" size={16} />
+              {t.services.emailButton}
+            </a>
+          )}
+        </div>
+        {!whatsappUrl && (
+          <p className="services-whatsapp-note">{t.contact.whatsappUnavailable}</p>
         )}
       </section>
     </>

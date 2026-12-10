@@ -1,4 +1,4 @@
-import { ArrowRight, Instagram, Facebook } from 'lucide-react';
+import { ArrowRight, Instagram, Facebook, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import FaqAccordion from '../components/FaqAccordion';
 import PageMetadata from '../components/PageMetadata';
@@ -166,6 +166,11 @@ export default function HomePage() {
           <a href={contactConfig.instagramUrl} rel="noreferrer" target="_blank">
             <Instagram size={16} aria-hidden="true" /> {t.footer.socialInstagram}
           </a>
+          {contactConfig.email && (
+            <a href={`mailto:${contactConfig.email}`}>
+              <Mail size={16} aria-hidden="true" /> {contactConfig.email}
+            </a>
+          )}
         </div>
       </section>
     </>

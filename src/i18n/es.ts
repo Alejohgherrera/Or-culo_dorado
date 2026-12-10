@@ -268,6 +268,7 @@ const es = {
     discoverButton: 'Descubrir servicio',
     guideButton: 'Hablar con un guía espiritual',
     whatsappButton: 'Consultar por WhatsApp',
+    emailButton: 'Consultar por correo',
     detailFaqTitle: 'Preguntas frecuentes',
     items: {
       spiritual: {

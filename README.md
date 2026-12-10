@@ -35,7 +35,7 @@ Copia `.env.example` como `.env` y completa solo los valores disponibles:
 | --- | --- |
 | `VITE_SITE_URL` | URL canónica del sitio; configurada para `https://oraculo-dorado.vercel.app` en producción. Cámbiala si se usa otro dominio. |
 | `VITE_WHATSAPP_NUMBER` | Número internacional con código de país, solo dígitos. Mientras esté vacío, WhatsApp permanece desactivado. |
-| `VITE_CONTACT_EMAIL` | Dirección de recepción. Permite que el formulario prepare el mensaje en la aplicación de correo del visitante. |
+| `VITE_CONTACT_EMAIL` | Dirección oficial de contacto (`el.oraculo.dorado.1@gmail.com` por defecto en `src/config/contact.ts`). Puede sobrescribirse mediante esta variable de entorno y permite preparar mensajes desde el formulario y enlaces `mailto:`. |
 | `VITE_FACEBOOK_URL` / `VITE_INSTAGRAM_URL` | Enlaces sociales; por defecto usan los perfiles proporcionados por el cliente y pueden sobrescribirse. |
 | `VITE_GA4_ID` | ID de Google Analytics 4 (`G-...`). |
 | `VITE_GTM_ID` | ID de Google Tag Manager (`GTM-...`). |
