@@ -274,36 +274,43 @@ const es = {
         title: 'Lecturas espirituales',
         description:
           'Un espacio de conversación e introspección para observar tu momento presente desde nuevas perspectivas.',
+        imageAlt: 'Carta de tarot de El Ermitaño en un paisaje de montaña.',
       },
       tarot: {
         title: 'Lecturas de tarot',
         description:
           'Explora tus inquietudes sobre el amor, el trabajo y las decisiones importantes. Una lectura para reflexionar sobre tu presente y descubrir nuevas perspectivas.',
+        imageAlt: 'Cartas de tarot, esfera de cristal y velas en un ambiente místico.',
       },
       sweetening: {
         title: 'Endulzamientos',
         description:
           'Rituales simbólicos enfocados en la armonía, la dulzura y las intenciones personales en tus relaciones.',
+        imageAlt: 'Miel, flores y una vela para un ritual simbólico de endulzamiento.',
       },
       love: {
         title: 'Amarres y rituales de unión',
         description:
           'Conoce nuestras prácticas tradicionales de intención afectiva y reflexión sobre los vínculos sentimentales. Siempre respetando la voluntad y autonomía de cada persona.',
+        imageAlt: 'Rosas rojas, velas y corazones decorativos para un ritual de amor.',
       },
       cleansing: {
         title: 'Limpiezas espirituales',
         description:
           'Un espacio de renovación simbólica para quienes desean cerrar etapas y comenzar un nuevo ciclo.',
+        imageAlt: 'Salvia humeante, cuarzos y velas para una limpieza energética.',
       },
       harmony: {
         title: 'Armonización espiritual',
         description:
           'Prácticas reflexivas para cultivar una sensación de calma, equilibrio y conexión contigo.',
+        imageAlt: 'La carta del tarot La Estrella bajo un cielo nocturno.',
       },
       despojos: {
         title: 'Despojos',
         description:
           'Conoce nuestras prácticas tradicionales de limpieza y renovación espiritual.',
+        imageAlt: 'Hierbas, cuarzos y velas en un baño simbólico de purificación y renovación.',
       },
     },
     disclaimer:

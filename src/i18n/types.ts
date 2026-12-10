@@ -115,7 +115,7 @@ export interface Translation {
     guideButton: string;
     whatsappButton: string;
     detailFaqTitle: string;
-    items: Record<ServiceKey, { title: string; description: string }>;
+    items: Record<ServiceKey, { title: string; description: string; imageAlt: string }>;
     disclaimer: string;
     closingTitle: string;
     closingDescription: string;

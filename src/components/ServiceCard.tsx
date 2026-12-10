@@ -13,12 +13,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
-import empressImage from '../assets/webp/tarot-empress.webp';
+import cleansingImage from "../imagenes/Sauge et esprits _ 4 traditions, un même rituel_ – Aura Senteurs.jpg";
+import despojosImage from "../imagenes/13 erros em banhos energéticos e como evitá-los - Seja guiado por conhecimentos milenares e encontre a magia que reside dentro de você.jpg";
 import hermitImage from '../assets/webp/tarot-hermit.webp';
-import highPriestessImage from '../assets/webp/tarot-high-priestess.webp';
+import loveImage from "../imagenes/Shop The Perfect Valentine's Day Gifts Collection_ – IGLU.jpg";
+import sweeteningImage from '../imagenes/Ritual de Fin de Año para atraer el Amor_ pareja, reconciliación o fortalecer vínculo.jpg';
 import starImage from '../assets/webp/tarot-star.webp';
-import sunImage from '../assets/webp/tarot-sun.webp';
-import temperanceImage from '../assets/webp/tarot-temperance.webp';
+import tarotImage from '../imagenes/Free Tarot Readings Online — Card Spreads _ MysticPull.jpg';
 
 const serviceIcons: Record<ServiceKey, LucideIcon> = {
   spiritual: Sparkles,
@@ -30,14 +31,14 @@ const serviceIcons: Record<ServiceKey, LucideIcon> = {
   despojos: Droplets,
 };
 
-const serviceImages: Record<ServiceKey, string> = {
-  spiritual: hermitImage,
-  tarot: highPriestessImage,
-  sweetening: sunImage,
-  love: empressImage,
-  cleansing: temperanceImage,
-  harmony: starImage,
-  despojos: hermitImage,
+const serviceImages: Record<ServiceKey, { src: string; objectPosition: string }> = {
+  spiritual: { src: hermitImage, objectPosition: 'center 27%' },
+  tarot: { src: tarotImage, objectPosition: 'center 50%' },
+  sweetening: { src: sweeteningImage, objectPosition: 'center 50%' },
+  love: { src: loveImage, objectPosition: 'center 48%' },
+  cleansing: { src: cleansingImage, objectPosition: 'center 50%' },
+  harmony: { src: starImage, objectPosition: 'center 27%' },
+  despojos: { src: despojosImage, objectPosition: 'center 48%' },
 };
 
 interface ServiceCardProps {
@@ -99,7 +100,13 @@ export default function ServiceCard({
     >
       {variant === 'visual' ? (
         <div className="service-card-art">
-          <img alt="" decoding="async" loading="lazy" src={serviceImages[serviceKey]} />
+          <img
+            alt={service.imageAlt}
+            decoding="async"
+            loading="lazy"
+            src={serviceImages[serviceKey].src}
+            style={{ objectPosition: serviceImages[serviceKey].objectPosition }}
+          />
           <span aria-hidden="true" className="service-card-art-shade" />
           <span className="service-index">{index !== undefined ? `0${index + 1}` : '✦'}</span>
           <span className="service-card-art-icon">

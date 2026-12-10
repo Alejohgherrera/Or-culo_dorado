@@ -272,36 +272,43 @@ const en = {
         title: 'Spiritual readings',
         description:
           'A space for conversation and introspection to consider your present moment from new perspectives.',
+        imageAlt: 'The Hermit tarot card in a mountain landscape.',
       },
       tarot: {
         title: 'Tarot readings',
         description:
           'Explore concerns about love, work and important decisions. A reading to reflect on the present and discover new perspectives.',
+        imageAlt: 'Tarot cards, a crystal ball and candles in a mystical setting.',
       },
       sweetening: {
         title: 'Sweetening rituals',
         description:
           'Symbolic rituals focused on harmony, sweetness and personal intentions in your relationships.',
+        imageAlt: 'Honey, flowers and a candle for a symbolic sweetening ritual.',
       },
       love: {
         title: 'Love and union rituals',
         description:
           'Explore traditional practices centered on affection and reflection about relationships, always respecting each person’s autonomy and choices.',
+        imageAlt: 'Red roses, candles and decorative hearts for a love ritual.',
       },
       cleansing: {
         title: 'Spiritual cleansing',
         description:
           'A symbolic space for renewal for those looking to close one chapter and begin a new one.',
+        imageAlt: 'Burning sage, crystals and candles for an energy cleansing.',
       },
       harmony: {
         title: 'Spiritual harmony',
         description:
           'Reflective practices to nurture a sense of calm, balance and connection with yourself.',
+        imageAlt: 'The Star tarot card beneath a night sky.',
       },
       despojos: {
         title: 'Traditional cleansing rituals',
         description:
           'Learn about traditional spiritual cleansing and renewal practices.',
+        imageAlt: 'Herbs, crystals and candles in a symbolic cleansing and renewal bath.',
       },
     },
     disclaimer:
