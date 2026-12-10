@@ -28,14 +28,36 @@ const routes = [
 ];
 
 const escapeXml = (value) =>
-  value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
+  value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
 const canonicalSiteUrl = siteUrl ? new URL(siteUrl).origin : '';
 const entries = siteUrl
   ? routes
-      .flatMap(([spanish, english]) => [
-        `<url><loc>${escapeXml(canonicalSiteUrl + spanish)}</loc><xhtml:link rel="alternate" hreflang="es" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="es-US" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="en" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="en-US" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(canonicalSiteUrl + spanish)}"/></url>`,
-        `<url><loc>${escapeXml(canonicalSiteUrl + english)}</loc><xhtml:link rel="alternate" hreflang="es" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="es-US" href="${escapeXml(canonicalSiteUrl + spanish)}"/><xhtml:link rel="alternate" hreflang="en" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="en-US" href="${escapeXml(canonicalSiteUrl + english)}"/><xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(canonicalSiteUrl + spanish)}"/></url>`,
-      ])
+      .flatMap(([spanish, english]) =>
+        [
+          { path: spanish, spanish, english },
+          { path: english, spanish, english },
+        ].map(({ path, spanish: spanishPath, english: englishPath }) => {
+          const loc = escapeXml(canonicalSiteUrl + path);
+          const spanishUrl = escapeXml(canonicalSiteUrl + spanishPath);
+          const englishUrl = escapeXml(canonicalSiteUrl + englishPath);
+
+          return [
+            '  <url>',
+            `    <loc>${loc}</loc>`,
+            `    <xhtml:link rel="alternate" hreflang="es" href="${spanishUrl}"/>`,
+            `    <xhtml:link rel="alternate" hreflang="es-US" href="${spanishUrl}"/>`,
+            `    <xhtml:link rel="alternate" hreflang="en" href="${englishUrl}"/>`,
+            `    <xhtml:link rel="alternate" hreflang="en-US" href="${englishUrl}"/>`,
+            `    <xhtml:link rel="alternate" hreflang="x-default" href="${spanishUrl}"/>`,
+            '  </url>',
+          ].join('\n');
+        }),
+      )
       .join('\n')
   : '';
 
