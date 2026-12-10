@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowRight, RotateCcw, Sparkles } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
 import brandMark from '../assets/webp/brand-mark.webp';
 import empressImage from '../assets/webp/tarot-empress.webp';
 import hermitImage from '../assets/webp/tarot-hermit.webp';
@@ -8,6 +7,7 @@ import highPriestessImage from '../assets/webp/tarot-high-priestess.webp';
 import starImage from '../assets/webp/tarot-star.webp';
 import sunImage from '../assets/webp/tarot-sun.webp';
 import temperanceImage from '../assets/webp/tarot-temperance.webp';
+import { whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { Language, TarotCardKey } from '../i18n/types';
 
@@ -44,8 +44,14 @@ const particles = Array.from({ length: 22 }, (_, index) => ({
   drift: `${(index % 2 ? 1 : -1) * (12 + (index % 5) * 7)}px`,
 }));
 
+const tarotReservationMessage = (language: Language, cardName: string) => (
+  language === 'es'
+    ? `Hola, quiero reservar una lectura de tarot con El Oráculo Dorado. Acabo de realizar la selección de mi carta: ${cardName}. Me gustaría recibir información sobre cómo reservar una consulta.`
+    : `Hello, I would like to book a tarot reading with El Oráculo Dorado. I just selected my card: ${cardName}. I would like more information about booking a reading.`
+);
+
 export default function TarotDraw() {
-  const { t, pathFor, language, switchLanguage } = useLocale();
+  const { t, language, switchLanguage } = useLocale();
   const [phase, setPhase] = useState<ExperiencePhase>('intro');
   const [selectedCardKey, setSelectedCardKey] = useState<TarotCardKey | null>(null);
   const [loadedCardKey, setLoadedCardKey] = useState<TarotCardKey | null>(null);
@@ -167,6 +173,9 @@ export default function TarotDraw() {
 
   const selectedCard = selectedCardKey ? t.tarotDraw.cards[selectedCardKey] : null;
   const selectedImage = selectedCardKey ? cardImages[selectedCardKey] : null;
+  const reservationUrl = selectedCard
+    ? whatsappUrlWithMessage(tarotReservationMessage(language, selectedCard.name))
+    : undefined;
 
   return (
     <section
@@ -293,10 +302,26 @@ export default function TarotDraw() {
           )}
           {phase === 'revealed' && (
             <>
-              <Link className="button button-primary tarot-cinema-action" to={pathFor('contact')}>
-                {t.tarotDraw.reserveButton}
-                <ArrowRight aria-hidden="true" size={16} />
-              </Link>
+              {reservationUrl ? (
+                <a
+                  className="button button-primary tarot-cinema-action"
+                  href={reservationUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {t.tarotDraw.reserveButton}
+                  <ArrowRight aria-hidden="true" size={16} />
+                </a>
+              ) : (
+                <button
+                  className="button button-primary button-disabled tarot-cinema-action"
+                  disabled
+                  title={t.contact.whatsappUnavailable}
+                  type="button"
+                >
+                  {t.tarotDraw.reserveButton}
+                </button>
+              )}
               <button
                 className="button button-outline tarot-cinema-action"
                 onClick={chooseAgain}
