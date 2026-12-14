@@ -125,7 +125,11 @@ export default function ServiceCard({
       <span className="service-price-tag">{service.priceLabel}</span>
       <h3>{service.title}</h3>
       <p>{service.description}</p>
-      <Link className="text-link" to={pathForService(serviceKey)}>
+      <Link
+        aria-label={variant === 'visual' ? `${t.services.discoverButton}: ${service.title}` : undefined}
+        className="text-link"
+        to={pathForService(serviceKey)}
+      >
         {variant === 'visual' ? t.services.discoverButton : t.shared.readMore}
         <ArrowUpRight size={15} aria-hidden="true" />
       </Link>

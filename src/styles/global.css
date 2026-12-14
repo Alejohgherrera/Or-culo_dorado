@@ -3929,6 +3929,18 @@ img {
   font-size: 11px;
 }
 
+.service-card-visual > .text-link::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: "";
+}
+
+.service-card-visual:focus-within {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
 .service-card-visual:hover {
   transform: translateY(-5px);
   border-color: rgba(212, 175, 55, 0.58);
