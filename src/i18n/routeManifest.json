@@ -1,0 +1,18 @@
+{
+  "siteUrl": "https://eloraculodorado.com",
+  "routes": {
+    "home": "/es/",
+    "about": "/es/nosotros",
+    "services": "/es/servicios",
+    "faq": "/es/preguntas-frecuentes",
+    "contact": "/es/contacto",
+    "privacy": "/es/privacidad"
+  },
+  "serviceRoutes": {
+    "love": "/es/amarres-de-amor/",
+    "sweetening": "/es/endulzamientos/",
+    "tarot": "/es/tarot/",
+    "cleansing": "/es/limpiezas-espirituales/",
+    "spiritual": "/es/servicios/lecturas-espirituales"
+  }
+}

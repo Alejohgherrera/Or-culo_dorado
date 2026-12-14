@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { trackWhatsAppClick } from '../config/analytics';
 import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { PageKey } from '../i18n/types';
@@ -32,7 +33,18 @@ export default function Footer() {
             <a
               aria-disabled={!whatsappUrl}
               href={whatsappUrl}
-              onClick={(event) => !whatsappUrl && event.preventDefault()}
+              onClick={(event) => {
+                if (!whatsappUrl) {
+                  event.preventDefault();
+                  return;
+                }
+                trackWhatsAppClick(
+                  { service: 'general', placement: 'footer' },
+                  event.currentTarget,
+                );
+              }}
+              rel="noreferrer"
+              target="_blank"
               title={!whatsappUrl ? t.contact.whatsappUnavailable : undefined}
             >
               {t.shared.whatsapp}

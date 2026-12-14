@@ -1,4 +1,3 @@
-export type Language = 'es' | 'en';
 export type PageKey = 'home' | 'about' | 'services' | 'faq' | 'contact' | 'privacy';
 export type SeoPageKey = PageKey | ServiceKey;
 export type TarotCardKey =
@@ -7,15 +6,31 @@ export type TarotCardKey =
   | 'sun'
   | 'hermit'
   | 'temperance'
-  | 'empress';
+  | 'empress'
+  | 'fivePentacles'
+  | 'lovers'
+  | 'wheelOfFortune';
+export type TarotReadingCategory = 'relationships' | 'workMoney' | 'personal';
+export type TarotSpreadPosition = 'current' | 'unnoticed' | 'guidance';
+
+export interface TarotCardContent {
+  name: string;
+  romanNumeral: string;
+  imageAlt: string;
+  category: TarotReadingCategory;
+  keywords: string[];
+  generalInterpretation: string;
+  categoryInterpretations: Record<TarotReadingCategory, string>;
+  positionInterpretations: Record<TarotSpreadPosition, string>;
+  reflection: string;
+  question: string;
+}
 export type ServiceKey =
-  | 'spiritual'
-  | 'tarot'
-  | 'sweetening'
   | 'love'
+  | 'sweetening'
+  | 'tarot'
   | 'cleansing'
-  | 'harmony'
-  | 'despojos';
+  | 'spiritual';
 
 export interface Translation {
   brand: {
@@ -36,7 +51,6 @@ export interface Translation {
     unavailable: string;
     menu: string;
     closeMenu: string;
-    language: string;
     skipToContent: string;
     backHome: string;
     ethicalNote: string;
@@ -44,11 +58,19 @@ export interface Translation {
   seo: Record<SeoPageKey, { title: string; description: string }>;
   home: {
     eyebrow: string;
+    h1: string;
     titleLineOne: string;
     titleLineTwo: string;
     description: string;
+    introParagraphs: string[];
     heroNote: string;
     heroCaption: string;
+    featuredEyebrow: string;
+    featuredTitle: string;
+    featuredDescription: string;
+    complementaryEyebrow: string;
+    complementaryTitle: string;
+    complementaryDescription: string;
     servicesEyebrow: string;
     servicesTitle: string;
     servicesDescription: string;
@@ -68,20 +90,29 @@ export interface Translation {
     description: string;
     introDescription: string;
     instruction: string;
+    focusLabel: string;
+    categories: Record<TarotReadingCategory, string>;
+    positions: Record<TarotSpreadPosition, string>;
+    revealProgress: string;
+    unrevealedCardLabel: string;
+    cardCategoryLabel: string;
+    keywordsLabel: string;
+    positionMessageLabel: string;
+    focusInterpretationLabel: string;
+    generalInterpretationLabel: string;
+    moreMeaningsLabel: string;
+    reflectionLabel: string;
+    questionLabel: string;
+    summaryTitle: string;
+    summaryIntro: string;
+    summaryInterpretation: string;
+    summaryQuestionLabel: string;
+    invitation: string;
     stopButton: string;
     reselectButton: string;
-    discoverInterpretation: string;
-    reflectionLabel: string;
     reserveButton: string;
     exploreButton: string;
     disclaimer: string;
-    cards: Record<TarotCardKey, {
-      name: string;
-      romanNumeral: string;
-      imageAlt: string;
-      interpretation: string;
-      reflection: string;
-    }>;
   };
   process: {
     eyebrow: string;
@@ -111,23 +142,50 @@ export interface Translation {
     intro: string;
     catalogTitle: string;
     catalogDescription: string;
+    featuredBadge: string;
+    complementaryBadge: string;
     discoverButton: string;
     guideButton: string;
     whatsappButton: string;
     emailButton: string;
     detailFaqTitle: string;
-    items: Record<ServiceKey, { title: string; description: string; imageAlt: string }>;
+    items: Record<ServiceKey, {
+      title: string;
+      description: string;
+      imageAlt: string;
+      priceLabel: string;
+      whatsappMessage: string;
+    }>;
     disclaimer: string;
     closingTitle: string;
     closingDescription: string;
     relatedTitle: string;
     relatedDescription: string;
   };
+  tarotPackages: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    note: string;
+    items: {
+      id: 'basic' | 'complete' | 'deep';
+      name: string;
+      price: string;
+      duration: string;
+      features: string[];
+      description: string;
+      buttonLabel: string;
+      whatsappMessage: string;
+    }[];
+  };
   serviceDetails: Record<ServiceKey, {
-    intro: string;
+    h1: string;
+    intro: string[];
     sections: { title: string; body: string; points: string[] }[];
     expectationsTitle: string;
     expectations: string;
+    pricingTitle: string;
+    pricingNote: string;
     localNote: string;
     faqs?: { question: string; answer: string }[];
   }>;
@@ -166,6 +224,14 @@ export interface Translation {
     title: string;
     intro: string;
     sections: { title: string; description: string }[];
+  };
+  notFound: {
+    seoTitle: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+    backHome: string;
+    exploreServices: string;
   };
   footer: {
     description: string;

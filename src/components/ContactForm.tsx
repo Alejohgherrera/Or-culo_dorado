@@ -5,7 +5,7 @@ import { useLocale } from '../i18n/LocaleContext';
 type FormStatus = 'idle' | 'configured' | 'unconfigured';
 
 export default function ContactForm() {
-  const { t, language } = useLocale();
+  const { t } = useLocale();
   const [status, setStatus] = useState<FormStatus>('idle');
 
   const setValidationMessage = (
@@ -40,13 +40,9 @@ export default function ContactForm() {
     const senderEmail = String(formData.get('email'));
     const service = String(formData.get('service'));
     const message = String(formData.get('message'));
-    const subject = encodeURIComponent(
-      language === 'en' ? `Enquiry from ${name}` : `Consulta de ${name}`,
-    );
+    const subject = encodeURIComponent(`Consulta de ${name}`);
     const body = encodeURIComponent(
-      language === 'en'
-        ? `Name: ${name}\nEmail: ${senderEmail}\nService: ${service}\n\n${message}`
-        : `Nombre: ${name}\nCorreo: ${senderEmail}\nServicio: ${service}\n\n${message}`,
+      `Nombre: ${name}\nCorreo: ${senderEmail}\nServicio: ${service}\n\n${message}`,
     );
     window.location.href = `mailto:${contactConfig.email}?subject=${subject}&body=${body}`;
     setStatus('configured');

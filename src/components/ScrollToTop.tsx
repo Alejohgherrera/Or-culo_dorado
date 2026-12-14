@@ -6,6 +6,8 @@ interface ScrollPosition {
   y: number;
 }
 
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export default function ScrollToTop() {
   const location = useLocation();
   const navigationType = useNavigationType();
@@ -21,7 +23,7 @@ export default function ScrollToTop() {
     };
   }, []);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const currentLocationKey = currentLocationKeyRef.current;
     if (currentLocationKey) {
       scrollPositionsRef.current.set(currentLocationKey, {
