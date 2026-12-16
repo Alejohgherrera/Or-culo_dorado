@@ -132,7 +132,12 @@ export default function HomePage() {
                           {t.services.whatsappButton}
                         </a>
                       )}
-                      <Link className="button button-ghost" to={pathForService(key)}>
+                      {/* Stretched over the whole card via .featured-service-link::after. */}
+                      <Link
+                        aria-label={`${t.services.discoverButton}: ${item.title}`}
+                        className="button button-ghost featured-service-link"
+                        to={pathForService(key)}
+                      >
                         {t.services.discoverButton}
                         <ArrowRight aria-hidden="true" size={15} />
                       </Link>

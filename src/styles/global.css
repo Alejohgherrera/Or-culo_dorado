@@ -17,6 +17,7 @@
   --muted: #b7ad9c;
   --line: rgba(212, 175, 55, 0.2);
   --serif: "Cormorant Garamond", Georgia, serif;
+  --header-height: 89px;
   color-scheme: dark;
 }
 
@@ -27,7 +28,7 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: calc(var(--header-height) + 12px);
 }
 
 body {
@@ -110,7 +111,7 @@ img {
 
 .header-inner {
   display: flex;
-  min-height: 88px;
+  min-height: calc(var(--header-height) - 1px);
   align-items: center;
   justify-content: space-between;
   gap: 30px;
@@ -882,7 +883,8 @@ img {
   min-height: 440px;
   align-items: flex-end;
   overflow: hidden;
-  padding: 0 0 70px;
+  /* The header is position:absolute on these pages, so it takes no space. */
+  padding: calc(var(--header-height) + clamp(36px, 5vw, 64px)) 0 70px;
   background:
     linear-gradient(90deg, rgba(9, 8, 12, 0.97), rgba(9, 8, 12, 0.55)),
     radial-gradient(ellipse at 80% 45%, rgba(84, 33, 111, 0.42), transparent 50%),
@@ -1253,8 +1255,8 @@ img {
     width: min(100% - 44px, 650px);
   }
 
-  .header-inner {
-    min-height: 76px;
+  :root {
+    --header-height: 77px;
   }
 
   .mobile-menu-toggle {
@@ -1394,7 +1396,7 @@ img {
 
 @media (max-width: 560px) {
   html {
-    scroll-padding-top: 76px;
+    scroll-padding-top: calc(var(--header-height) + 12px);
   }
 
   .container {
@@ -3929,14 +3931,15 @@ img {
   font-size: 11px;
 }
 
-.service-card-visual > .text-link::after {
+/* The card's only link is stretched over the whole card (no nested links). */
+.service-card > .text-link::after {
   position: absolute;
   z-index: 2;
   inset: 0;
   content: "";
 }
 
-.service-card-visual:focus-within {
+.service-card:focus-within {
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
 }
@@ -4089,15 +4092,18 @@ img {
 
 /* Commercial Home, Featured Services, Tarot Packages, Pricing & 404 */
 
-.hero-commercial-h1 {
-  max-width: 820px;
+.hero .hero-commercial-h1 {
+  max-width: 900px;
   margin: 18px 0 0;
   color: var(--ivory);
   font-family: var(--serif);
-  font-size: clamp(38px, 5vw, 62px);
+  /* ~56px on tablets, ~71px at 1280px, capped at 76px on wide screens. */
+  font-size: clamp(44px, 3.2vw + 30px, 76px);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.04;
+  /* Avoids orphans without moving the em dash to the start of a line. */
+  text-wrap: pretty;
 }
 
 .hero-intro-copy {
@@ -4122,6 +4128,7 @@ img {
 }
 
 .featured-service-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -4159,6 +4166,29 @@ img {
 
 .featured-service-card:hover .featured-service-media img {
   transform: scale(1.03);
+}
+
+.featured-service-card:focus-within {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* "Descubrir" covers the whole card; the WhatsApp button stays on top. */
+.featured-service-link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+/* A transform would make the button the overlay's containing block. */
+.featured-service-actions .featured-service-link:hover {
+  transform: none;
+}
+
+.featured-service-actions > a:not(.featured-service-link) {
+  position: relative;
+  z-index: 2;
 }
 
 .featured-service-badge {
@@ -4572,7 +4602,7 @@ img {
 }
 
 @media (max-width: 850px) {
-  .hero-commercial-h1,
+  .hero .hero-commercial-h1,
   .hero-intro-copy {
     margin-inline: auto;
   }
@@ -4599,8 +4629,10 @@ img {
     line-height: 1.06;
   }
 
-  .hero-commercial-h1 {
-    font-size: clamp(30px, 8vw, 40px);
+  .hero .hero-commercial-h1 {
+    /* 36px on 320-360px phones, ~37px at 390px, 40px from ~430px. */
+    font-size: clamp(36px, 6vw + 14px, 40px);
+    line-height: 1.06;
   }
 
   .featured-service-body {
