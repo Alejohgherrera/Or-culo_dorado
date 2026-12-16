@@ -37,10 +37,7 @@ export default function ContactPage() {
                   event.preventDefault();
                   return;
                 }
-                trackWhatsAppClick(
-                  { service: 'general', placement: 'contact' },
-                  event.currentTarget,
-                );
+                trackWhatsAppClick({ service: 'general', placement: 'contact' });
               }}
               rel="noreferrer"
               target="_blank"

@@ -56,11 +56,8 @@ export default function ServicesPage() {
             <a
               className="button button-primary"
               href={whatsappUrl}
-              onClick={(event) =>
-                trackWhatsAppClick(
-                  { service: 'general', placement: 'services_closing' },
-                  event.currentTarget,
-                )}
+              onClick={() =>
+                trackWhatsAppClick({ service: 'general', placement: 'services_closing' })}
               rel="noreferrer"
               target="_blank"
             >

@@ -454,11 +454,8 @@ export default function TarotDraw() {
               <a
                 className="button button-primary tarot-cinema-action"
                 href={reservationUrl}
-                onClick={(event) =>
-                  trackWhatsAppClick(
-                    { service: 'tarot', placement: 'tarot_draw' },
-                    event.currentTarget,
-                  )}
+                onClick={() =>
+                  trackWhatsAppClick({ service: 'tarot', placement: 'tarot_draw' })}
                 rel="noopener noreferrer"
                 target="_blank"
               >

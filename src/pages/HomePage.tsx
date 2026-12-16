@@ -61,11 +61,8 @@ export default function HomePage() {
               <a
                 className="button button-primary"
                 href={whatsappUrl}
-                onClick={(event) =>
-                  trackWhatsAppClick(
-                    { service: 'general', placement: 'hero' },
-                    event.currentTarget,
-                  )}
+                onClick={() =>
+                  trackWhatsAppClick({ service: 'general', placement: 'hero' })}
                 rel="noreferrer"
                 target="_blank"
               >
@@ -123,11 +120,11 @@ export default function HomePage() {
                         <a
                           className="button button-primary"
                           href={serviceWhatsapp}
-                          onClick={(event) =>
-                            trackWhatsAppClick(
-                              { service: getWhatsAppService(key), placement: 'service_card' },
-                              event.currentTarget,
-                            )}
+                          onClick={() =>
+                            trackWhatsAppClick({
+                              service: getWhatsAppService(key),
+                              placement: 'service_card',
+                            })}
                           rel="noreferrer"
                           target="_blank"
                         >
@@ -255,10 +252,7 @@ export default function HomePage() {
                 event.preventDefault();
                 return;
               }
-              trackWhatsAppClick(
-                { service: 'general', placement: 'home_closing' },
-                event.currentTarget,
-              );
+              trackWhatsAppClick({ service: 'general', placement: 'home_closing' });
             }}
             rel="noreferrer"
             target="_blank"

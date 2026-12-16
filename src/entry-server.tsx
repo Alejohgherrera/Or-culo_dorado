@@ -2,21 +2,26 @@ import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import App from './App';
+import { CookieConsentProvider } from './components/CookieConsent';
 import ScrollToTop from './components/ScrollToTop';
 import { createPageSeoMetadata } from './seo/metadata';
 import { LocaleProvider } from './i18n/LocaleContext';
 import { getSeoPageKey } from './i18n/paths';
 import es from './i18n/es';
 
+// Same provider tree as main.tsx so hydration matches. On the server the
+// provider has no stored preference and never renders the banner.
 function renderApplication(pathname: string) {
   return renderToString(
     <StrictMode>
-      <StaticRouter location={pathname}>
-        <ScrollToTop />
-        <LocaleProvider>
-          <App />
-        </LocaleProvider>
-      </StaticRouter>
+      <CookieConsentProvider>
+        <StaticRouter location={pathname}>
+          <ScrollToTop />
+          <LocaleProvider>
+            <App />
+          </LocaleProvider>
+        </StaticRouter>
+      </CookieConsentProvider>
     </StrictMode>,
   );
 }

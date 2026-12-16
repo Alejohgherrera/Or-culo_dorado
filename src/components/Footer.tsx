@@ -5,11 +5,13 @@ import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { PageKey } from '../i18n/types';
 import BrandMark from './BrandMark';
+import { useCookieConsent } from './CookieConsent';
 
 const navItems: PageKey[] = ['about', 'services', 'faq', 'contact', 'privacy'];
 
 export default function Footer() {
   const { t, pathFor } = useLocale();
+  const { openPreferences } = useCookieConsent();
   const whatsappUrl = whatsappUrlWithMessage(t.shared.whatsappMessage);
 
   return (
@@ -27,6 +29,9 @@ export default function Footer() {
                 {t.nav[item]}
               </Link>
             ))}
+            <button className="footer-settings-link" onClick={openPreferences} type="button">
+              Configurar cookies
+            </button>
           </div>
           <div className="footer-column">
             <h2>{t.footer.connect}</h2>
@@ -38,10 +43,7 @@ export default function Footer() {
                   event.preventDefault();
                   return;
                 }
-                trackWhatsAppClick(
-                  { service: 'general', placement: 'footer' },
-                  event.currentTarget,
-                );
+                trackWhatsAppClick({ service: 'general', placement: 'footer' });
               }}
               rel="noreferrer"
               target="_blank"

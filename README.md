@@ -34,8 +34,7 @@ npm run preview
 ## Configuración
 
 El código consulta `VITE_WHATSAPP_NUMBER`, `VITE_CONTACT_EMAIL`,
-`VITE_FACEBOOK_URL`, `VITE_INSTAGRAM_URL`, `VITE_GA4_ID`,
-`VITE_META_PIXEL_ID` y `VITE_GSC_VERIFICATION`.
+`VITE_FACEBOOK_URL`, `VITE_INSTAGRAM_URL` y `VITE_GSC_VERIFICATION`. Para pruebas de analítica fuera de producción también lee `VITE_ANALYTICS_ENV`, `VITE_TEST_GTM_ID`, `VITE_TEST_GA4_MEASUREMENT_ID` y `VITE_TEST_META_PIXEL_ID`.
 
 Copia `.env.example` como `.env` y completa solo los valores disponibles:
 
@@ -45,9 +44,9 @@ Copia `.env.example` como `.env` y completa solo los valores disponibles:
 | `VITE_WHATSAPP_NUMBER` | Número internacional con código de país, solo dígitos. Si falta o no es válido, se usa el número oficial definido en `src/config/contact.ts`. |
 | `VITE_CONTACT_EMAIL` | Dirección oficial de contacto (`el.oraculo.dorado.1@gmail.com` por defecto en `src/config/contact.ts`). Puede sobrescribirse mediante esta variable de entorno y permite preparar mensajes desde el formulario y enlaces `mailto:`. |
 | `VITE_FACEBOOK_URL` / `VITE_INSTAGRAM_URL` | Enlaces sociales; por defecto usan los perfiles proporcionados por el cliente y pueden sobrescribirse. |
-| `VITE_GA4_ID` | ID de GA4 (`G-WL13R6W3FL`), usado como alternativa directa solo si GTM no está instalado. En producción, GA4 se gestiona mediante GTM. |
 | `VITE_GSC_VERIFICATION` | Token de verificación de Google Search Console (opcional si ya se usa archivo HTML). |
-| `VITE_META_PIXEL_ID` | ID numérico de Meta Pixel (opcional). |
+| `VITE_ANALYTICS_ENV` | Solo pruebas. Con el valor `test`, habilita los destinos `VITE_TEST_*` en hosts que no son de producción. |
+| `VITE_TEST_GTM_ID` / `VITE_TEST_GA4_MEASUREMENT_ID` / `VITE_TEST_META_PIXEL_ID` | Solo pruebas. Contenedor GTM, GA4 y Meta Pixel de prueba. Los IDs de producción se rechazan aquí. |
 
 ### Variables recomendadas en Vercel (Producción)
 
@@ -56,17 +55,39 @@ Configura estas variables en **Project Settings → Environment Variables** en V
 - `VITE_WHATSAPP_NUMBER=15205981736`
 - `VITE_CONTACT_EMAIL=el.oraculo.dorado.1@gmail.com`
 
-Google Tag Manager se instala con el snippet del contenedor `GTM-PLPCS9KC` en `index.html`; no requiere una variable de entorno. La configuración de GA4 en producción debe usar el ID `G-WL13R6W3FL` dentro del contenedor GTM. Con el snippet presente, `analytics.ts` no carga gtag.js directamente y envía los eventos de la aplicación a `dataLayer`, evitando una segunda inicialización directa de GA4. La alternativa `VITE_GA4_ID` solo se utiliza si el snippet GTM no está presente.
+No configures `VITE_ANALYTICS_ENV` ni `VITE_TEST_*` en Producción.
 
-### Eventos de clic de WhatsApp
+## Analítica y consentimiento
 
-Cada enlace de WhatsApp instrumentado envía una sola entrada `whatsapp_click` desde React a `dataLayer`, con `service`, `placement`, `page_path`, `page_title`, `link_url` y `link_text`. Los clics de paquetes de Tarot conservan además sus parámetros de paquete y precio.
+- **Consent Mode v2:** `src/main.tsx` ejecuta `bootstrapConsentState()` antes de montar React. Encola `gtag('consent', 'default', …)` con `analytics_storage`, `ad_storage`, `ad_user_data` y `ad_personalization` en `denied` y, a continuación, aplica la preferencia guardada (`consent update`).
+- **Aviso de cookies:** `src/components/CookieConsent.tsx`. La elección se guarda en `localStorage` (`el-oraculo-consent-preferences-v1`) y puede cambiarse desde «Configurar cookies» en el pie de página. La categoría Marketing solo se muestra si el entorno tiene un Meta Pixel configurado; en producción no lo hay, así que los indicadores publicitarios permanecen siempre denegados.
+- **GTM como único gestor:** `index.html` no contiene ningún snippet de GTM. `src/config/analytics.ts` inserta `gtm.js` solo después del consentimiento de Analítica (o de Marketing, si existe Pixel). GA4 y Meta Pixel se configuran dentro del contenedor; el código nunca carga `gtag.js` ni `fbevents.js` directamente.
+- **Entornos (`src/config/analytics-config.ts`):** en `eloraculodorado.com` y sus subdominios se usan siempre `GTM-5D328WQS` y `G-3C0CS42VSM`. En cualquier otro host (localhost, previews de Vercel) la analítica está desactivada salvo que se declare de forma explícita un entorno de prueba (`VITE_ANALYTICS_ENV=test` o `window.__ORACULO_ANALYTICS_CONFIG__`), y en ese caso se rechazan los IDs de producción.
 
-Para consumir esos parámetros en GTM, crea variables de tipo **Variable de capa de datos** para cada clave. Configura la etiqueta existente `GA4 - WhatsApp Click` con el activador **Evento personalizado** cuyo nombre sea exactamente `whatsapp_click`, y asigna los seis parámetros GA4 a sus variables de capa de datos. Retira `Click - WhatsApp` de esa etiqueta; no dejes ambos activadores conectados a la misma etiqueta, porque el clic nativo de GTM y el evento de React son señales distintas y podrían enviar dos eventos. No publiques el contenedor hasta validar el flujo en Vista previa.
+### Eventos que envía la aplicación a `dataLayer`
 
-### Navegación SPA en GTM
+| Evento | Parámetros | Cuándo |
+| --- | --- | --- |
+| `oraculo_analytics_config` | `oraculo_test_mode`, `oraculo_analytics_consent`, `oraculo_meta_marketing_consent`, `oraculo_ga4_provider_enabled`, `oraculo_meta_provider_enabled`, `ga4_measurement_id`, `meta_pixel_id` | Antes de cargar GTM y cuando cambia el consentimiento |
+| `virtual_page_view` | `page_path`, `page_location`, `page_title`, `page_referrer` | Una vez por navegación (deduplicado con la clave de React Router), solo con consentimiento de Analítica |
+| `whatsapp_click` | `service`, `placement`, `package_name`, `value`, `currency` | Clic en un botón de WhatsApp, solo con consentimiento de Analítica |
+| `oraculo_consent_update` | `oraculo_analytics_consent`, `oraculo_meta_marketing_consent` | Cambio de preferencias después de cargar GTM |
 
-React envía un evento `virtual_page_view` en cada cambio de ruta, con `page_path`, `page_location` y `page_title`. En GTM, configura el activador de tipo **Evento personalizado** con nombre `virtual_page_view` y úsalo en una etiqueta de evento GA4 `page_view`, asignando esos tres parámetros. Desactiva el envío automático de `page_view` en la etiqueta de configuración de GA4 para evitar duplicados; valida en Vista previa y DebugView antes de publicar.
+- `page_location` usa el dominio canónico y conserva solo los parámetros de atribución de la lista permitida (`utm_*`, `gclid`, `gclsrc`, `gbraid`, `wbraid`, `dclid`, `fbclid`, `msclkid`, `ttclid`). Descarta los valores con forma de correo o de teléfono internacional. Si el visitante acepta después de navegar, la primera vista conserva los parámetros de la página de llegada.
+- `page_referrer` contiene la página anterior dentro del sitio. En la primera vista vale `undefined`, de modo que GA4 usa el referente real del navegador.
+- `whatsapp_click` representa intención de contacto, no una compra. `package_name`, `value` (USD, tomado del precio publicado) y `currency` solo tienen valor en los paquetes de tarot; en el resto se envían como `undefined` para que el modelo de datos de GTM no arrastre valores de un clic anterior. Nunca se envían el teléfono, la URL de WhatsApp ni el mensaje prellenado.
+
+### Configuración requerida en GTM (`GTM-5D328WQS`)
+
+1. **Consentimiento:** activa la vista general de consentimiento. La etiqueta de Google de GA4 debe requerir `analytics_storage`.
+2. **Etiqueta de Google `G-3C0CS42VSM`:** desactiva el envío automático de `page_view` para evitar duplicados. Define `page_location` y `page_referrer` con variables de capa de datos (`page_location`, `page_referrer`), para que GA4 use siempre la URL filtrada y nunca la URL completa del navegador.
+3. **Vista de página:** crea una etiqueta de evento GA4 `page_view` con el activador de evento personalizado `virtual_page_view` y los parámetros `page_location`, `page_referrer` y `page_title`.
+4. **WhatsApp:** crea una etiqueta de evento GA4 `whatsapp_click` con el activador de evento personalizado `whatsapp_click` y los parámetros `service`, `placement`, `package_name`, `value` y `currency`. Márcalo como evento clave en GA4. No uses además un activador nativo de clic en enlaces de WhatsApp, porque duplicaría el evento.
+5. Retira el contenedor anterior `GTM-PLPCS9KC` y no publiques hasta validar en Vista previa y en DebugView.
+
+### Pruebas
+
+`npm run test:analytics` ejecuta `tests/analytics-consent.test.mjs` con Node (≥ 22.6, eliminación de tipos de TypeScript). `vite.testing.config.ts` sirve la aplicación con una configuración de prueba que nunca usa los IDs de producción.
 
 ## SEO, Prerenderizado y dominio
 

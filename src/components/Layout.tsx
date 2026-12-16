@@ -2,20 +2,22 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { initializeAnalytics, trackPageView } from '../config/analytics';
 import { useLocale } from '../i18n/LocaleContext';
+import { useCookieConsent } from './CookieConsent';
 import Footer from './Footer';
 import Header from './Header';
 
 function Analytics() {
-  const { pathname } = useLocation();
+  const { pathname, search, key } = useLocation();
+  const { preferences } = useCookieConsent();
 
   useEffect(() => {
     initializeAnalytics();
-  }, []);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => trackPageView(pathname));
+    if (!preferences) return;
+    // Wait a frame so PageMetadata has applied the new document title.
+    // The navigation key deduplicates StrictMode re-runs of this effect.
+    const frame = window.requestAnimationFrame(() => trackPageView(pathname, search, key));
     return () => window.cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [preferences, pathname, search, key]);
 
   return null;
 }

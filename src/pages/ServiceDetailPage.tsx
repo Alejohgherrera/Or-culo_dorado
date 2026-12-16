@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import ServiceCard from '../components/ServiceCard';
 import TarotDraw from '../components/TarotDraw';
-import { getWhatsAppService, trackWhatsAppClick } from '../config/analytics';
+import { getWhatsAppService, parseUsdAmount, trackWhatsAppClick } from '../config/analytics';
 import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
@@ -72,14 +72,13 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
                       <a
                         className="button button-primary tarot-package-cta"
                         href={packageWhatsappUrl}
-                        onClick={(event) =>
+                        onClick={() =>
                           trackWhatsAppClick({
                             service: 'tarot',
                             placement: 'tarot_package',
-                            packageId: pkg.id,
                             packageName: pkg.name,
-                            priceUsd: pkg.id === 'basic' ? 25 : pkg.id === 'complete' ? 45 : 75,
-                          }, event.currentTarget)}
+                            priceUsd: parseUsdAmount(pkg.price),
+                          })}
                         rel="noreferrer"
                         target="_blank"
                       >
@@ -129,11 +128,11 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
                 <a
                   className="button button-primary"
                   href={whatsappUrl}
-                  onClick={(event) =>
+                  onClick={() =>
                     trackWhatsAppClick({
                       service: getWhatsAppService(serviceKey),
                       placement: 'service_detail',
-                    }, event.currentTarget)}
+                    })}
                   rel="noreferrer"
                   target="_blank"
                 >

@@ -736,14 +736,29 @@ const es = {
           'El formulario valida los campos en tu navegador. No envía ni guarda datos en este sitio. Prepara un mensaje en la aplicación de correo que elijas hacia nuestro correo oficial para que tú decidas si enviarlo.',
       },
       {
-        title: 'Analítica y cookies',
+        title: 'Preferencias de cookies',
         description:
-          'Las etiquetas de Google Analytics, Google Tag Manager y Meta Pixel solo se activan cuando están configurados sus identificadores oficiales para medir el uso general del sitio.',
+          'En tu primera visita mostramos un aviso para aceptar o rechazar la analítica opcional. Mientras no elijas, no se carga Google Tag Manager ni Google Analytics, y los cuatro indicadores de consentimiento de Google (almacenamiento de analítica, almacenamiento publicitario, datos de usuario para publicidad y personalización de anuncios) permanecen denegados. Tu elección se guarda en el almacenamiento local de este navegador, no en una cookie ni en nuestros servidores, y se aplica también a las demás pestañas abiertas del sitio. Puedes cambiarla o retirarla en cualquier momento desde «Configurar cookies», en el pie de página.',
       },
       {
-        title: 'Enlaces externos',
+        title: 'Analítica (Google Analytics 4)',
         description:
-          'Las fuentes tipográficas se sirven desde Google Fonts. Los enlaces a WhatsApp, Facebook e Instagram te llevan a servicios de terceros, sujetos a sus propios avisos y prácticas de privacidad.',
+          'Si aceptas la analítica, el sitio carga Google Tag Manager, que administra Google Analytics 4. Los eventos que envía el sitio son dos: la visita a cada página (ruta, título, dirección de la página y página anterior dentro del sitio) y el clic en un botón de WhatsApp (tipo de servicio, ubicación del botón y, en los paquetes de tarot, el nombre del paquete y su precio publicado en dólares). Un clic en WhatsApp se registra como intención de contacto, no como una compra. De la dirección de la página solo se conservan los parámetros de campañas publicitarias (por ejemplo utm_source, utm_campaign o gclid); los demás se eliminan, y se descartan los valores que contengan un correo electrónico o un número de teléfono en formato internacional. Si aceptas después de haber navegado, la primera visita registrada conserva los parámetros de campaña de la página por la que llegaste. Los eventos nunca incluyen tu teléfono, el número de destino, la dirección de WhatsApp ni el mensaje prellenado. Google Analytics puede guardar sus propias cookies (como _ga y _ga_*) y recopilar datos técnicos, como el tipo de dispositivo, el navegador y la ubicación aproximada.',
+      },
+      {
+        title: 'Retirar el consentimiento',
+        description:
+          'Si retiras la analítica, el sitio deja de enviar eventos de inmediato, actualiza el consentimiento de Google a denegado e intenta borrar las cookies de Google Analytics accesibles desde este dominio (_ga, _ga_*, _gid y _gat*). Si Google Tag Manager ya estaba cargado, permanece en la página hasta que la recargues, pero no recibe nuevos eventos del sitio. Mientras la analítica no esté autorizada, el sitio repite ese borrado en cada visita. Retirar el consentimiento no elimina los datos que ya se hayan enviado.',
+      },
+      {
+        title: 'Publicidad',
+        description:
+          'Actualmente el sitio no utiliza Meta Pixel ni otras etiquetas publicitarias. Por eso el aviso no ofrece una categoría de marketing, los indicadores publicitarios de Google permanecen siempre denegados y, en cada visita, el sitio intenta borrar las cookies publicitarias accesibles (_gcl_*, _fbp y _fbc).',
+      },
+      {
+        title: 'Fuentes y enlaces externos',
+        description:
+          'La hoja de estilos de Google Fonts se solicita al abrir las páginas, independientemente de tus preferencias, y Google puede recibir datos técnicos de esa solicitud, como la dirección IP. Los enlaces a WhatsApp, Facebook e Instagram solo contactan esos servicios cuando los abres. El enlace de WhatsApp incluye nuestro número y un mensaje prellenado que puedes revisar antes de decidir si lo envías. Cada proveedor aplica sus propias prácticas de privacidad.',
       },
     ],
   },

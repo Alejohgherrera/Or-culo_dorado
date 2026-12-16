@@ -1,9 +1,29 @@
-import type { ServiceKey } from '../i18n/types';
+import {
+  getAnalyticsRuntimeConfig,
+  isProductionHostname,
+  isValidGa4Id,
+  isValidGtmId,
+  isValidMetaPixelId,
+  type AnalyticsRuntimeConfig,
+} from './analytics-config.ts';
+import {
+  getCurrentConsentPreferences,
+  readConsentPreferences,
+  updateConsentPreferences,
+  type ConsentPreferences,
+} from './consent.ts';
+import type { ServiceKey } from '../i18n/types.ts';
+import {
+  createVirtualPageViewEvent,
+  createWhatsAppClickEvent,
+  resolveProviderAccess,
+  sanitizeAttributionSearch,
+  shouldEmitForNavigation,
+  shouldInsertGtm,
+} from './analytics-policy.ts';
 
-const analyticsConfig = {
-  ga4Id: import.meta.env.VITE_GA4_ID?.trim() ?? '',
-  metaPixelId: import.meta.env.VITE_META_PIXEL_ID?.trim() ?? '',
-};
+export { getAnalyticsRuntimeConfig } from './analytics-config.ts';
+export { parseUsdAmount } from './analytics-policy.ts';
 
 export type WhatsAppService =
   | 'amarres'
@@ -24,6 +44,158 @@ export type WhatsAppPlacement =
   | 'contact'
   | 'footer';
 
+const CANONICAL_ORIGIN = 'https://eloraculodorado.com';
+const GTM_SCRIPT_ID = 'oraculo-gtm-script';
+
+// Campaign parameters of the landing URL, captured once per page load (memory
+// only). If the visitor consents after navigating away from the landing page,
+// the first page view still carries the campaign attribution.
+const landingAttributionSearch =
+  typeof window === 'undefined' ? '' : sanitizeAttributionSearch(window.location?.search);
+
+const getProviderAccess = (
+  config = getAnalyticsRuntimeConfig(),
+  preferences = getCurrentConsentPreferences(),
+) => {
+  const hostname = typeof window === 'undefined' ? '' : window.location.hostname;
+  const testMode = config.environment === 'test' && !isProductionHostname(hostname);
+  const productionMode = config.environment === 'production' && isProductionHostname(hostname);
+
+  return resolveProviderAccess(preferences, {
+    testMode,
+    productionMode,
+    gtmConfigured: isValidGtmId(config.gtmId),
+    ga4Configured: isValidGa4Id(config.ga4MeasurementId),
+    metaConfigured: isValidMetaPixelId(config.metaPixelId),
+  });
+};
+
+const refreshConsentFromStorage = () => {
+  const stored = readConsentPreferences();
+  const active = getCurrentConsentPreferences();
+  if (
+    active?.analytics !== stored?.analytics ||
+    active?.marketing !== stored?.marketing
+  ) {
+    updateConsentPreferences(stored);
+  }
+  return getCurrentConsentPreferences();
+};
+
+let gtmRequested = false;
+let lastAnalyticsPageViewKey = '';
+let lastMetaPageViewKey = '';
+let lastConfigurationSignature = '';
+let lastPageLocation = '';
+
+const pushGtmConfiguration = (
+  config: Required<AnalyticsRuntimeConfig>,
+  access: ReturnType<typeof getProviderAccess>,
+  preferences: ConsentPreferences,
+) => {
+  window.dataLayer = window.dataLayer ?? [];
+  const signature = [
+    config.gtmId,
+    config.ga4MeasurementId,
+    config.metaPixelId,
+    access.analytics,
+    access.marketing,
+    preferences.analytics,
+    preferences.marketing,
+  ].join('|');
+  if (signature === lastConfigurationSignature) return;
+  lastConfigurationSignature = signature;
+  window.dataLayer.push({
+    event: 'oraculo_analytics_config',
+    oraculo_test_mode: config.environment === 'test',
+    oraculo_analytics_consent: preferences.analytics,
+    oraculo_meta_marketing_consent: preferences.marketing,
+    oraculo_ga4_provider_enabled: access.analytics,
+    oraculo_meta_provider_enabled: access.marketing,
+    ga4_measurement_id: access.analytics ? config.ga4MeasurementId : '',
+    meta_pixel_id: access.marketing ? config.metaPixelId : '',
+  });
+};
+
+// GTM is the only loader: GA4 and Meta Pixel are never injected directly.
+const loadGtm = (
+  config: Required<AnalyticsRuntimeConfig>,
+  access: ReturnType<typeof getProviderAccess>,
+) => {
+  const existingScript = document.getElementById(GTM_SCRIPT_ID);
+  if (!shouldInsertGtm(Boolean(existingScript) || gtmRequested, access)) {
+    if (existingScript) gtmRequested = true;
+    return Boolean(existingScript) || gtmRequested;
+  }
+
+  window.dataLayer = window.dataLayer ?? [];
+  window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+
+  const script = document.createElement('script');
+  script.id = GTM_SCRIPT_ID;
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(config.gtmId)}`;
+  script.onload = () => {
+    window.__ORACULO_GTM_LOADED__ = true;
+  };
+  gtmRequested = true;
+  window.__ORACULO_GTM_REQUESTED__ = true;
+  window.__ORACULO_GTM_LOADED__ = false;
+  document.head.appendChild(script);
+  return true;
+};
+
+export const initializeAnalytics = () => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const preferences = refreshConsentFromStorage();
+  if (!preferences) return;
+
+  const config = getAnalyticsRuntimeConfig();
+  const access = getProviderAccess(config, preferences);
+  if (!access.loadGtm && !gtmRequested) return;
+
+  pushGtmConfiguration(config, access, preferences);
+  if (access.loadGtm) loadGtm(config, access);
+};
+
+export const trackPageView = (pathname: string, search: string, navigationKey: string) => {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const preferences = refreshConsentFromStorage();
+  if (!preferences) return;
+
+  const config = getAnalyticsRuntimeConfig();
+  const access = getProviderAccess(config, preferences);
+  if (!access.loadGtm || !gtmRequested) return;
+
+  if (access.analytics && shouldEmitForNavigation(lastAnalyticsPageViewKey, navigationKey)) {
+    lastAnalyticsPageViewKey = navigationKey;
+    const isFirstPageView = !lastPageLocation;
+    const attributionSearch =
+      isFirstPageView && !sanitizeAttributionSearch(search) ? landingAttributionSearch : search;
+    const pageView = createVirtualPageViewEvent(
+      pathname,
+      attributionSearch,
+      document.title,
+      CANONICAL_ORIGIN,
+      lastPageLocation || undefined,
+    );
+    lastPageLocation = pageView.page_location;
+    window.dataLayer?.push(pageView);
+  }
+
+  if (access.marketing && shouldEmitForNavigation(lastMetaPageViewKey, navigationKey)) {
+    lastMetaPageViewKey = navigationKey;
+    window.dataLayer?.push({ event: 'meta_page_view' });
+  }
+};
+
+export interface WhatsAppConversionPayload {
+  service: WhatsAppService;
+  placement: WhatsAppPlacement;
+  packageName?: string;
+  priceUsd?: number;
+}
+
 const serviceAnalyticsNames: Record<ServiceKey, Exclude<WhatsAppService, 'general'>> = {
   love: 'amarres',
   sweetening: 'endulzamientos',
@@ -35,144 +207,24 @@ const serviceAnalyticsNames: Record<ServiceKey, Exclude<WhatsAppService, 'genera
 export const getWhatsAppService = (service: ServiceKey): Exclude<WhatsAppService, 'general'> =>
   serviceAnalyticsNames[service];
 
-let initialized = false;
-
-const getGtmId = () =>
-  typeof document === 'undefined'
-    ? ''
-    : document.getElementById('gtm-bootstrap')?.getAttribute('data-container-id')?.trim() ?? '';
-
-const hasGtm = () => /^GTM-[A-Z0-9]+$/i.test(getGtmId());
-
-const injectScript = (id: string, src: string, async = true) => {
-  if (typeof document === 'undefined' || document.getElementById(id)) return;
-  const script = document.createElement('script');
-  script.id = id;
-  script.src = src;
-  script.async = async;
-  document.head.appendChild(script);
-};
-
-export const initializeAnalytics = () => {
-  if (typeof window === 'undefined' || initialized) return;
-  initialized = true;
-
-  const { ga4Id, metaPixelId } = analyticsConfig;
-
-  if (/^G-[A-Z0-9]+$/i.test(ga4Id) && !hasGtm()) {
-    window.dataLayer = window.dataLayer ?? [];
-    window.gtag = function () {
-      window.dataLayer?.push(arguments);
-    };
-    window.gtag('js', new Date());
-    window.gtag('config', ga4Id, { send_page_view: false });
-    injectScript('ga4-script', `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`);
-  }
-
-  if (/^\d+$/.test(metaPixelId)) {
-    const fbq: MetaPixelFunction = (...args) => {
-      if (fbq.callMethod) fbq.callMethod(...args);
-      else fbq.queue?.push(args);
-    };
-    fbq.push = fbq;
-    fbq.loaded = true;
-    fbq.version = '2.0';
-    fbq.queue = [];
-    window.fbq = fbq;
-    window._fbq = fbq;
-    injectScript(
-      'meta-pixel-script',
-      'https://connect.facebook.net/en_US/fbevents.js',
-    );
-    window.fbq('init', metaPixelId);
-  }
-};
-
-export const trackPageView = (pathname: string) => {
-  if (typeof window === 'undefined') return;
-  const { ga4Id, metaPixelId } = analyticsConfig;
-  const pageData = {
-    page_path: pathname,
-    page_location: window.location.href,
-    page_title: document.title,
-  };
-
-  if (hasGtm()) {
-    window.dataLayer = window.dataLayer ?? [];
-    window.dataLayer?.push({ event: 'virtual_page_view', ...pageData });
-  } else if (/^G-[A-Z0-9]+$/i.test(ga4Id)) {
-    window.gtag?.('event', 'page_view', pageData);
-  }
-
-  if (/^\d+$/.test(metaPixelId)) {
-    window.fbq?.('track', 'PageView');
-  }
-};
-
-export interface WhatsAppConversionPayload {
-  service: WhatsAppService;
-  placement: WhatsAppPlacement;
-  packageId?: 'basic' | 'complete' | 'deep';
-  packageName?: string;
-  priceUsd?: number;
-}
-
-export const trackWhatsAppClick = (
-  payload: WhatsAppConversionPayload,
-  link: HTMLAnchorElement,
-) => {
+// Records contact intent only. The link element is intentionally not read, so
+// the phone number, WhatsApp URL and prefilled message never reach analytics.
+export const trackWhatsAppClick = (payload: WhatsAppConversionPayload) => {
   try {
-    if (typeof window === 'undefined') return;
-    const { ga4Id, metaPixelId } = analyticsConfig;
-    const eventParams: Record<string, string | number> = {
-      event_category: 'whatsapp',
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const preferences = refreshConsentFromStorage();
+    if (!preferences?.analytics || !gtmRequested) return;
+
+    const access = getProviderAccess(getAnalyticsRuntimeConfig(), preferences);
+    if (!access.analytics) return;
+
+    window.dataLayer?.push(createWhatsAppClickEvent({
       service: payload.service,
       placement: payload.placement,
-      page_path: window.location.pathname,
-      page_title: document.title,
-      link_url: link.href,
-      link_text: link.textContent?.trim() ?? '',
-    };
-
-    if (payload.packageId) eventParams.tarot_package = payload.packageId;
-    if (payload.packageName) eventParams.package_name = payload.packageName;
-    if (payload.priceUsd !== undefined) {
-      eventParams.value = payload.priceUsd;
-      eventParams.currency = 'USD';
-    }
-
-    if (hasGtm()) {
-      window.dataLayer = window.dataLayer ?? [];
-      window.dataLayer.push({ event: 'whatsapp_click', ...eventParams });
-    } else if (/^G-[A-Z0-9]+$/i.test(ga4Id)) {
-      window.gtag?.('event', 'whatsapp_click', eventParams);
-    }
-
-    if (/^\d+$/.test(metaPixelId)) {
-      window.fbq?.('track', 'Contact', {
-        content_category: payload.service,
-        ...(payload.priceUsd !== undefined ? { value: payload.priceUsd, currency: 'USD' } : {}),
-      });
-    }
+      packageName: payload.packageName,
+      valueUsd: payload.priceUsd,
+    }));
   } catch {
     // Never block WhatsApp navigation if analytics fails.
   }
 };
-
-interface MetaPixelFunction {
-  (...args: unknown[]): void;
-  callMethod?: (...args: unknown[]) => void;
-  queue?: unknown[][];
-  push?: MetaPixelFunction;
-  loaded?: boolean;
-  version?: string;
-}
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-    fbq?: MetaPixelFunction;
-    _fbq?: MetaPixelFunction;
-  }
-}
