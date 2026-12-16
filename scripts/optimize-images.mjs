@@ -71,6 +71,13 @@ const images = [
     max: 1280,
     quality: 82,
   },
+  // "Ritual de Prosperidad y Abundancia". Copy the output to public/service-prosperity.webp.
+  {
+    input: 'src/assets/images/prosperidad-abundancia.png',
+    output: 'src/assets/webp/service-prosperity.webp',
+    max: 960,
+    quality: 82,
+  },
 ];
 
 for (const image of images) {

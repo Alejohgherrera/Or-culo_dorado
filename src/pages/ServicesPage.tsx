@@ -14,6 +14,7 @@ const serviceKeys: ServiceKey[] = [
   'tarot',
   'cleansing',
   'spiritual',
+  'prosperity',
 ];
 
 export default function ServicesPage() {

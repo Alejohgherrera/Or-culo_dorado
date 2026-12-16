@@ -658,7 +658,7 @@ test('28. Un clic WhatsApp autorizado produce una única emisión propia de la a
   globalThis.document = initial.fakeDocument;
 });
 
-test('29. El manifiesto conserva las 11 rutas canónicas declaradas por Vercel y el dominio del sitemap', async () => {
+test('29. El manifiesto conserva las 12 rutas canónicas declaradas por Vercel y el dominio del sitemap', async () => {
   const [manifestText, robotsText, vercelText] = await Promise.all([
     readFile(new URL('../src/i18n/routeManifest.json', import.meta.url), 'utf8'),
     readFile(new URL('../public/robots.txt', import.meta.url), 'utf8'),
@@ -677,7 +677,7 @@ test('29. El manifiesto conserva las 11 rutas canónicas declaradas por Vercel y
   )].sort();
 
   assert.equal(manifest.siteUrl, 'https://eloraculodorado.com');
-  assert.equal(new Set(manifestRoutes).size, 11);
+  assert.equal(new Set(manifestRoutes).size, 12);
   assert.deepEqual([...manifestRoutes].sort(), redirectDestinations);
   assert.match(robotsText, /Sitemap: https:\/\/eloraculodorado\.com\/sitemap\.xml/);
 });
@@ -693,6 +693,7 @@ test('30. Existen las nueve imágenes de Tarot requeridas y los recursos públic
     'cover.avif',
     'service-cleansing.webp',
     'service-love.webp',
+    'service-prosperity.webp',
     'service-sweetening.webp',
     'service-tarot.webp',
     'tarot-hermit.webp',

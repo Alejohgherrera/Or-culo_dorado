@@ -30,7 +30,8 @@ export type ServiceKey =
   | 'sweetening'
   | 'tarot'
   | 'cleansing'
-  | 'spiritual';
+  | 'spiritual'
+  | 'prosperity';
 
 export interface Translation {
   brand: {
@@ -155,6 +156,8 @@ export interface Translation {
       imageAlt: string;
       priceLabel: string;
       whatsappMessage: string;
+      /** Service-specific WhatsApp button label; defaults to services.whatsappButton. */
+      ctaLabel?: string;
     }>;
     disclaimer: string;
     closingTitle: string;

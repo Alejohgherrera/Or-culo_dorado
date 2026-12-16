@@ -45,7 +45,7 @@ const es = {
     services: {
       title: 'Servicios Espirituales | Amarres, Endulzamientos y Tarot – El Oráculo Dorado',
       description:
-        'Explora nuestros servicios espirituales a distancia: amarres de amor, endulzamientos, lecturas de tarot desde US$25 y limpiezas espirituales. Consulta por WhatsApp.',
+        'Servicios espirituales a distancia: amarres de amor, endulzamientos, tarot desde US$25, limpiezas espirituales y rituales de prosperidad. Consulta por WhatsApp.',
     },
     faq: {
       title: 'Preguntas Frecuentes sobre Servicios y Precios | El Oráculo Dorado',
@@ -87,6 +87,11 @@ const es = {
       description:
         'Un espacio de conversación, introspección y orientación espiritual a distancia. Consulta disponibilidad y condiciones por WhatsApp.',
     },
+    prosperity: {
+      title: 'Rituales de Prosperidad y Abundancia | El Oráculo Dorado',
+      description:
+        'Rituales de prosperidad y trabajos esotéricos personalizados para la abundancia y la apertura de caminos económicos. Atención a distancia; consulta por WhatsApp.',
+    },
   },
   home: {
     eyebrow: 'Orientación · Tradición · Atención a distancia',
@@ -109,7 +114,7 @@ const es = {
     complementaryEyebrow: 'Servicios complementarios',
     complementaryTitle: 'Lecturas, limpiezas y acompañamiento espiritual',
     complementaryDescription:
-      'Explora nuestras opciones de tarot con tarifas fijas en dólares estadounidenses, limpiezas espirituales, despojos y orientación personalizada.',
+      'Explora nuestras opciones de tarot con tarifas fijas en dólares estadounidenses, limpiezas espirituales, despojos, orientación personalizada y rituales de prosperidad.',
     servicesEyebrow: 'Nuestros servicios',
     servicesTitle: 'Orientación espiritual a tu medida',
     servicesDescription:
@@ -247,7 +252,7 @@ const es = {
       'Conoce nuestras prácticas tradicionales y lecturas de tarot a distancia. Cada proceso inicia con una consulta personalizada por WhatsApp.',
     catalogTitle: 'Explora nuestros servicios',
     catalogDescription:
-      'Descubre nuestros dos servicios principales en el plano afectivo y nuestras opciones complementarias de tarot, limpiezas espirituales y orientación.',
+      'Descubre nuestros dos servicios principales en el plano afectivo y nuestras opciones complementarias de tarot, limpiezas espirituales, orientación y rituales de prosperidad y abundancia.',
     featuredBadge: 'Servicio principal',
     complementaryBadge: 'Servicio complementario',
     discoverButton: 'Ver detalles del servicio',
@@ -300,6 +305,16 @@ const es = {
         priceLabel: 'Precio informado antes de contratar',
         whatsappMessage:
           'Hola, El Oráculo Dorado. Quisiera consultar disponibilidad para orientación espiritual personalizada.',
+      },
+      prosperity: {
+        title: 'Ritual de Prosperidad y Abundancia',
+        description:
+          'Trabajos esotéricos personalizados a distancia para liberar bloqueos energéticos, fortalecer tu mentalidad de abundancia y abrir caminos hacia nuevas oportunidades.',
+        imageAlt: 'Caldero dorado con monedas, velas, amatistas, cuarzos y cartas de tarot sobre terciopelo púrpura.',
+        priceLabel: 'Precio informado antes de contratar',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Quisiera consultar por el Ritual de Prosperidad y Abundancia a distancia.',
+        ctaLabel: 'Consultar por prosperidad',
       },
     },
     disclaimer:
@@ -646,6 +661,69 @@ const es = {
         'Espacio reflexivo y confidencial a distancia. No ofrecemos certezas absolutas ni sustituimos asesoría médica, psicológica, legal o financiera.',
       localNote:
         'Atención a distancia disponible para Houston, TX y todo Estados Unidos.',
+    },
+    prosperity: {
+      h1: 'Ritual de Prosperidad y Abundancia — Apertura de caminos económicos.',
+      intro: [
+        '¿Sientes que el dinero no fluye como esperas? ¿Trabajas constantemente, pero las oportunidades parecen no llegar? ¿Deseas abrir nuevos caminos para tu crecimiento económico y atraer una etapa de mayor abundancia?',
+        'En El Oráculo Dorado encontrarás un espacio espiritual dedicado a la prosperidad, la abundancia y la apertura de caminos económicos.',
+        'A través de trabajos esotéricos personalizados, buscamos acompañarte en la intención de liberar bloqueos energéticos, fortalecer tu mentalidad de abundancia y enfocar tus propósitos hacia nuevas oportunidades.',
+        'Tu camino hacia la abundancia comienza con una intención.',
+      ],
+      sections: [
+        {
+          title: 'Rituales de prosperidad y abundancia',
+          body: 'En distintas tradiciones esotéricas, los rituales de prosperidad se dedican a renovar la energía asociada al trabajo, el dinero y los proyectos personales. Cada trabajo se prepara a partir de tu situación y de la intención que deseas fortalecer.',
+          points: [
+            'Trabajo esotérico personalizado, no una fórmula genérica',
+            'Enfoque en la intención, la constancia y la claridad de tus propósitos',
+            'Símbolos tradicionales de prosperidad: velas, cristales, monedas y canela',
+          ],
+        },
+        {
+          title: 'Apertura de caminos económicos',
+          body: 'La apertura de caminos se asocia tradicionalmente con liberar estancamientos y bloqueos energéticos para enfocar tu atención en nuevas oportunidades laborales, comerciales o personales.',
+          points: [
+            'Acompañamiento en la intención de liberar bloqueos y cerrar etapas de estancamiento',
+            'Puede complementarse con una limpieza espiritual o una lectura de tarot',
+            'Recomendaciones simbólicas para sostener tu intención en el día a día',
+          ],
+        },
+        {
+          title: 'Cómo se consulta e informa el servicio',
+          body: 'El proceso comienza con una consulta por WhatsApp en la que nos cuentas qué deseas impulsar. Con base en ello te explicamos qué incluye el ritual y cuál es su costo exacto antes de contratar.',
+          points: [
+            'Atención 100% a distancia para Houston y todo Estados Unidos',
+            'Información transparente sobre alcance, duración y precio antes de decidir',
+            'Confidencialidad y trato cercano en todo momento',
+          ],
+        },
+      ],
+      pricingTitle: 'Transparencia comercial',
+      pricingNote:
+        'El Ritual de Prosperidad y Abundancia no tiene tarifas inventadas ni cargos sorpresa: te informamos el precio exacto y lo que incluye antes de contratar.',
+      expectationsTitle: 'Consulta previa por WhatsApp',
+      expectations:
+        'Cuéntanos qué área de tu vida económica deseas impulsar. Te explicaremos el enfoque tradicional disponible y su valor antes de comenzar.',
+      localNote:
+        'Práctica espiritual a distancia de carácter tradicional y simbólico. No garantiza ingresos ni resultados económicos y no sustituye asesoría financiera, legal o profesional.',
+      faqs: [
+        {
+          question: '¿Qué es un ritual de prosperidad y abundancia?',
+          answer:
+            'Es un trabajo esotérico tradicional dedicado a la intención de atraer prosperidad, liberar bloqueos energéticos y enfocar tus propósitos hacia nuevas oportunidades. En la consulta inicial te explicamos cómo se prepara en tu caso.',
+        },
+        {
+          question: '¿El ritual garantiza dinero o resultados económicos?',
+          answer:
+            'No. Es una práctica espiritual y simbólica que acompaña tu intención; no promete ingresos ni resultados concretos. Las decisiones económicas siguen dependiendo de ti y, si lo necesitas, de asesoría profesional.',
+        },
+        {
+          question: '¿Cuál es el precio del ritual de prosperidad?',
+          answer:
+            'El valor se informa de manera transparente en la consulta por WhatsApp antes de contratar, después de conocer tu situación y lo que deseas trabajar.',
+        },
+      ],
     },
   },
   faq: {

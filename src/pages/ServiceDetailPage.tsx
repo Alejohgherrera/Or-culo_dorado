@@ -14,6 +14,7 @@ const relatedServices: Record<ServiceKey, ServiceKey[]> = {
   tarot: ['love', 'sweetening', 'spiritual'],
   cleansing: ['love', 'sweetening', 'tarot'],
   spiritual: ['tarot', 'cleansing', 'love'],
+  prosperity: ['cleansing', 'tarot', 'spiritual'],
 };
 
 export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceKey }) {
@@ -137,7 +138,7 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
                   target="_blank"
                 >
                   <MessageCircle aria-hidden="true" size={16} />
-                  {t.services.whatsappButton}
+                  {service.ctaLabel ?? t.services.whatsappButton}
                   <ArrowUpRight aria-hidden="true" size={15} />
                 </a>
               ) : (

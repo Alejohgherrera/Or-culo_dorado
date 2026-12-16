@@ -31,6 +31,7 @@ export type WhatsAppService =
   | 'tarot'
   | 'limpiezas'
   | 'orientacion_espiritual'
+  | 'prosperidad'
   | 'general';
 
 export type WhatsAppPlacement =
@@ -202,6 +203,7 @@ const serviceAnalyticsNames: Record<ServiceKey, Exclude<WhatsAppService, 'genera
   tarot: 'tarot',
   cleansing: 'limpiezas',
   spiritual: 'orientacion_espiritual',
+  prosperity: 'prosperidad',
 };
 
 export const getWhatsAppService = (service: ServiceKey): Exclude<WhatsAppService, 'general'> =>

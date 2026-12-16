@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Coins,
   Heart,
   MoonStar,
   Sparkles,
@@ -18,6 +19,7 @@ const serviceIcons: Record<ServiceKey, LucideIcon> = {
   tarot: MoonStar,
   cleansing: Waves,
   spiritual: Sparkles,
+  prosperity: Coins,
 };
 
 export const serviceImages: Record<
@@ -29,6 +31,7 @@ export const serviceImages: Record<
   tarot: { src: '/service-tarot.webp', objectPosition: 'center 50%', width: 960, height: 640 },
   cleansing: { src: '/service-cleansing.webp', objectPosition: 'center 50%', width: 960, height: 540 },
   spiritual: { src: '/tarot-hermit.webp', objectPosition: 'center 27%', width: 672, height: 960 },
+  prosperity: { src: '/service-prosperity.webp', objectPosition: 'center 45%', width: 960, height: 640 },
 };
 
 interface ServiceCardProps {

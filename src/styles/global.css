@@ -3852,11 +3852,12 @@ img {
   }
 }
 
-.service-card-visual:nth-last-child(2) {
+/* Center an incomplete last row of two cards; a full row of three stays as is. */
+.service-card-visual:nth-last-child(2):nth-child(3n + 1) {
   grid-column: 2 / span 2;
 }
 
-.service-card-visual:last-child {
+.service-card-visual:last-child:nth-child(3n + 2) {
   grid-column: 4 / span 2;
 }
 
@@ -4056,12 +4057,13 @@ img {
   }
 
   .service-card-visual,
-  .service-card-visual:nth-last-child(2),
-  .service-card-visual:last-child {
+  .service-card-visual:nth-last-child(2):nth-child(3n + 1),
+  .service-card-visual:last-child:nth-child(3n + 2) {
     grid-column: auto;
   }
 
-  .service-card-visual:last-child {
+  /* An odd card out in the two-column layout is centered on its own row. */
+  .service-card-visual:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     width: min(100%, 460px);
     justify-self: center;
@@ -4075,7 +4077,7 @@ img {
   }
 
   .service-card-visual,
-  .service-card-visual:last-child {
+  .service-card-visual:last-child:nth-child(odd) {
     width: 100%;
     min-height: 0;
     grid-column: auto;
@@ -4268,6 +4270,20 @@ img {
 
 .complementary-services-block .service-grid {
   margin-top: 34px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Below 1200px four columns get too narrow for the card copy: use 2x2. */
+@media (max-width: 1199px) {
+  .complementary-services-block .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .complementary-services-block .service-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .service-price-tag {

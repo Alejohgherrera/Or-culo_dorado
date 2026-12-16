@@ -35,6 +35,7 @@
     { "source": "/es/limpiezas-espirituales", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
     { "source": "/en/spiritual-cleansing", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
     { "source": "/en/spiritual-cleansing/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/es/rituales-de-prosperidad", "destination": "/es/rituales-de-prosperidad/", "statusCode": 301 },
     { "source": "/en/services/spiritual-readings", "destination": "/es/servicios/lecturas-espirituales", "statusCode": 301 },
     { "source": "/en/services/spiritual-readings/", "destination": "/es/servicios/lecturas-espirituales", "statusCode": 301 },
     { "source": "/es/servicios/rituales-tradicionales-del-amor", "destination": "/es/amarres-de-amor/", "statusCode": 301 },

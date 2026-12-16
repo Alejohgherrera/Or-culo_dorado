@@ -15,7 +15,7 @@ const portada = '/cover.webp';
 const heroImagePriority = { fetchpriority: 'high' as const };
 
 const featuredServiceKeys: ServiceKey[] = ['love', 'sweetening'];
-const complementaryServiceKeys: ServiceKey[] = ['tarot', 'cleansing', 'spiritual'];
+const complementaryServiceKeys: ServiceKey[] = ['tarot', 'cleansing', 'spiritual', 'prosperity'];
 
 export default function HomePage() {
   const { t, pathFor, pathForService } = useLocale();

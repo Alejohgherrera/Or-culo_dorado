@@ -293,6 +293,9 @@ compuestas; los originales pueden usarse en `scripts/optimize-images.mjs`.
 | `src/assets/images/filosofia-oraculo-dorado.png` | No aplica: original fuente | `scripts/optimize-images.mjs` | OpenAI ImageGen declarado por propietario, editado para retirar texto y logotipo; ver «Imagen de "Nuestra filosofía"» |
 | `src/assets/webp/philosophy-oracle.webp` | No verificado | `scripts/optimize-images.mjs` | Derivado WebP del original anterior; ver «Imagen de "Nuestra filosofía"» |
 | `public/philosophy-oracle.webp` | No verificado | `src/pages/HomePage.tsx` | Copia pública idéntica del derivado WebP; ver «Imagen de "Nuestra filosofía"» |
+| `src/assets/images/prosperidad-abundancia.png` | No aplica: original fuente | `scripts/optimize-images.mjs` | OpenAI ImageGen declarado por propietario; ver «Imagen de "Ritual de Prosperidad y Abundancia"» |
+| `src/assets/webp/service-prosperity.webp` | No verificado | `scripts/optimize-images.mjs` | Derivado WebP del original anterior; ver «Imagen de "Ritual de Prosperidad y Abundancia"» |
+| `public/service-prosperity.webp` | No verificado | `src/components/ServiceCard.tsx` | Copia pública idéntica del derivado WebP; ver «Imagen de "Ritual de Prosperidad y Abundancia"» |
 
 Duplicados idénticos: cada uno de `service-cleansing.webp`, `service-tarot.webp`,
 `service-love.webp`, `service-sweetening.webp`, `brand-mark.webp` y
@@ -320,6 +323,27 @@ Inicio (`public/philosophy-oracle.webp`):
   con `scripts/optimize-images.mjs` como
   `src/assets/webp/philosophy-oracle.webp`, copiado de forma idéntica en
   `public/philosophy-oracle.webp` para su uso en la página web.
+- **Pendiente:** como el resto de imágenes generadas, la procedencia es
+  declarada y no verificada de forma independiente; las condiciones aplicables
+  al contenido generado por IA siguen pendientes de revisión (sección F). No se
+  registran fechas, licencias ni identificadores porque no constan.
+
+### Imagen de "Ritual de Prosperidad y Abundancia"
+
+Registro de procedencia de la ilustración del servicio «Ritual de Prosperidad y
+Abundancia» (`public/service-prosperity.webp`), usada en su tarjeta del
+catálogo y de Inicio:
+
+- **Origen declarado por el propietario:** generada mediante OpenAI ImageGen
+  para el proyecto El Oráculo Dorado.
+- **No procede** de un banco de imágenes ni de una fotografía descargada de
+  terceros, según la misma declaración.
+- **Edición posterior:** ninguna. Se conserva sin cambios como
+  `src/assets/images/prosperidad-abundancia.png`.
+- **Optimización:** el original se convirtió a WebP (960×640, 3:2) con
+  `scripts/optimize-images.mjs` como `src/assets/webp/service-prosperity.webp`,
+  copiado de forma idéntica en `public/service-prosperity.webp` para su uso en
+  la página web.
 - **Pendiente:** como el resto de imágenes generadas, la procedencia es
   declarada y no verificada de forma independiente; las condiciones aplicables
   al contenido generado por IA siguen pendientes de revisión (sección F). No se
