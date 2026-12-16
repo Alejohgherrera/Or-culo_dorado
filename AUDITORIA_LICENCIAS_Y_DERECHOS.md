@@ -290,6 +290,9 @@ compuestas; los originales pueden usarse en `scripts/optimize-images.mjs`.
 | `src/cartas/la templanza.jpeg` | No idéntico detectado | `scripts/optimize-images.mjs` | ImageGen declarado por propietario; no verificación independiente |
 | `src/logos/Portada.jpeg` | No idéntico detectado | `scripts/optimize-images.mjs` | ImageGen declarado por propietario; no verificación independiente |
 | `src/logos/logo.jpeg` | No idéntico detectado | `scripts/optimize-images.mjs` | ImageGen declarado por propietario; no verificación independiente |
+| `src/assets/images/filosofia-oraculo-dorado.png` | No aplica: original fuente | `scripts/optimize-images.mjs` | OpenAI ImageGen declarado por propietario, editado para retirar texto y logotipo; ver «Imagen de "Nuestra filosofía"» |
+| `src/assets/webp/philosophy-oracle.webp` | No verificado | `scripts/optimize-images.mjs` | Derivado WebP del original anterior; ver «Imagen de "Nuestra filosofía"» |
+| `public/philosophy-oracle.webp` | No verificado | `src/pages/HomePage.tsx` | Copia pública idéntica del derivado WebP; ver «Imagen de "Nuestra filosofía"» |
 
 Duplicados idénticos: cada uno de `service-cleansing.webp`, `service-tarot.webp`,
 `service-love.webp`, `service-sweetening.webp`, `brand-mark.webp` y
@@ -297,6 +300,30 @@ Duplicados idénticos: cada uno de `service-cleansing.webp`, `service-tarot.webp
 Los derivados AVIF/WebP y los originales no se consideran duplicados binarios.
 Los nueve WebP de Tarot se importan en `src/components/TarotDraw.tsx`; los
 originales y la imagen adicional pueden no estar en el bundle.
+
+### Imagen de "Nuestra filosofía"
+
+Registro de procedencia de la ilustración de la sección «Nuestra filosofía» de
+Inicio (`public/philosophy-oracle.webp`):
+
+- **Origen declarado por el propietario:** generada mediante OpenAI ImageGen,
+  creada para el proyecto El Oráculo Dorado.
+- **No procede** de un banco de imágenes ni de una fotografía descargada de
+  terceros, según la misma declaración.
+- **Edición posterior:** se eliminaron el texto y el logotipo defectuosos
+  incrustados en la imagen generada (emblema, nombre mal escrito, subtítulo
+  ilegible y símbolo «®»), reconstruyendo solo esas zonas a partir del fondo
+  circundante. No se añadió ningún texto ni logotipo; el resto de la escena se
+  conserva sin cambios. El resultado editado es
+  `src/assets/images/filosofia-oraculo-dorado.png`.
+- **Optimización:** el original editado se convirtió a WebP (1280×720, 16:9)
+  con `scripts/optimize-images.mjs` como
+  `src/assets/webp/philosophy-oracle.webp`, copiado de forma idéntica en
+  `public/philosophy-oracle.webp` para su uso en la página web.
+- **Pendiente:** como el resto de imágenes generadas, la procedencia es
+  declarada y no verificada de forma independiente; las condiciones aplicables
+  al contenido generado por IA siguen pendientes de revisión (sección F). No se
+  registran fechas, licencias ni identificadores porque no constan.
 
 No se localizaron fuentes ni vídeos locales en `src` y `public`. `index.html`
 carga Cormorant Garamond y DM Sans desde Google Fonts; los metadatos oficiales

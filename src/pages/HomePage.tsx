@@ -183,14 +183,14 @@ export default function HomePage() {
       </section>
 
       <section className="brand-story-section">
-        <div className="brand-story-art">
+        <div className="brand-story-art brand-story-art--photo">
           <img
             alt={t.brand.name}
             decoding="async"
-            height={900}
+            height={720}
             loading="lazy"
-            src="/brand-mark.webp"
-            width={900}
+            src="/philosophy-oracle.webp"
+            width={1280}
           />
           <span className="brand-story-seal">{t.home.aboutEyebrow}</span>
         </div>

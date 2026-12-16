@@ -64,6 +64,13 @@ const images = [
     max: 960,
     quality: 82,
   },
+  // "Nuestra filosofía" (Home). Copy the output to public/philosophy-oracle.webp.
+  {
+    input: 'src/assets/images/filosofia-oraculo-dorado.png',
+    output: 'src/assets/webp/philosophy-oracle.webp',
+    max: 1280,
+    quality: 82,
+  },
 ];
 
 for (const image of images) {

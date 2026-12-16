@@ -1833,6 +1833,24 @@ img {
   object-fit: cover;
 }
 
+/* "Nuestra filosofía": landscape photo shown whole in a framed 16:9 print. */
+.brand-story-art.brand-story-art--photo {
+  padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px) clamp(48px, 5vw, 64px);
+}
+
+.brand-story-art.brand-story-art--photo img {
+  width: min(100%, 660px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 6px rgba(11, 11, 11, 0.6),
+    0 0 0 7px rgba(212, 175, 55, 0.2),
+    0 26px 70px rgba(0, 0, 0, 0.55),
+    0 0 80px rgba(84, 33, 111, 0.4);
+  object-fit: cover;
+}
+
 .brand-story-seal {
   position: absolute;
   z-index: 2;
