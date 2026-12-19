@@ -25,6 +25,13 @@ export interface TarotCardContent {
   reflection: string;
   question: string;
 }
+
+// A WhatsApp button: its visible label and the message it pre-fills.
+export interface LoveCta {
+  label: string;
+  message: string;
+}
+
 export type ServiceKey =
   | 'love'
   | 'sweetening'
@@ -184,7 +191,68 @@ export interface Translation {
       whatsappMessage: string;
     }[];
   };
-  serviceDetails: Record<ServiceKey, {
+  // Content of the love page (/es/amarres-de-amor/), which uses its own
+  // landing layout instead of the shared service detail sections.
+  loveLanding: {
+    eyebrow: string;
+    hero: { title: string; paragraphs: string[]; highlights: string[]; cta: LoveCta };
+    situations: {
+      title: string;
+      intro: string;
+      items: { title: string; body: string }[];
+      closing: string[];
+      cta: LoveCta;
+    };
+    works: {
+      title: string;
+      intro: string;
+      definition: { title: string; body: string; points: string[] };
+      items: { title: string; body: string; service?: ServiceKey }[];
+      closing: string;
+      cta: LoveCta;
+    };
+    process: {
+      title: string;
+      intro: string;
+      steps: { title: string; body: string }[];
+      closing: string;
+      cta: LoveCta;
+    };
+    pricing: {
+      title: string;
+      paragraphs: string[];
+      methodsTitle: string;
+      methods: string[];
+      paymentTitle: string;
+      payment: string;
+      closing: string;
+      cta: LoveCta;
+    };
+    commitment: {
+      title: string;
+      intro: string;
+      items: { title: string; body: string }[];
+      closing: string;
+      cta: LoveCta;
+    };
+    testimonials: {
+      title: string;
+      intro: string;
+      items: { name: string; location: string; service: string; quote: string }[];
+      disclaimer: string;
+      cta: LoveCta;
+    };
+    faq: { title: string; items: { question: string; answer: string }[] };
+    finalCta: {
+      title: string;
+      paragraphs: string[];
+      subtitle: string;
+      cta: LoveCta;
+      support: string;
+    };
+    floatingLabel: string;
+  };
+  serviceDetails: Record<Exclude<ServiceKey, 'love'>, {
     h1: string;
     intro: string[];
     // `ordered` renders the points as numbered steps; an empty list renders no list.

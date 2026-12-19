@@ -4688,3 +4688,552 @@ img {
     margin: 18px 21px 0;
   }
 }
+
+/* Love page (/es/amarres-de-amor/): landing layout. Every rule is scoped to
+   .love-* classes or the floating WhatsApp button, so no other page changes. */
+.love-hero h1 {
+  max-width: 920px;
+  font-size: clamp(38px, 4.8vw, 62px);
+  line-height: 1.04;
+}
+
+.love-hero .service-hero-intro p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.love-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.love-highlights li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.love-hero-actions {
+  margin-top: 26px;
+}
+
+.love-cta-button {
+  text-align: center;
+}
+
+.love-section-alt {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(84, 33, 111, 0.16), transparent 58%),
+    var(--surface);
+}
+
+.love-heading {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.love-heading h2 {
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.04;
+}
+
+.love-heading p {
+  max-width: 680px;
+  font-size: 15px;
+}
+
+.love-card-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.love-situations-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* Five cards: three on the first row, two centered on the second. */
+.love-situations-grid .love-card {
+  grid-column: span 2;
+}
+
+.love-situations-grid .love-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.love-works-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.love-commitment-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.love-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 26px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(84, 33, 111, 0.16), transparent 62%),
+    #111011;
+}
+
+.love-card h3 {
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.love-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.love-work-card .text-link {
+  margin-top: 6px;
+}
+
+.love-card-icon {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.love-closing {
+  display: flex;
+  max-width: 680px;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 40px auto 0;
+  text-align: center;
+}
+
+.love-closing p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.love-closing .button,
+.love-pricing-panel .button {
+  margin-top: 8px;
+}
+
+.love-closing-strong,
+.love-closing p.love-closing-strong,
+.love-pricing-panel p.love-closing-strong {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.love-definition {
+  max-width: 860px;
+  margin: 0 auto 34px;
+  padding: 30px 32px;
+  border-left: 2px solid var(--gold);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.love-definition h3 {
+  margin: 0 0 10px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.love-definition p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.love-definition ul,
+.love-pricing-panel ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.love-definition li,
+.love-pricing-panel li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.love-definition li svg,
+.love-pricing-panel li svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--gold);
+}
+
+.love-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.love-step {
+  padding: 26px 24px 28px;
+  border-top: 1px solid rgba(212, 175, 55, 0.48);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.028), transparent 75%);
+}
+
+.love-step-number {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.love-step h3 {
+  margin: 16px 0 8px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.love-step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.love-pricing {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.love-pricing-copy h2 {
+  margin: 12px 0 18px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.love-pricing-copy p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.love-pricing-panel {
+  padding: 30px 28px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 5px;
+  background: #111011;
+}
+
+.love-pricing-panel h3 {
+  margin: 0 0 12px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.love-pricing-panel ul + h3 {
+  margin-top: 24px;
+}
+
+.love-pricing-panel p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.love-testimonials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+.love-testimonial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  margin: 0;
+  padding: 32px 30px 28px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 0 0, rgba(84, 33, 111, 0.2), transparent 60%),
+    #111011;
+}
+
+.love-testimonial blockquote {
+  margin: 0;
+}
+
+.love-testimonial blockquote p {
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.love-testimonial figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.love-testimonial figcaption strong {
+  color: var(--gold-light);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.love-testimonial-service {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.love-testimonials-disclaimer {
+  max-width: 760px;
+  margin: 26px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.love-final-cta {
+  padding: 100px 0;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(84, 33, 111, 0.28), transparent 55%),
+    linear-gradient(180deg, #100e11, #0b0b0b);
+  text-align: center;
+}
+
+.love-final-inner {
+  max-width: 820px;
+}
+
+.love-final-inner h2 {
+  margin: 0 0 22px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.6vw, 54px);
+  font-weight: 400;
+  line-height: 1.04;
+}
+
+.love-final-inner > p {
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.love-final-inner h3 {
+  margin: 28px 0 18px;
+  color: var(--gold-light);
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.love-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.love-final-inner .love-final-support {
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+/* Floating WhatsApp button (love page only): a 56px circle in the margin
+   beside the content. The content column is at most 1160px wide, so from
+   1320px each side margin is at least 80px: the 12px offset plus the 56px
+   button fit inside it with 12px to spare. Narrower screens do not show the
+   button (see the max-width: 1319px rule below); the WhatsApp buttons in each
+   section remain. */
+.floating-whatsapp {
+  position: fixed;
+  z-index: 900;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color: #17130b;
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 0s;
+}
+
+.floating-whatsapp:hover {
+  background: var(--gold-light);
+}
+
+.floating-whatsapp:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+.floating-whatsapp.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
+}
+
+/* The cookie banner and preferences panel sit at the bottom of the screen:
+   the floating button stays out of the way while either is open. */
+body:has(.cookie-consent-panel) .floating-whatsapp {
+  display: none;
+}
+
+@media (max-width: 1319px) {
+  .floating-whatsapp {
+    display: none;
+  }
+}
+
+@media (max-width: 1020px) {
+  .love-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .love-situations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .love-situations-grid .love-card,
+  .love-situations-grid .love-card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .love-situations-grid .love-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .love-commitment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .love-pricing {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 700px) {
+  .love-situations-grid,
+  .love-works-grid,
+  .love-commitment-grid,
+  .love-steps,
+  .love-testimonials {
+    grid-template-columns: 1fr;
+  }
+
+  .love-situations-grid .love-card:last-child {
+    grid-column: auto;
+  }
+
+  .love-card,
+  .love-testimonial,
+  .love-pricing-panel {
+    padding: 24px 20px;
+  }
+
+  .love-definition {
+    padding: 24px 20px;
+  }
+
+  .love-final-cta {
+    padding: 72px 0;
+  }
+
+  .love-final-actions .button,
+  .love-closing .button,
+  .love-hero-actions .button,
+  .love-pricing-panel .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .love-hero h1 {
+    font-size: clamp(29px, 7.6vw, 36px);
+    line-height: 1.1;
+  }
+
+  .love-hero .service-hero-intro p,
+  .love-card p,
+  .love-step p,
+  .love-closing p,
+  .love-definition p,
+  .love-definition li,
+  .love-pricing-copy p,
+  .love-pricing-panel p,
+  .love-pricing-panel li,
+  .love-final-inner > p {
+    font-size: 14px;
+  }
+
+  .love-testimonial blockquote p {
+    font-size: 18px;
+  }
+}
