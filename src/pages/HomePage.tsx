@@ -134,11 +134,10 @@ export default function HomePage() {
                       )}
                       {/* Stretched over the whole card via .featured-service-link::after. */}
                       <Link
-                        aria-label={`${t.services.discoverButton}: ${item.title}`}
                         className="button button-ghost featured-service-link"
                         to={pathForService(key)}
                       >
-                        {t.services.discoverButton}
+                        {t.services.viewServicePrefix} {item.title.toLocaleLowerCase('es')}
                         <ArrowRight aria-hidden="true" size={15} />
                       </Link>
                     </div>

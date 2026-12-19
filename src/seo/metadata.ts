@@ -21,6 +21,22 @@ export interface PageSeoMetadata {
   structuredData: Record<string, unknown>;
 }
 
+// Alternative spellings Google may show when it does not use the main name.
+const brandAlternateNames = ['Oráculo Dorado', 'El Oraculo Dorado'];
+const serviceArea = { '@type': 'Country', name: 'United States' };
+
+// Social profile URLs without tracking parameters (mibextid, utm_source...).
+const withoutQuery = (url: string) => {
+  try {
+    const parsed = new URL(url);
+    parsed.search = '';
+    parsed.hash = '';
+    return parsed.href;
+  } catch {
+    return '';
+  }
+};
+
 const getPagePaths = (page: SeoPageKey) =>
   routes[page as PageKey] ?? serviceRoutes[page as ServiceKey];
 
@@ -59,24 +75,39 @@ export function createPageSeoMetadata(
       '@type': 'Organization',
       '@id': organizationId,
       name: t.brand.name,
+      alternateName: brandAlternateNames,
       url: siteUrl,
-      logo: { '@type': 'ImageObject', url: logoUrl },
+      description: t.brand.description,
+      logo: { '@type': 'ImageObject', url: logoUrl, width: 900, height: 900 },
+      image: logoUrl,
       email: contactConfig.email,
-      areaServed: {
-        '@type': 'Country',
-        name: 'United States',
-      },
-      sameAs: [contactConfig.facebookUrl, contactConfig.instagramUrl],
+      areaServed: serviceArea,
+      sameAs: [contactConfig.facebookUrl, contactConfig.instagramUrl]
+        .map(withoutQuery)
+        .filter(Boolean),
     },
     {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
       url: siteUrl,
       name: t.brand.name,
+      alternateName: brandAlternateNames,
       publisher: { '@id': organizationId },
       inLanguage: 'es-US',
     },
   ];
+
+  const webPage: Record<string, unknown> = {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: pageMetadata.title,
+    description: pageMetadata.description,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    inLanguage: 'es-US',
+  };
+  if (page === 'home') webPage.about = { '@id': organizationId };
+  graph.push(webPage);
 
   if (page !== 'home') {
     const breadcrumbItems: Record<string, unknown>[] = [
@@ -113,6 +144,7 @@ export function createPageSeoMetadata(
       });
     }
 
+    webPage.breadcrumb = { '@id': `${canonicalUrl}#breadcrumb` };
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${canonicalUrl}#breadcrumb`,
@@ -129,9 +161,10 @@ export function createPageSeoMetadata(
       description: pageMetadata.description,
       serviceType: t.services.items[serviceKey].title,
       url: canonicalUrl,
-      areaServed: ['Houston, TX', 'United States'],
+      areaServed: serviceArea,
       provider: { '@id': organizationId },
     });
+    webPage.mainEntity = { '@id': `${canonicalUrl}#service` };
   }
 
   return {

@@ -8,6 +8,7 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build && node scripts/prerender.mjs && node scripts/generate-sitemap.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "optimize:images": "node scripts/optimize-images.mjs",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "test:analytics": "node --experimental-strip-types --test tests/analytics-consent.test.mjs"
   },
   "dependencies": {
