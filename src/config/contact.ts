@@ -6,8 +6,9 @@ const isValidWhatsappNumber =
   configuredWhatsappNumber.length >= 8 && configuredWhatsappNumber.length <= 15;
 
 const providedSocialLinks = {
-  facebookUrl: 'https://www.facebook.com/share/1FbJR8VuSg/?mibextid=wwXIfr',
-  instagramUrl: 'https://www.instagram.com/oraculodorado_oficial?avpt=dTd1NzVqbHoyYzF1&utm_source=qr',
+  // Official profiles confirmed by the owner, without tracking parameters.
+  facebookUrl: 'https://www.facebook.com/amarresyencanto',
+  instagramUrl: 'https://www.instagram.com/oraculodorado_oficial',
 };
 
 const OFFICIAL_CONTACT_EMAIL = 'el.oraculo.dorado.1@gmail.com';

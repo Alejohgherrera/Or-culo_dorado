@@ -101,7 +101,7 @@ const es = {
     titleLineOne: 'El Oráculo Dorado',
     titleLineTwo: 'Un espacio de orientación y tradición espiritual.',
     description:
-      'Servicios espirituales a distancia con consulta inicial personalizada por WhatsApp para Houston y todo Estados Unidos.',
+      'Servicios espirituales a distancia con consulta inicial personalizada por WhatsApp para todo Estados Unidos.',
     introParagraphs: [
       'En El Oráculo Dorado encontrarás un espacio dedicado a la orientación espiritual y a prácticas tradicionales relacionadas con el amor, la energía y el bienestar personal.',
       'Ofrecemos amarres de amor, endulzamientos, lecturas de tarot y limpiezas espirituales, con atención a distancia y un proceso que comienza con una consulta personalizada.',
@@ -225,7 +225,7 @@ const es = {
     eyebrow: 'Nuestra esencia',
     title: 'Un espacio para mirar hacia dentro',
     intro:
-      'El Oráculo Dorado ofrece orientación espiritual a distancia para personas hispanohablantes en Houston y todo Estados Unidos.',
+      'El Oráculo Dorado ofrece orientación espiritual a distancia para personas hispanohablantes en todo Estados Unidos.',
     sectionTitle: 'Acompañar con respeto y transparencia',
     paragraphs: [
       'Cada persona llega con una historia y preguntas únicas. Por eso, entendemos las prácticas espirituales tradicionales como un espacio de escucha, claridad y conexión personal.',
@@ -409,14 +409,14 @@ const es = {
           points: [
             'Contacto directo, confidencial y sin formularios complejos',
             'Puedes resolver todas tus dudas antes de tomar una decisión',
-            'Atención en español a distancia para Houston y todo Estados Unidos',
+            'Atención en español a distancia para todo Estados Unidos',
           ],
         },
         {
           title: '¿Cómo funciona la atención a distancia?',
           body: 'Todos nuestros servicios se realizan completamente a distancia. No necesitas trasladarte a un local físico; coordinamos horarios, seguimiento y comunicación directamente por WhatsApp.',
           points: [
-            'Disponible estés en Houston, Texas o en cualquier ciudad de EE. UU.',
+            'Disponible estés en cualquier ciudad de EE. UU.',
             'Comunicación continua durante el proceso acordado',
             'Discreción y respeto por tu privacidad en todo momento',
           ],
@@ -429,7 +429,7 @@ const es = {
       expectations:
         'Cada caso es distinto. Escríbenos por WhatsApp para escuchar tu situación, explicarte el procedimiento y brindarte tu cotización personalizada antes de decidir.',
       localNote:
-        'Servicio realizado 100% a distancia para Houston, TX y todo Estados Unidos. Sin costos ocultos ni promesas irreales.',
+        'Servicio realizado 100% a distancia para todo Estados Unidos. Sin costos ocultos ni promesas irreales.',
       faqs: [
         {
           question: '¿Cuánto cuesta un amarre de amor?',
@@ -484,7 +484,7 @@ const es = {
         },
         {
           title: 'Atención a distancia',
-          body: 'Nuestros endulzamientos se coordinan y realizan a distancia para personas en Houston y cualquier lugar de Estados Unidos, manteniendo comunicación directa por WhatsApp.',
+          body: 'Nuestros endulzamientos se coordinan y realizan a distancia para personas en cualquier lugar de Estados Unidos, manteniendo comunicación directa por WhatsApp.',
           points: [
             'Sin necesidad de desplazamientos ni citas presenciales',
             'Orientación en español',
@@ -499,7 +499,7 @@ const es = {
       expectations:
         'Antes de contratar te explicamos el significado tradicional de la práctica, sus diferencias con otros servicios y su cotización personalizada.',
       localNote:
-        'Atención 100% a distancia desde Houston hacia todo Estados Unidos. Consulta directa por WhatsApp.',
+        'Atención 100% a distancia para todo Estados Unidos. Consulta directa por WhatsApp.',
       faqs: [
         {
           question: '¿Cuál es la diferencia principal entre un endulzamiento y un amarre?',
@@ -531,7 +531,7 @@ const es = {
           points: [
             'Selecciona entre Lectura Básica (US$25), Completa (US$45) o Profunda (US$75)',
             'Confirma disponibilidad y horario por WhatsApp en minutos',
-            'Atención en español desde Houston y cualquier ciudad de EE. UU.',
+            'Atención en español desde cualquier ciudad de EE. UU.',
           ],
         },
         {
@@ -599,7 +599,7 @@ const es = {
           title: 'Cómo se consulta e informa el servicio',
           body: 'El proceso comienza con una consulta por WhatsApp en la que nos cuentas qué estás atravesando. Con base en ello te explicamos qué incluye la práctica y cuál es su costo exacto antes de contratar.',
           points: [
-            'Atención 100% a distancia para Houston y todo Estados Unidos',
+            'Atención 100% a distancia para todo Estados Unidos',
             'Información transparente sobre duración, alcance y precio antes de decidir',
             'Confidencialidad y trato cercano en todo momento',
           ],
@@ -662,7 +662,7 @@ const es = {
       expectations:
         'Espacio reflexivo y confidencial a distancia. No ofrecemos certezas absolutas ni sustituimos asesoría médica, psicológica, legal o financiera.',
       localNote:
-        'Atención a distancia disponible para Houston, TX y todo Estados Unidos.',
+        'Atención a distancia disponible para todo Estados Unidos.',
     },
     prosperity: {
       h1: 'Ritual de Prosperidad y Abundancia — Apertura de caminos económicos.',
@@ -695,7 +695,7 @@ const es = {
           title: 'Cómo se consulta e informa el servicio',
           body: 'El proceso comienza con una consulta por WhatsApp en la que nos cuentas qué deseas impulsar. Con base en ello te explicamos qué incluye el ritual y cuál es su costo exacto antes de contratar.',
           points: [
-            'Atención 100% a distancia para Houston y todo Estados Unidos',
+            'Atención 100% a distancia para todo Estados Unidos',
             'Información transparente sobre alcance, duración y precio antes de decidir',
             'Confidencialidad y trato cercano en todo momento',
           ],
@@ -760,9 +760,9 @@ const es = {
           'No. Trabajamos desde el respeto y la honestidad comercial: no afirmamos poder controlar los sentimientos, la voluntad o las decisiones de otras personas ni prometemos resultados garantizados.',
       },
       {
-        question: '¿Atienden a personas en Houston y en el resto de Estados Unidos?',
+        question: '¿Atienden a personas en todo Estados Unidos?',
         answer:
-          'Sí. Brindamos atención a distancia en español para personas en Houston, Texas y en cualquier ciudad de Estados Unidos, iniciando siempre por WhatsApp.',
+          'Sí. Brindamos atención a distancia en español para personas en cualquier ciudad de Estados Unidos, iniciando siempre por WhatsApp.',
       },
       {
         question: '¿La consulta sustituye ayuda médica, psicológica o legal?',
@@ -858,7 +858,7 @@ const es = {
   },
   footer: {
     description:
-      'Orientación espiritual a distancia, amarres de amor, endulzamientos, tarot y limpiezas espirituales para Houston y Estados Unidos.',
+      'Orientación espiritual a distancia, amarres de amor, endulzamientos, tarot y limpiezas espirituales para todo Estados Unidos.',
     navigation: 'Explora',
     connect: 'Conecta',
     copyright: 'Todos los derechos reservados.',
