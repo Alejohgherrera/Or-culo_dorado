@@ -176,6 +176,16 @@ export function createPageSeoMetadata(
         url: canonicalUrl,
       }));
     }
+    // The love page states how the service is attended: by WhatsApp
+    // (messages, calls or video calls), only in Spanish, every day, 24 hours.
+    if (serviceKey === 'love') {
+      service.availableChannel = {
+        '@type': 'ServiceChannel',
+        name: 'WhatsApp',
+        description: 'Mensajes, llamada o videollamada por WhatsApp, todos los días, las 24 horas.',
+        availableLanguage: { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
+      };
+    }
     graph.push(service);
     webPage.mainEntity = { '@id': `${canonicalUrl}#service` };
   }

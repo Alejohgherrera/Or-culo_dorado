@@ -65,9 +65,9 @@ const es = {
         'Conoce qué información se utiliza al visitar El Oráculo Dorado y cómo funciona el formulario de contacto.',
     },
     love: {
-      title: 'Amarres de Amor | Consulta Espiritual – El Oráculo Dorado',
+      title: 'Amarres de Amor a Distancia en Español | El Oráculo Dorado',
       description:
-        'Conoce los amarres de amor de El Oráculo Dorado. Atención a distancia, consulta inicial por WhatsApp y orientación personalizada.',
+        'Amarres de amor a distancia y en español para todo Estados Unidos. Consulta inicial gratuita por WhatsApp y cotización personalizada antes de contratar.',
     },
     sweetening: {
       title: 'Endulzamientos de Amor | El Oráculo Dorado',
@@ -377,65 +377,254 @@ const es = {
       },
     ],
   },
-  serviceDetails: {
-    love: {
-      h1: 'Amarres de amor — Orientación espiritual personalizada.',
-      intro: [
-        'Los amarres de amor forman parte de distintas tradiciones y creencias espirituales relacionadas con los vínculos afectivos y las relaciones de pareja.',
-        'En El Oráculo Dorado ofrecemos orientación sobre este tipo de prácticas desde una perspectiva tradicional y espiritual.',
-        'Nuestro proceso comienza escuchando tu situación para explicarte qué servicio está disponible y cuáles son sus condiciones.',
+  loveLanding: {
+    eyebrow: 'Atención en todo Estados Unidos',
+    hero: {
+      title: 'Amarres de amor: ¿tu pareja se alejó, terminó contigo o sientes que estás perdiendo la conexión que tenían?',
+      paragraphs: [
+        'Cuando una relación atraviesa momentos difíciles, pueden surgir muchas preguntas, incertidumbre y deseos de recuperar ese vínculo especial.',
+        'En El Oráculo Dorado ofrecemos orientación y trabajos espirituales personalizados para personas que atraviesan situaciones sentimentales complejas.',
+        'Atendemos a personas en todo Estados Unidos, exclusivamente en español, con disponibilidad todos los días, las 24 horas.',
+        'Cada situación es diferente. Por eso, comenzamos con una consulta gratuita para conocer tu caso y determinar qué tipo de trabajo espiritual podemos recomendarte.',
       ],
-      sections: [
+      highlights: ['Consulta inicial gratuita.', 'Atención personalizada.', 'Servicio a distancia.'],
+      cta: {
+        label: 'Consultar mi situación por WhatsApp',
+        message: 'Hola, quiero realizar una consulta inicial gratuita sobre mi situación sentimental.',
+      },
+    },
+    situations: {
+      title: '¿Estás atravesando alguna de estas situaciones?',
+      intro:
+        'A veces, las relaciones atraviesan momentos difíciles que generan tristeza, dudas e incertidumbre. Cada historia es diferente y merece ser escuchada con atención.',
+      items: [
         {
-          title: '¿Qué son los amarres de amor?',
-          body: 'Dentro de la tradición espiritual y popular, los amarres de amor se asocian con rituales y trabajos simbólicos orientados a fortalecer vínculos afectivos, buscar acercamiento o atender situaciones complejas de pareja.',
-          points: [
-            'Se abordan desde el respeto a la historia de cada persona',
-            'No se ofrecen como promesas infalibles ni control sobre la voluntad ajena',
-            'Cada situación requiere escucha previa para definir la mejor alternativa',
-          ],
+          title: '¿Tu pareja se alejó de repente?',
+          body: 'Sientes que la persona que antes estaba cerca ahora mantiene distancia y ya no demuestra el mismo interés.',
         },
         {
-          title: '¿Cómo funciona nuestro servicio?',
-          body: 'Trabajamos paso a paso con total transparencia. Antes de iniciar cualquier práctica tradicional te explicamos el enfoque sugerido, el alcance real y sus condiciones.',
-          points: [
-            'Evaluación individual de tu caso mediante conversación privada',
-            'Explicación clara de las alternativas disponibles',
-            'Acuerdo transparente de condiciones y valor antes de contratar',
-          ],
+          title: '¿Terminaste una relación y deseas una reconciliación?',
+          body: 'Todavía tienes sentimientos por esa persona y quisieras explorar la posibilidad de reconstruir el vínculo.',
         },
         {
-          title: '¿Cómo se realiza la consulta inicial?',
-          body: 'El primer contacto se realiza directamente por WhatsApp. Nos cuentas qué estás viviendo y qué buscas explorar, y te respondemos con orientación clara y sin presiones.',
-          points: [
-            'Contacto directo, confidencial y sin formularios complejos',
-            'Puedes resolver todas tus dudas antes de tomar una decisión',
-            'Atención en español a distancia para todo Estados Unidos',
-          ],
+          title: '¿Sientes que el amor se está apagando?',
+          body: 'Notas cambios en la comunicación, el cariño o la conexión que antes existía en tu relación.',
         },
         {
-          title: '¿Cómo funciona la atención a distancia?',
-          body: 'Todos nuestros servicios se realizan completamente a distancia. No necesitas trasladarte a un local físico; coordinamos horarios, seguimiento y comunicación directamente por WhatsApp.',
-          points: [
-            'Disponible estés en cualquier ciudad de EE. UU.',
-            'Comunicación continua durante el proceso acordado',
-            'Discreción y respeto por tu privacidad en todo momento',
-          ],
+          title: '¿Estás viviendo una situación sentimental complicada?',
+          body: 'Existen conflictos, malentendidos o circunstancias que están afectando la tranquilidad de tu relación.',
+        },
+        {
+          title: '¿Quieres fortalecer tu relación de pareja?',
+          body: 'Buscas orientación espiritual para acompañar una etapa de cambios y dificultades sentimentales.',
         },
       ],
-      pricingTitle: 'Información sobre precios',
-      pricingNote:
-        'Los amarres de amor no tienen un precio fijo publicado: requieren cotización personalizada según tu situación y las características de la práctica. Siempre conocerás el valor exacto y las condiciones antes de contratar.',
-      expectationsTitle: 'Consulta personalizada',
-      expectations:
-        'Cada caso es distinto. Escríbenos por WhatsApp para escuchar tu situación, explicarte el procedimiento y brindarte tu cotización personalizada antes de decidir.',
-      localNote:
-        'Servicio realizado 100% a distancia para todo Estados Unidos. Sin costos ocultos ni promesas irreales.',
-      faqs: [
+      closing: [
+        'No tienes que explicar tu situación públicamente.',
+        'En El Oráculo Dorado puedes contarnos tu caso por WhatsApp y recibir una consulta inicial gratuita.',
+      ],
+      cta: {
+        label: 'Hablar sobre mi situación',
+        message: 'Hola, estoy atravesando una situación sentimental difícil y quisiera recibir orientación.',
+      },
+    },
+    works: {
+      title: 'Trabajos espirituales para situaciones del amor.',
+      intro:
+        'En El Oráculo Dorado ofrecemos diferentes trabajos espirituales orientados a acompañar situaciones sentimentales. Cada caso se analiza de manera individual para identificar qué alternativa puede ser adecuada según las circunstancias de cada persona.',
+      definition: {
+        title: '¿Qué son los amarres de amor?',
+        body: 'Dentro de la tradición espiritual y popular, los amarres de amor se asocian con rituales y trabajos simbólicos orientados a fortalecer vínculos afectivos, buscar acercamiento o atender situaciones complejas de pareja.',
+        points: [
+          'Se abordan desde el respeto a la historia de cada persona',
+          'No se ofrecen como promesas infalibles ni control sobre la voluntad ajena',
+          'Cada situación requiere escucha previa para definir la mejor alternativa',
+        ],
+      },
+      items: [
+        {
+          title: 'Amarres de amor y unión de pareja',
+          body: 'Orientación y trabajos espirituales dirigidos a personas que desean explorar alternativas para una situación sentimental, fortalecer un vínculo o buscar una reconciliación.',
+        },
+        {
+          title: 'Endulzamientos',
+          body: 'Trabajos espirituales asociados con la intención de favorecer la armonía, el acercamiento y una comunicación más positiva dentro de una relación.',
+          service: 'sweetening',
+        },
+        {
+          title: 'Reconciliación y recuperación de relaciones',
+          body: 'Orientación espiritual para quienes atraviesan una separación y desean explorar posibilidades de reconciliación con su antigua pareja.',
+        },
+        {
+          title: 'Orientación para situaciones sentimentales complejas',
+          body: 'Atención personalizada para personas que enfrentan conflictos, distanciamiento o circunstancias que afectan su tranquilidad emocional y sentimental.',
+        },
+      ],
+      closing:
+        'Cada situación es diferente. Por eso, antes de recomendar un trabajo espiritual, escuchamos tu historia y analizamos tu caso durante una consulta inicial gratuita.',
+      cta: {
+        label: 'Consultar qué trabajo espiritual necesito',
+        message: 'Hola, quisiera conocer qué trabajo espiritual podría ser adecuado para mi situación.',
+      },
+    },
+    process: {
+      title: '¿Cómo puedes comenzar tu consulta espiritual?',
+      intro:
+        'En El Oráculo Dorado queremos que conozcas cómo funciona nuestro servicio desde el primer contacto. Te acompañamos durante el proceso con atención personalizada y comunicación directa.',
+      steps: [
+        {
+          title: 'Cuéntanos tu situación',
+          body: 'Escríbenos por WhatsApp y explícanos qué está pasando en tu relación. Puedes hacerlo mediante mensajes, llamada o videollamada.',
+        },
+        {
+          title: 'Analizamos tu caso',
+          body: 'Escuchamos tu historia y conocemos los detalles de tu situación sentimental para determinar qué tipo de trabajo espiritual podemos recomendarte.',
+        },
+        {
+          title: 'Conoce la recomendación y el precio',
+          body: 'Te explicamos qué trabajo espiritual se propone, sus condiciones y el precio correspondiente. Tú decides si deseas continuar. Para comenzar, realizas el primer pago acordado.',
+        },
+        {
+          title: 'Comenzamos el trabajo espiritual',
+          body: 'Una vez confirmado el pago inicial, realizamos el trabajo acordado y mantenemos comunicación contigo durante el proceso.',
+        },
+      ],
+      closing:
+        'Consulta inicial gratuita. No tienes que contratar ningún trabajo espiritual para recibir la primera orientación.',
+      cta: {
+        label: 'Comenzar mi consulta gratuita',
+        message: 'Hola, quiero conocer cómo funciona el proceso para comenzar una consulta.',
+      },
+    },
+    pricing: {
+      title: '¿Cuánto cuesta un trabajo espiritual?',
+      paragraphs: [
+        'Cada situación sentimental tiene sus propias características. Por eso, en El Oráculo Dorado no manejamos un precio único para todos los trabajos espirituales.',
+        'El precio se establece teniendo en cuenta tu situación y el tipo de trabajo espiritual que se considere adecuado.',
+        'Antes de contratar, conocerás el precio y las condiciones del servicio. Así podrás decidir con tranquilidad si deseas comenzar.',
+      ],
+      methodsTitle: 'Métodos de pago',
+      methods: ['PayPal.', 'Transferencia bancaria.'],
+      paymentTitle: 'Forma de pago',
+      payment:
+        'Para comenzar el trabajo espiritual, se realiza un primer pago acordado previamente. El importe restante se establece contigo antes de iniciar, de acuerdo con las condiciones del servicio.',
+      closing: 'Consulta inicial gratuita. Sin compromiso de contratación.',
+      cta: {
+        label: 'Consultar mi caso y conocer el precio',
+        message: 'Hola, quisiera consultar mi situación y conocer el precio de un posible trabajo espiritual.',
+      },
+    },
+    commitment: {
+      title: 'En El Oráculo Dorado, cada historia merece atención.',
+      intro:
+        'Sabemos que detrás de cada consulta existe una historia personal. Por eso, nuestro compromiso es ofrecerte un espacio de atención espiritual donde puedas expresar tu situación y recibir orientación personalizada.',
+      items: [
+        {
+          title: 'Atención personalizada',
+          body: 'Escuchamos tu historia y analizamos las particularidades de tu situación antes de recomendar un trabajo espiritual.',
+        },
+        {
+          title: 'Respeto por cada persona',
+          body: 'Atendemos cada consulta con respeto, comprensión y sin juzgar las circunstancias que estás viviendo.',
+        },
+        {
+          title: 'Comunicación durante el proceso',
+          body: 'Mantenemos contacto contigo para informarte sobre el desarrollo del trabajo espiritual acordado.',
+        },
+        {
+          title: 'Atención a distancia',
+          body: 'Puedes comunicarte con nosotros desde cualquier lugar de Estados Unidos mediante WhatsApp, llamada telefónica o videollamada.',
+        },
+        {
+          title: 'Disponibilidad todos los días',
+          body: 'Estamos disponibles las 24 horas, todos los días, para recibir tus consultas.',
+        },
+        {
+          title: 'Claridad antes de contratar',
+          body: 'Te explicamos la recomendación, el precio y las condiciones antes de que tomes una decisión.',
+        },
+      ],
+      closing:
+        'Nuestro compromiso es acompañarte con respeto, atención y comunicación clara, sin prometer resultados que no podemos garantizar.',
+      cta: {
+        label: 'Quiero recibir orientación espiritual',
+        message: 'Hola, me gustaría recibir atención personalizada para mi situación sentimental.',
+      },
+    },
+    testimonials: {
+      title: 'Historias y experiencias de nuestros clientes.',
+      intro:
+        'Cada historia sentimental es diferente. Conoce algunas experiencias compartidas por personas que confiaron en El Oráculo Dorado y recibieron atención espiritual personalizada.',
+      // Real client testimonials, published verbatim with their authorization
+      // (confirmed by the owner). Do not edit their wording.
+      items: [
+        {
+          name: 'Carlos Andrés R.',
+          location: 'Houston, Texas',
+          service: 'Endulzamiento',
+          quote:
+            'Estaba pasando por una etapa de muchos conflictos con mi familia y mi pareja, todo era reclamos y distancia. Hice el endulzamiento buscando calmar ese ambiente tan tenso. Los cambios fueron graduales pero notorios: las conversaciones se volvieron más tranquilas y aprendimos a escucharnos. No fue instantáneo, pero sí sentí un cambio real en la energía de la casa. El servicio fue serio, discreto y a distancia, que era lo que yo necesitaba por mi horario de trabajo.',
+        },
+        {
+          name: 'Andrea P.',
+          location: 'Chicago, Illinois',
+          service: 'Endulzamiento y ritual de amor propio',
+          quote:
+            'Yo llegué al servicio por una situación de desamor, pero terminé haciendo un ritual enfocado en amor propio, porque me lo recomendaron y tenían razón. Poco a poco recuperé la confianza en mí misma, dejé de esperar a alguien que no me valoraba y, cuando menos lo esperaba, apareció una relación mucho más sana. El proceso me acompañó emocionalmente y me ayudó a ordenar lo que sentía. Fue más que un ritual: fue un espacio para sanar.',
+        },
+      ],
+      disclaimer:
+        'Las experiencias compartidas corresponden a situaciones particulares. Cada caso es diferente y los testimonios no constituyen una garantía de resultados.',
+      cta: {
+        label: 'Consultar por WhatsApp',
+        message: 'Hola, después de conocer sus experiencias de clientes, quisiera recibir información sobre sus servicios.',
+      },
+    },
+    faq: {
+      title: 'Preguntas frecuentes sobre amarres de amor.',
+      // The eight approved questions, followed by two from the previous version
+      // of the page: the one about controlling another person's feelings and
+      // the one about attending in person.
+      items: [
+        {
+          question: '¿Qué es un amarre de amor?',
+          answer:
+            'Un amarre de amor es un trabajo espiritual que algunas personas buscan cuando atraviesan dificultades sentimentales, desean explorar una reconciliación o quieren trabajar simbólicamente en la unión de pareja. Cada situación se analiza individualmente y no se garantizan resultados ni se pretende controlar la voluntad de otra persona.',
+        },
+        {
+          question: '¿Puedo solicitar un amarre de amor si mi pareja se alejó?',
+          answer:
+            'Sí. Puedes contarnos tu situación sentimental, incluso si existe distanciamiento, separación o falta de comunicación. Escucharemos tu caso y te orientaremos sobre las alternativas espirituales disponibles.',
+        },
+        {
+          question: '¿La consulta inicial tiene algún costo?',
+          answer:
+            'No. La consulta inicial es gratuita y no implica que tengas que contratar un trabajo espiritual. Puedes explicar tu situación mediante mensajes, llamada telefónica o videollamada por WhatsApp.',
+        },
         {
           question: '¿Cuánto cuesta un amarre de amor?',
           answer:
-            'No manejamos una tarifa fija publicada porque cada situación es particular. Tras escucharte en la consulta inicial por WhatsApp, te informamos la cotización personalizada y las condiciones antes de contratar.',
+            'No tenemos una tarifa única. El precio depende de tu situación sentimental y del tipo de trabajo espiritual recomendado. Te informaremos el precio y las condiciones antes de contratar.',
+        },
+        {
+          question: '¿Cuánto tiempo tarda un trabajo espiritual?',
+          answer:
+            'La duración depende de las características de cada caso y del trabajo espiritual acordado. Durante la consulta inicial te explicaremos las condiciones correspondientes.',
+        },
+        {
+          question: '¿Qué información necesito proporcionar para realizar una consulta?',
+          answer:
+            'Inicialmente, necesitamos conocer tu situación sentimental. Para determinados trabajos podemos solicitar tu nombre, fecha de nacimiento y una fotografía. Estos datos se utilizan para realizar el trabajo y posteriormente se eliminan, de acuerdo con el procedimiento informado por El Oráculo Dorado.',
+        },
+        {
+          question: '¿Qué métodos de pago aceptan?',
+          answer:
+            'Aceptamos PayPal y transferencia bancaria. Para comenzar se acuerda un primer pago y, antes de iniciar, se establecen las condiciones para completar el importe restante.',
+        },
+        {
+          question: '¿Los amarres de amor garantizan que mi pareja regrese?',
+          answer:
+            'No. Cada situación sentimental es diferente y no podemos garantizar que una persona regrese, cambie sus sentimientos o tome una decisión determinada. Nuestro compromiso es ofrecer atención personalizada, orientación espiritual y comunicación clara durante el proceso.',
         },
         {
           question: '¿Un amarre garantiza controlar los sentimientos de otra persona?',
@@ -449,6 +638,25 @@ const es = {
         },
       ],
     },
+    finalCta: {
+      title: 'Tu historia merece ser escuchada. Estamos aquí para orientarte.',
+      paragraphs: [
+        'Si estás atravesando una separación, un distanciamiento o una situación sentimental que te preocupa, puedes contarnos lo que está pasando.',
+        'En El Oráculo Dorado te ofrecemos una primera consulta gratuita para conocer tu situación, escuchar tus inquietudes y orientarte sobre las alternativas espirituales disponibles.',
+        'Atendemos a personas en todo Estados Unidos, exclusivamente en español, mediante WhatsApp, llamadas telefónicas y videollamadas.',
+        'No necesitas contratar ningún trabajo para realizar tu consulta inicial.',
+      ],
+      subtitle: 'Da el primer paso hoy.',
+      cta: {
+        label: 'Consultar gratis por WhatsApp',
+        message: 'Hola, quiero comenzar mi consulta inicial gratuita.',
+      },
+      support:
+        'Cuéntanos tu situación. Te atenderemos con respeto, atención personalizada y sin compromiso de contratación.',
+    },
+    floatingLabel: 'Consultar gratis por WhatsApp',
+  },
+  serviceDetails: {
     sweetening: {
       h1: 'Endulzamientos — Tradición espiritual y orientación personal.',
       intro: [

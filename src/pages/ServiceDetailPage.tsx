@@ -1,24 +1,22 @@
 import { ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
-import ServiceCard from '../components/ServiceCard';
+import LoveLanding from '../components/LoveLanding';
+import RelatedServices from '../components/RelatedServices';
 import TarotDraw from '../components/TarotDraw';
 import { getWhatsAppService, parseUsdAmount, trackWhatsAppClick } from '../config/analytics';
 import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
-const relatedServices: Record<ServiceKey, ServiceKey[]> = {
-  love: ['sweetening', 'tarot', 'cleansing'],
-  sweetening: ['love', 'tarot', 'cleansing'],
-  tarot: ['love', 'sweetening', 'spiritual'],
-  cleansing: ['love', 'sweetening', 'tarot'],
-  spiritual: ['tarot', 'cleansing', 'love'],
-  prosperity: ['cleansing', 'tarot', 'spiritual'],
-};
-
 export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceKey }) {
   const { t, pathFor } = useLocale();
+
+  // The love page has its own landing layout.
+  if (serviceKey === 'love') {
+    return <LoveLanding />;
+  }
+
   const service = t.services.items[serviceKey];
   const detail = t.serviceDetails[serviceKey];
   const whatsappUrl = whatsappUrlWithMessage(service.whatsappMessage);
@@ -193,25 +191,7 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
 
       {serviceKey === 'tarot' && <TarotDraw />}
 
-      <section aria-labelledby="related-services-title" className="section service-related-section">
-        <div className="container">
-          <div className="section-heading">
-            <span className="eyebrow">{t.services.eyebrow}</span>
-            <h2 id="related-services-title">{t.services.relatedTitle}</h2>
-            <p>{t.services.relatedDescription}</p>
-          </div>
-          <div className="service-grid">
-            {relatedServices[serviceKey].map((relatedKey) => (
-              <ServiceCard key={relatedKey} serviceKey={relatedKey} />
-            ))}
-          </div>
-          <div className="section-link-row">
-            <Link className="text-link" to={pathFor('services')}>
-              {t.shared.viewAll}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <RelatedServices serviceKey={serviceKey} />
     </>
   );
 }
