@@ -154,7 +154,7 @@ export function createPageSeoMetadata(
 
   if (isServicePage) {
     const serviceKey = page as ServiceKey;
-    graph.push({
+    const service: Record<string, unknown> = {
       '@type': 'Service',
       '@id': `${canonicalUrl}#service`,
       name: t.services.items[serviceKey].title,
@@ -163,7 +163,20 @@ export function createPageSeoMetadata(
       url: canonicalUrl,
       areaServed: serviceArea,
       provider: { '@id': organizationId },
-    });
+    };
+    // Tarot is the only service with published fixed prices: one Offer per
+    // package, from the same data the page shows.
+    if (serviceKey === 'tarot') {
+      service.offers = t.tarotPackages.items.map((item) => ({
+        '@type': 'Offer',
+        name: item.name,
+        description: `${item.duration}. ${item.features.slice(1).join(' ')}`,
+        price: item.price.replace(/[^\d.]/g, ''),
+        priceCurrency: 'USD',
+        url: canonicalUrl,
+      }));
+    }
+    graph.push(service);
     webPage.mainEntity = { '@id': `${canonicalUrl}#service` };
   }
 

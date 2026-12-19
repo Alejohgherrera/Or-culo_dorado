@@ -187,13 +187,16 @@ export interface Translation {
   serviceDetails: Record<ServiceKey, {
     h1: string;
     intro: string[];
-    sections: { title: string; body: string; points: string[] }[];
+    // `ordered` renders the points as numbered steps; an empty list renders no list.
+    sections: { title: string; body: string; points: string[]; ordered?: boolean }[];
     expectationsTitle: string;
     expectations: string;
     pricingTitle: string;
     pricingNote: string;
     localNote: string;
     faqs?: { question: string; answer: string }[];
+    // Overrides the generic FAQ heading with one that names the service.
+    faqTitle?: string;
   }>;
   faq: {
     eyebrow: string;

@@ -2741,7 +2741,8 @@ img {
   line-height: 1.85;
 }
 
-.service-detail-content ul {
+.service-detail-content ul,
+.service-detail-content ol {
   display: grid;
   gap: 10px;
   margin: 18px 0 0;
