@@ -104,15 +104,20 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
       <section aria-label={service.title} className="section service-detail-section">
         <div className="container service-detail-layout">
           <div className="service-detail-content">
-            {detail.sections.map((section) => (
-              <section key={section.title}>
-                <h2>{section.title}</h2>
-                <p>{section.body}</p>
-                <ul>
-                  {section.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
-              </section>
-            ))}
+            {detail.sections.map((section) => {
+              const ListTag = section.ordered ? 'ol' : 'ul';
+              return (
+                <section key={section.title}>
+                  <h2>{section.title}</h2>
+                  <p>{section.body}</p>
+                  {section.points.length > 0 && (
+                    <ListTag>
+                      {section.points.map((point) => <li key={point}>{point}</li>)}
+                    </ListTag>
+                  )}
+                </section>
+              );
+            })}
             <section className="service-pricing-box">
               <h2>{detail.pricingTitle}</h2>
               <p>{detail.pricingNote}</p>
@@ -172,7 +177,7 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
           <div className="container">
             <div className="section-heading">
               <span className="eyebrow">{service.title}</span>
-              <h2 id="service-detail-faq-title">{t.services.detailFaqTitle}</h2>
+              <h2 id="service-detail-faq-title">{detail.faqTitle ?? t.services.detailFaqTitle}</h2>
             </div>
             <div className="service-detail-faq-list">
               {detail.faqs.map(({ question, answer }) => (

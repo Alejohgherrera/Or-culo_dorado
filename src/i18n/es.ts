@@ -75,9 +75,9 @@ const es = {
         'Conoce los endulzamientos de amor y las prácticas espirituales tradicionales de El Oráculo Dorado. Consulta personalizada y atención a distancia.',
     },
     tarot: {
-      title: 'Lecturas de Tarot | Precios y Reservas – El Oráculo Dorado',
+      title: 'Lectura de Tarot en Español por WhatsApp | El Oráculo Dorado',
       description:
-        'Lecturas de tarot a distancia en El Oráculo Dorado: Lectura Básica (US$25), Completa (US$45) y Profunda (US$75). Reserva tu sesión por WhatsApp.',
+        'Tarot online en español por videollamada de WhatsApp: Lectura Básica US$25 (15 min), Completa US$45 (30 min) y Profunda US$75 (60 min). Todos los días.',
     },
     cleansing: {
       title: 'Limpiezas Espirituales y Despojos | El Oráculo Dorado',
@@ -288,7 +288,8 @@ const es = {
         imageAlt: 'Cartas de tarot, esfera de cristal y velas en un ambiente místico.',
         priceLabel: 'Desde US$25 · US$45 · US$75',
         whatsappMessage:
-          'Hola, El Oráculo Dorado. Quisiera información para reservar una lectura de tarot a distancia.',
+          'Hola, El Oráculo Dorado. Quiero reservar una lectura de tarot a distancia. ¿Me ayudan a elegir el paquete y a acordar el horario y el método de pago?',
+        ctaLabel: 'Reservar lectura de tarot',
       },
       cleansing: {
         title: 'Limpiezas espirituales',
@@ -330,9 +331,9 @@ const es = {
   },
   tarotPackages: {
     eyebrow: 'Tarifas oficiales en dólares estadounidenses',
-    title: 'Nuestras Lecturas de Tarot',
+    title: 'Paquetes de tarot online: precio y duración',
     description:
-      'Elige la duración y el alcance que mejor se adapte a tus preguntas. Todas las sesiones se realizan a distancia y se reservan directamente por WhatsApp.',
+      'Tres lecturas con precio fijo en dólares. Todas se realizan a distancia, por videollamada de WhatsApp u otra modalidad acordada contigo, y se pagan antes de la sesión.',
     note:
       'Las lecturas de tarot son espacios de orientación espiritual y reflexión personal. No constituyen predicciones infalibles ni garantizan resultados específicos.',
     items: [
@@ -343,20 +344,20 @@ const es = {
         duration: '15 minutos',
         features: ['15 minutos.', 'Una pregunta específica.', 'Interpretación de las cartas.'],
         description: 'Ideal para quienes desean explorar una inquietud puntual.',
-        buttonLabel: 'Reservar lectura básica',
+        buttonLabel: 'Reservar Lectura Básica',
         whatsappMessage:
-          'Hola, El Oráculo Dorado. Estoy interesado/a en reservar una lectura básica de tarot de 15 minutos por US$25. Quisiera conocer la disponibilidad.',
+          'Hola, El Oráculo Dorado. Quiero reservar la Lectura Básica de tarot: 15 minutos por US$25, para una pregunta específica. ¿Qué horario tienen disponible y cómo puedo pagar?',
       },
       {
         id: 'complete',
         name: 'Lectura Completa',
         price: 'US$45',
         duration: '30 minutos',
-        features: ['30 minutos.', 'Amor, trabajo y dinero.', 'Hasta 3 preguntas.'],
+        features: ['30 minutos.', 'Amor, trabajo y dinero.', 'Hasta tres preguntas.'],
         description: 'Una lectura para explorar diferentes áreas de tu vida.',
-        buttonLabel: 'Reservar lectura completa',
+        buttonLabel: 'Reservar Lectura Completa',
         whatsappMessage:
-          'Hola, El Oráculo Dorado. Estoy interesado/a en reservar una lectura completa de tarot de 30 minutos por US$45. Quisiera conocer la disponibilidad.',
+          'Hola, El Oráculo Dorado. Quiero reservar la Lectura Completa de tarot: 30 minutos por US$45, sobre amor, trabajo y dinero, con hasta tres preguntas. ¿Qué horario tienen disponible y cómo puedo pagar?',
       },
       {
         id: 'deep',
@@ -365,14 +366,14 @@ const es = {
         duration: '60 minutos',
         features: [
           '60 minutos.',
-          'Lectura personalizada.',
+          'Preguntas según el tiempo disponible, sin un límite fijo.',
           'Orientación sobre diferentes aspectos de la vida.',
         ],
         description:
           'Una experiencia más amplia para quienes desean dedicar más tiempo a sus inquietudes.',
-        buttonLabel: 'Reservar lectura profunda',
+        buttonLabel: 'Reservar Lectura Profunda',
         whatsappMessage:
-          'Hola, El Oráculo Dorado. Estoy interesado/a en reservar una lectura profunda de tarot de 60 minutos por US$75. Quisiera conocer la disponibilidad.',
+          'Hola, El Oráculo Dorado. Quiero reservar la Lectura Profunda de tarot: 60 minutos por US$75, con preguntas según el tiempo disponible. ¿Qué horario tienen disponible y cómo puedo pagar?',
       },
     ],
   },
@@ -519,19 +520,46 @@ const es = {
       ],
     },
     tarot: {
-      h1: 'Lecturas de tarot — Orientación espiritual a distancia.',
+      h1: 'Lectura de tarot en español — A distancia por WhatsApp.',
       intro: [
-        'Una lectura de tarot en El Oráculo Dorado es un espacio personalizado a distancia para explorar tus inquietudes sobre el amor, el trabajo, el dinero y tus decisiones importantes.',
-        'Contamos con tres paquetes oficiales con tarifas fijas en dólares estadounidenses (US$25, US$45 y US$75) para que sepas exactamente la duración y el valor de tu sesión antes de reservar por WhatsApp.',
+        'Una lectura de tarot es una consulta en la que se interpretan las cartas para reflexionar sobre una situación o una pregunta concreta. En El Oráculo Dorado la realizamos online y en español, por videollamada de WhatsApp, para personas en todo Estados Unidos.',
+        'Puedes consultar sobre amor, trabajo, dinero o decisiones personales con tres paquetes de precio fijo: Lectura Básica (US$25, 15 minutos), Lectura Completa (US$45, 30 minutos) y Lectura Profunda (US$75, 60 minutos).',
       ],
       sections: [
         {
-          title: 'Cómo funciona tu lectura de tarot a distancia',
-          body: 'Eliges el paquete que prefieres según el tiempo y el número de preguntas que deseas explorar, y coordinas tu horario directamente por WhatsApp.',
+          title: 'Cómo es una lectura de tarot a distancia',
+          body: 'La lectura se realiza por videollamada de WhatsApp, sin que tengas que desplazarte. Si prefieres otra modalidad, puedes proponerla y la coordinamos contigo.',
           points: [
-            'Selecciona entre Lectura Básica (US$25), Completa (US$45) o Profunda (US$75)',
-            'Confirma disponibilidad y horario por WhatsApp en minutos',
-            'Atención en español desde cualquier ciudad de EE. UU.',
+            'Videollamada por WhatsApp u otra modalidad que acordemos contigo',
+            'Disponible todos los días, las 24 horas: el horario se coordina contigo',
+            'Atención en español desde cualquier lugar de Estados Unidos',
+          ],
+        },
+        {
+          title: 'Cómo reservar tu lectura de tarot por WhatsApp',
+          body: 'Toda la reserva se coordina por WhatsApp, y normalmente respondemos en cuestión de minutos.',
+          ordered: true,
+          points: [
+            'Elige el paquete que prefieres: Básica, Completa o Profunda.',
+            'Escríbenos por WhatsApp desde el botón del paquete; el mensaje ya incluye la lectura, su duración y su precio.',
+            'Acordamos contigo el método de pago y el horario de la lectura.',
+            'Realizas el pago antes de la lectura.',
+            'Te confirmamos por WhatsApp que recibimos el pago y que tu reserva está hecha.',
+            'Realizamos la lectura en la modalidad acordada.',
+          ],
+        },
+        {
+          title: 'Formas de pago: PayPal o transferencia bancaria',
+          body: 'Puedes pagar por PayPal o por transferencia bancaria; el método se acuerda contigo por WhatsApp. El pago se realiza antes de la lectura. Una vez recibido el pago, te confirmamos la reserva.',
+          points: [],
+        },
+        {
+          title: 'Cambios de fecha, cancelaciones y ausencias',
+          body: 'Estas son las condiciones de reserva de las lecturas de tarot de El Oráculo Dorado:',
+          points: [
+            'Puedes solicitar un cambio de fecha con al menos 24 horas de anticipación.',
+            'Si cancelas la lectura, no se realiza reembolso.',
+            'Si no te presentas a la lectura, puedes reprogramarla una sola vez.',
           ],
         },
         {
@@ -544,29 +572,57 @@ const es = {
           ],
         },
       ],
-      pricingTitle: 'Precios oficiales en dólares (USD)',
+      pricingTitle: 'Resumen: precios, pago y reserva',
       pricingNote:
-        'Lectura Básica: US$25 (15 min) · Lectura Completa: US$45 (30 min) · Lectura Profunda: US$75 (60 min). Tarifas claras antes de reservar.',
-      expectationsTitle: 'Reserva tu paquete por WhatsApp',
+        'Lectura Básica: US$25 (15 min) · Lectura Completa: US$45 (30 min) · Lectura Profunda: US$75 (60 min). Precios fijos en dólares estadounidenses. El pago se realiza antes de la lectura, por PayPal o transferencia bancaria, y la reserva se confirma por WhatsApp al recibirlo.',
+      expectationsTitle: 'Reserva por WhatsApp',
       expectations:
-        'Elige tu paquete arriba en “Nuestras Lecturas de Tarot” para enviar un mensaje directo con la duración y el precio seleccionados.',
+        'Escríbenos y te respondemos, normalmente en cuestión de minutos, para acordar el paquete, el horario y el método de pago. Atendemos todos los días, las 24 horas.',
       localNote:
         'Sesiones 100% a distancia. Las lecturas de tarot no constituyen predicciones infalibles ni garantizan resultados específicos.',
+      faqTitle: 'Preguntas frecuentes sobre la lectura de tarot',
       faqs: [
         {
-          question: '¿Los precios están en dólares estadounidenses?',
+          question: '¿Cuánto cuesta una lectura de tarot?',
           answer:
-            'Sí. Nuestros tres paquetes tienen tarifas fijas en dólares estadounidenses: Lectura Básica US$25, Lectura Completa US$45 y Lectura Profunda US$75.',
+            'Hay tres paquetes con precio fijo en dólares estadounidenses: Lectura Básica, US$25 por 15 minutos; Lectura Completa, US$45 por 30 minutos; y Lectura Profunda, US$75 por 60 minutos.',
+        },
+        {
+          question: '¿Cuántas preguntas puedo hacer en cada lectura?',
+          answer:
+            'En la Lectura Básica, una pregunta específica. En la Lectura Completa, hasta tres preguntas sobre amor, trabajo y dinero. En la Lectura Profunda no hay un límite fijo: las preguntas dependen del tiempo disponible en los 60 minutos.',
+        },
+        {
+          question: '¿Cómo se hace una lectura de tarot a distancia?',
+          answer:
+            'Por videollamada de WhatsApp. Si prefieres otra modalidad, puedes proponerla y la coordinamos contigo.',
+        },
+        {
+          question: '¿Cómo reservo y pago mi lectura?',
+          answer:
+            'Elige tu paquete y escríbenos por WhatsApp. Acordamos el horario y el método de pago, PayPal o transferencia bancaria. El pago se realiza antes de la lectura y, al recibirlo, te confirmamos la reserva por WhatsApp.',
+        },
+        {
+          question: '¿Qué días y horarios atienden?',
+          answer:
+            'Todos los días, las 24 horas. El horario de tu lectura se coordina contigo por WhatsApp, donde normalmente respondemos en cuestión de minutos.',
+        },
+        {
+          question: '¿Puedo cambiar la fecha de mi lectura?',
+          answer: 'Sí, si lo solicitas con al menos 24 horas de anticipación.',
+        },
+        {
+          question: '¿Qué pasa si cancelo mi lectura?',
+          answer: 'Si cancelas la lectura, no se realiza reembolso.',
+        },
+        {
+          question: '¿Qué pasa si no me presento a la lectura?',
+          answer: 'Puedes reprogramarla una sola vez.',
         },
         {
           question: '¿Las lecturas de tarot predicen el futuro con certeza?',
           answer:
             'No. Las lecturas de tarot son espacios de orientación espiritual y reflexión personal. No constituyen predicciones infalibles ni garantizan resultados específicos.',
-        },
-        {
-          question: '¿Cómo reservo y pago mi sesión?',
-          answer:
-            'Haz clic en el botón del paquete que deseas para abrir WhatsApp con tu selección. Allí te confirmaremos los horarios disponibles y los detalles previos a la sesión.',
         },
       ],
     },
