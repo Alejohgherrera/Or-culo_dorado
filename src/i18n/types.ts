@@ -37,6 +37,8 @@ export interface Translation {
   brand: {
     name: string;
     tagline: string;
+    // Used in the Organization structured data.
+    description: string;
   };
   nav: Record<PageKey, string>;
   shared: {
@@ -145,7 +147,8 @@ export interface Translation {
     catalogDescription: string;
     featuredBadge: string;
     complementaryBadge: string;
-    discoverButton: string;
+    // Visible link text before the service name, e.g. "Ver amarres de amor".
+    viewServicePrefix: string;
     guideButton: string;
     whatsappButton: string;
     emailButton: string;

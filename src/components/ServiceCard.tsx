@@ -90,9 +90,10 @@ export default function ServiceCard({
   }, [variant]);
 
   const image = serviceImages[serviceKey];
-  // The link covers the whole card (see .service-card > .text-link::after),
-  // so its accessible name must identify the service.
-  const linkLabel = variant === 'visual' ? t.services.discoverButton : t.shared.readMore;
+  // The link covers the whole card (see .service-card > .text-link::after).
+  // Its visible text names the service, so it is also its accessible name and
+  // a descriptive anchor for search engines.
+  const linkLabel = `${t.services.viewServicePrefix} ${service.title.toLocaleLowerCase('es')}`;
 
   return (
     <article
@@ -132,7 +133,6 @@ export default function ServiceCard({
       <h3>{service.title}</h3>
       <p>{service.description}</p>
       <Link
-        aria-label={`${linkLabel}: ${service.title}`}
         className="text-link"
         to={pathForService(serviceKey)}
       >

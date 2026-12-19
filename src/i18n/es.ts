@@ -4,6 +4,8 @@ const es = {
   brand: {
     name: 'El Oráculo Dorado',
     tagline: 'Un espacio para volver a tu centro',
+    description:
+      'Servicios espirituales a distancia y en español para todo Estados Unidos: lecturas de tarot, amarres de amor, endulzamientos y limpiezas espirituales.',
   },
   nav: {
     home: 'Inicio',
@@ -33,14 +35,14 @@ const es = {
   },
   seo: {
     home: {
-      title: 'El Oráculo Dorado | Amarres, Endulzamientos y Tarot',
+      title: 'Tarot, Amarres de Amor y Endulzamientos | El Oráculo Dorado',
       description:
-        'Servicios espirituales de El Oráculo Dorado: amarres de amor, endulzamientos, tarot y limpiezas espirituales. Atención a distancia y consulta por WhatsApp.',
+        'Lecturas de tarot desde US$25, amarres de amor, endulzamientos y limpiezas espirituales a distancia. Consulta personalizada en español por WhatsApp.',
     },
     about: {
       title: 'Nuestra filosofía | El Oráculo Dorado',
       description:
-        'Conoce la visión de El Oráculo Dorado: un espacio de escucha, tradición y orientación espiritual a distancia para Houston y todo Estados Unidos.',
+        'Conoce la visión de El Oráculo Dorado: un espacio de escucha, tradición y orientación espiritual a distancia, en español, para todo Estados Unidos.',
     },
     services: {
       title: 'Servicios Espirituales a Distancia | El Oráculo Dorado',
@@ -55,7 +57,7 @@ const es = {
     contact: {
       title: 'Contacto y Consultas por WhatsApp | El Oráculo Dorado',
       description:
-        'Inicia una consulta personalizada con El Oráculo Dorado por WhatsApp o correo. Atención a distancia en español para Houston y Estados Unidos.',
+        'Inicia una consulta personalizada con El Oráculo Dorado por WhatsApp o correo. Atención a distancia en español para todo Estados Unidos.',
     },
     privacy: {
       title: 'Privacidad | El Oráculo Dorado',
@@ -255,7 +257,7 @@ const es = {
       'Descubre nuestros dos servicios principales en el plano afectivo y nuestras opciones complementarias de tarot, limpiezas espirituales, orientación y rituales de prosperidad y abundancia.',
     featuredBadge: 'Servicio principal',
     complementaryBadge: 'Servicio complementario',
-    discoverButton: 'Ver detalles del servicio',
+    viewServicePrefix: 'Ver',
     guideButton: 'Consultar por WhatsApp',
     whatsappButton: 'Consultar por WhatsApp',
     emailButton: 'Consultar por correo',
