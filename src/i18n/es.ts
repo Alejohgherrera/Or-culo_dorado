@@ -35,7 +35,7 @@ const es = {
     home: {
       title: 'El Oráculo Dorado | Amarres, Endulzamientos y Tarot',
       description:
-        'Descubre los servicios espirituales de El Oráculo Dorado: amarres de amor, endulzamientos, tarot y limpiezas espirituales. Atención a distancia y consultas por WhatsApp.',
+        'Servicios espirituales de El Oráculo Dorado: amarres de amor, endulzamientos, tarot y limpiezas espirituales. Atención a distancia y consulta por WhatsApp.',
     },
     about: {
       title: 'Nuestra filosofía | El Oráculo Dorado',
@@ -43,12 +43,12 @@ const es = {
         'Conoce la visión de El Oráculo Dorado: un espacio de escucha, tradición y orientación espiritual a distancia para Houston y todo Estados Unidos.',
     },
     services: {
-      title: 'Servicios Espirituales | Amarres, Endulzamientos y Tarot – El Oráculo Dorado',
+      title: 'Servicios Espirituales a Distancia | El Oráculo Dorado',
       description:
-        'Servicios espirituales a distancia: amarres de amor, endulzamientos, tarot desde US$25, limpiezas espirituales y rituales de prosperidad. Consulta por WhatsApp.',
+        'Servicios espirituales a distancia: amarres de amor, endulzamientos, tarot desde US$25, limpiezas y rituales de prosperidad. Consulta por WhatsApp.',
     },
     faq: {
-      title: 'Preguntas Frecuentes sobre Servicios y Precios | El Oráculo Dorado',
+      title: 'Preguntas Frecuentes y Precios | El Oráculo Dorado',
       description:
         'Resuelve tus dudas sobre amarres de amor, endulzamientos, paquetes de tarot, atención a distancia y precios en El Oráculo Dorado.',
     },
@@ -90,7 +90,7 @@ const es = {
     prosperity: {
       title: 'Rituales de Prosperidad y Abundancia | El Oráculo Dorado',
       description:
-        'Rituales de prosperidad y trabajos esotéricos personalizados para la abundancia y la apertura de caminos económicos. Atención a distancia; consulta por WhatsApp.',
+        'Rituales de prosperidad y trabajos esotéricos personalizados para la abundancia y los caminos económicos. Atención a distancia; consulta por WhatsApp.',
     },
   },
   home: {
@@ -821,7 +821,12 @@ const es = {
       {
         title: 'Analítica (Google Analytics 4)',
         description:
-          'Si aceptas la analítica, el sitio carga Google Tag Manager, que administra Google Analytics 4. Los eventos que envía el sitio son dos: la visita a cada página (ruta, título, dirección de la página y página anterior dentro del sitio) y el clic en un botón de WhatsApp (tipo de servicio, ubicación del botón y, en los paquetes de tarot, el nombre del paquete y su precio publicado en dólares). Un clic en WhatsApp se registra como intención de contacto, no como una compra. De la dirección de la página solo se conservan los parámetros de campañas publicitarias (por ejemplo utm_source, utm_campaign o gclid); los demás se eliminan, y se descartan los valores que contengan un correo electrónico o un número de teléfono en formato internacional. Si aceptas después de haber navegado, la primera visita registrada conserva los parámetros de campaña de la página por la que llegaste. Los eventos nunca incluyen tu teléfono, el número de destino, la dirección de WhatsApp ni el mensaje prellenado. Google Analytics puede guardar sus propias cookies (como _ga y _ga_*) y recopilar datos técnicos, como el tipo de dispositivo, el navegador y la ubicación aproximada.',
+          'Si aceptas la analítica, el sitio carga Google Tag Manager, que administra Google Analytics 4. Los eventos propios del sitio son dos: la visita a cada página (ruta, título, dirección de la página y página anterior dentro del sitio) y el clic en un botón de WhatsApp (tipo de servicio, ubicación del botón y, en los paquetes de tarot, el nombre del paquete y su precio publicado en dólares). Un clic en WhatsApp se registra como intención de contacto, no como una compra. De la dirección de la página solo se conservan los parámetros de campañas publicitarias (por ejemplo utm_source, utm_campaign o gclid); los demás se eliminan, y se descartan los valores que contengan un correo electrónico o un número que pueda ser un teléfono. Si aceptas después de haber navegado, la primera visita registrada conserva los parámetros de campaña de la página por la que llegaste. Los eventos nunca incluyen tu teléfono, el número de destino, la dirección de WhatsApp ni el mensaje prellenado. Google Analytics puede guardar sus propias cookies (como _ga y _ga_*) y recopilar datos técnicos, como el tipo de dispositivo, el navegador y la ubicación aproximada.',
+      },
+      {
+        title: 'Eventos automáticos de Google Analytics',
+        description:
+          'Además, si aceptas la analítica, Google Analytics puede registrar por su cuenta estas interacciones: el inicio de la visita, si es la primera y el tiempo de permanencia; cuando llegas al final de una página; cuando empiezas a rellenar o envías el formulario de contacto (qué formulario es y el texto del botón, nunca lo que escribes en los campos); los clics para descargar archivos (nombre y dirección del archivo); la reproducción de vídeos de YouTube integrados (título y avance); y las búsquedas hechas en el sitio (términos buscados). Actualmente el sitio no tiene buscador, descargas ni vídeos, por lo que estos tres últimos no deberían producirse; si se añaden, también quedarán sujetos a tu consentimiento. Estos eventos tampoco se envían si no aceptas la analítica, y se detienen al retirarla.',
       },
       {
         title: 'Retirar el consentimiento',
@@ -831,12 +836,12 @@ const es = {
       {
         title: 'Publicidad',
         description:
-          'Actualmente el sitio no utiliza Meta Pixel ni otras etiquetas publicitarias. Por eso el aviso no ofrece una categoría de marketing, los indicadores publicitarios de Google permanecen siempre denegados y, en cada visita, el sitio intenta borrar las cookies publicitarias accesibles (_gcl_*, _fbp y _fbc).',
+          'Actualmente el sitio no utiliza Meta Pixel ni otras etiquetas publicitarias. Por eso el aviso no ofrece una categoría de marketing. Los indicadores publicitarios de Google (almacenamiento publicitario, datos de usuario para publicidad y personalización de anuncios) permanecen siempre denegados: ninguna opción del aviso los autoriza. En cada visita, el sitio intenta borrar las cookies publicitarias accesibles (_gcl_*, _gac_*, _fbp y _fbc).',
       },
       {
         title: 'Fuentes y enlaces externos',
         description:
-          'La hoja de estilos de Google Fonts se solicita al abrir las páginas, independientemente de tus preferencias, y Google puede recibir datos técnicos de esa solicitud, como la dirección IP. Los enlaces a WhatsApp, Facebook e Instagram solo contactan esos servicios cuando los abres. El enlace de WhatsApp incluye nuestro número y un mensaje prellenado que puedes revisar antes de decidir si lo envías. Cada proveedor aplica sus propias prácticas de privacidad.',
+          'Las fuentes tipográficas se sirven desde este mismo sitio, así que abrir las páginas no envía solicitudes a Google Fonts. Los enlaces a WhatsApp, Facebook e Instagram solo contactan esos servicios cuando los abres. El enlace de WhatsApp incluye nuestro número y un mensaje prellenado que puedes revisar antes de decidir si lo envías. Cada proveedor aplica sus propias prácticas de privacidad.',
       },
     ],
   },

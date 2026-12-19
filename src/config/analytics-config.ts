@@ -1,10 +1,11 @@
 // Runtime destinations for analytics. GTM is the only tag manager: GA4 and any
 // future Meta Pixel are configured inside the container, never loaded directly.
 
-export const PRODUCTION_GTM_ID = 'GTM-5D328WQS';
-export const PRODUCTION_GA4_ID = 'G-3C0CS42VSM';
-// No Meta Pixel is configured in production. While this stays empty the
-// Marketing category is hidden and the Google advertising signals stay denied.
+export const PRODUCTION_GTM_ID = 'GTM-PLPCS9KC';
+export const PRODUCTION_GA4_ID = 'G-WL13R6W3FL';
+// No Meta Pixel is configured in production. While this stays empty the "Marketing
+// de Meta" category is hidden. It has no effect on Google: the Google advertising
+// signals are always denied (see mapGoogleConsent).
 export const PRODUCTION_META_PIXEL_ID = '';
 
 export interface AnalyticsRuntimeConfig {
@@ -26,8 +27,12 @@ const getTestEnvironmentValues = (): TestEnvironmentValues => {
   return metaEnv ?? {};
 };
 
+// Only the published site uses the real IDs. "www" is the same site; any other
+// subdomain (for example a future staging copy) is not production.
+const PRODUCTION_HOSTNAMES: ReadonlySet<string> = new Set(['eloraculodorado.com', 'www.eloraculodorado.com']);
+
 export const isProductionHostname = (hostname: string) =>
-  hostname === 'eloraculodorado.com' || hostname.endsWith('.eloraculodorado.com');
+  PRODUCTION_HOSTNAMES.has(hostname.toLowerCase().replace(/\.$/, ''));
 
 export const isValidGtmId = (id: string) => /^GTM-[A-Z0-9]+$/i.test(id);
 export const isValidGa4Id = (id: string) => /^G-[A-Z0-9]+$/i.test(id);

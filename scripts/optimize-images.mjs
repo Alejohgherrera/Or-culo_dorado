@@ -16,6 +16,9 @@ const images = [
     mobileCrop: { left: 539, top: 0, width: 522, height: 900 },
   },
   { input: 'src/logos/logo.jpeg', output: 'src/assets/webp/brand-mark.webp', max: 900, quality: 80 },
+  // Light copy for the header (48 px) and the tarot intro (76 px), sharp up to 3x
+  // screens. The 900 px original stays as the logo in the structured data.
+  { input: 'src/logos/logo.jpeg', output: 'public/brand-mark-small.webp', max: 228, quality: 90 },
   { input: 'src/cartas/la extrella.jpeg', output: 'src/assets/webp/tarot-star.webp', max: 960, quality: 82 },
   { input: 'src/cartas/La Sacerdotisa Dorada.png', output: 'src/assets/webp/tarot-high-priestess.webp', max: 960, quality: 82 },
   { input: 'src/cartas/el sol.jpeg', output: 'src/assets/webp/tarot-sun.webp', max: 960, quality: 82 },

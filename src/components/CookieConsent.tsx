@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { isMarketingAvailable } from '../config/analytics-config';
 import {
   clearConsentPreferences,
@@ -35,6 +35,10 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
     () => getCurrentConsentPreferences() ?? deniedOptionalPreferences(),
   );
   const [storageError, setStorageError] = useState(false);
+  const panelRef = useRef<HTMLElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  // Where the keyboard focus goes once the new view is on screen.
+  const pendingFocusRef = useRef<'dialog' | 'opener' | null>(null);
   // Marketing stays hidden (and denied) until a Meta Pixel is configured for
   // this environment. The panels only render on the client, after mount.
   const marketingAvailable = isMarketingAvailable();
@@ -55,6 +59,36 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       setView(next ? null : 'banner');
     });
   }, []);
+
+  useEffect(() => {
+    const target = pendingFocusRef.current;
+    pendingFocusRef.current = null;
+    if (target === 'dialog') {
+      panelRef.current?.focus({ preventScroll: true });
+    } else if (target === 'opener') {
+      // "Personalizar" disappears with the notice: use its new instance or, if
+      // the notice is closed too, the main content.
+      const opener = openerRef.current?.isConnected
+        ? openerRef.current
+        : panelRef.current?.querySelector<HTMLElement>('[data-open-preferences]') ??
+          document.getElementById('main-content');
+      openerRef.current = null;
+      opener?.focus({ preventScroll: true });
+    }
+  }, [view]);
+
+  // Escape closes the preferences without changing the saved choice. It does not
+  // dismiss the first notice, which needs an answer.
+  useEffect(() => {
+    if (view !== 'preferences') return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      event.preventDefault();
+      cancelPreferences();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  });
 
   const save = (next: ConsentPreferences) => {
     const previous = getCurrentConsentPreferences() ?? preferences;
@@ -79,6 +113,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       setPreferences(null);
       setDraft(deniedOptionalPreferences());
       setStorageError(true);
+      if (view !== 'preferences') pendingFocusRef.current = 'dialog';
       setView('preferences');
       return;
     }
@@ -87,6 +122,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       updateConsentPreferences(next);
     }
     setStorageError(false);
+    pendingFocusRef.current = 'opener';
     setView(null);
     setPreferences(next);
   };
@@ -94,11 +130,18 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const openPreferences = () => {
     setDraft(preferences ?? deniedOptionalPreferences());
     setStorageError(false);
+    if (view === 'preferences') {
+      panelRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    openerRef.current = document.activeElement as HTMLElement | null;
+    pendingFocusRef.current = 'dialog';
     setView('preferences');
   };
 
   const cancelPreferences = () => {
     setStorageError(false);
+    pendingFocusRef.current = 'opener';
     setView(preferences ? null : 'banner');
   };
 
@@ -110,15 +153,15 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
 
   return (
     <CookieConsentContext.Provider value={{ preferences, openPreferences }}>
-      {children}
+      {/* Before the page content, so the keyboard reaches the panels first. */}
       {ready && view === 'banner' && (
-        <section className="cookie-consent-panel cookie-consent-banner" aria-label="Preferencias de privacidad">
+        <section className="cookie-consent-panel cookie-consent-banner" ref={panelRef} aria-label="Preferencias de privacidad">
           <div className="cookie-consent-copy">
             <h2>Tu privacidad importa</h2>
             <p>
               {marketingAvailable
-                ? 'Las cookies y etiquetas opcionales de analítica y marketing permanecen desactivadas hasta que elijas. Puedes aceptar, rechazar o personalizar las categorías.'
-                : 'Usamos analítica opcional (Google Analytics mediante Google Tag Manager) para saber qué páginas se visitan y cuántas personas nos contactan por WhatsApp. Permanece desactivada hasta que elijas. Puedes aceptarla, rechazarla o revisar los detalles.'}
+                ? 'Las cookies y etiquetas opcionales de analítica (Google Analytics) y de marketing de Meta (Facebook e Instagram) permanecen desactivadas hasta que elijas. Puedes aceptar, rechazar o personalizar las categorías.'
+                : 'Usamos analítica opcional (Google Analytics mediante Google Tag Manager) para saber qué páginas se visitan, cómo se usan (por ejemplo, desplazamiento y uso del formulario, sin su contenido) y cuántas personas nos contactan por WhatsApp. Permanece desactivada hasta que elijas. Puedes aceptarla, rechazarla o revisar los detalles.'}
             </p>
           </div>
           {storageError && (
@@ -133,14 +176,14 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
             <button className="cookie-consent-button" onClick={rejectOptional} type="button">
               Rechazar opcionales
             </button>
-            <button className="cookie-consent-button cookie-consent-text-button" onClick={openPreferences} type="button">
+            <button className="cookie-consent-button cookie-consent-text-button" data-open-preferences onClick={openPreferences} type="button">
               Personalizar
             </button>
           </div>
         </section>
       )}
       {ready && view === 'preferences' && (
-        <section className="cookie-consent-panel cookie-consent-preferences" role="dialog" aria-labelledby="cookie-consent-title">
+        <section className="cookie-consent-panel cookie-consent-preferences" ref={panelRef} role="dialog" aria-labelledby="cookie-consent-title" aria-modal="false" tabIndex={-1}>
           <h2 id="cookie-consent-title">Preferencias de cookies</h2>
           <p>
             La elección se guarda solo en este navegador. Puedes cambiarla o retirarla
@@ -162,7 +205,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
               />
               <span>
                 <strong>Analítica</strong>
-                <small>Permite medir visitas y clics de WhatsApp mediante GA4.</small>
+                <small>Permite medir visitas, clics de WhatsApp e interacciones automáticas (desplazamiento, formularios, búsquedas, descargas y vídeos) mediante GA4.</small>
               </span>
             </label>
             {marketingAvailable && (
@@ -173,8 +216,8 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
                   type="checkbox"
                 />
                 <span>
-                  <strong>Marketing</strong>
-                  <small>Permite que Meta (Facebook e Instagram) registre las visitas al sitio.</small>
+                  <strong>Marketing de Meta</strong>
+                  <small>Permite que Meta (Facebook e Instagram) registre las visitas al sitio. No autoriza servicios publicitarios de Google.</small>
                 </span>
               </label>
             )}
@@ -197,6 +240,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
           </div>
         </section>
       )}
+      {children}
     </CookieConsentContext.Provider>
   );
 }

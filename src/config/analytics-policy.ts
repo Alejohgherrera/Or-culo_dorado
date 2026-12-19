@@ -1,12 +1,13 @@
 import type { ConsentPreferences } from './consent.ts';
+import { isPersonalAttributionValue, looksLikePhoneNumber, redactPersonalPath } from './url-privacy.ts';
 
 export type ConsentModeState = 'granted' | 'denied';
 
 export interface GoogleConsentState {
   analytics_storage: ConsentModeState;
-  ad_storage: ConsentModeState;
-  ad_user_data: ConsentModeState;
-  ad_personalization: ConsentModeState;
+  ad_storage: 'denied';
+  ad_user_data: 'denied';
+  ad_personalization: 'denied';
 }
 
 export interface ProviderConfiguration {
@@ -23,13 +24,16 @@ export interface ProviderAccess {
   loadGtm: boolean;
 }
 
+// The site asks for no Google advertising consent, so those three signals are
+// always denied. `marketing` belongs to Meta only and must never reach Google.
+// Google Ads would need its own consent category.
 export const mapGoogleConsent = (
   preferences: ConsentPreferences | null,
 ): GoogleConsentState => ({
   analytics_storage: preferences?.analytics === true ? 'granted' : 'denied',
-  ad_storage: preferences?.marketing === true ? 'granted' : 'denied',
-  ad_user_data: preferences?.marketing === true ? 'granted' : 'denied',
-  ad_personalization: preferences?.marketing === true ? 'granted' : 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
 });
 
 export const resolveProviderAccess = (
@@ -47,6 +51,26 @@ export const resolveProviderAccess = (
 
   return { analytics, marketing, loadGtm: analytics || marketing };
 };
+
+export interface TrackedLocation {
+  key: string;
+  pathname: string;
+  search: string;
+  hash: string;
+}
+
+// In-page links such as "Saltar al contenido" only involve the fragment. They keep
+// the key of the page they belong to, so they never count as another page view.
+export const resolvePageViewKey = (
+  previous: TrackedLocation | null,
+  next: TrackedLocation,
+) =>
+  previous &&
+  previous.pathname === next.pathname &&
+  previous.search === next.search &&
+  (previous.hash || next.hash)
+    ? previous.key
+    : next.key;
 
 export const shouldInsertGtm = (alreadyInserted: boolean, access: ProviderAccess) =>
   !alreadyInserted && access.loadGtm;
@@ -74,30 +98,14 @@ export const ATTRIBUTION_PARAMETERS = [
   'ttclid',
 ] as const;
 
-const MAX_ATTRIBUTION_VALUE_LENGTH = 300;
-const EMAIL_PATTERN = /[^\s@]+@[^\s@]+/;
-// International phone format (+ followed by 8-15 digits, optional separators).
-// Plain digit strings are kept because campaign IDs are often numeric.
-const INTERNATIONAL_PHONE_PATTERN = /^\+[\d\s().-]{8,}$/;
-
-const looksPersonal = (value: string) => {
-  const trimmed = value.trim();
-  if (!trimmed || trimmed.length > MAX_ATTRIBUTION_VALUE_LENGTH) return true;
-  if (EMAIL_PATTERN.test(trimmed)) return true;
-  if (INTERNATIONAL_PHONE_PATTERN.test(trimmed)) {
-    const digits = trimmed.replace(/\D/g, '');
-    if (digits.length >= 8 && digits.length <= 15) return true;
-  }
-  return false;
-};
-
 export const sanitizeAttributionSearch = (search: string | undefined) => {
   if (!search) return '';
   const source = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
   const kept = new URLSearchParams();
   for (const name of ATTRIBUTION_PARAMETERS) {
     const value = source.get(name);
-    if (value !== null && !looksPersonal(value)) kept.set(name, value);
+    if (value === null || isPersonalAttributionValue(value)) continue;
+    if (!looksLikePhoneNumber(name, value)) kept.set(name, value);
   }
   const query = kept.toString();
   return query ? `?${query}` : '';
@@ -105,7 +113,7 @@ export const sanitizeAttributionSearch = (search: string | undefined) => {
 
 export const normalizePagePath = (pathname: string) => {
   const path = pathname.split(/[?#]/, 1)[0] || '/';
-  return path.startsWith('/') ? path : `/${path}`;
+  return redactPersonalPath(path.startsWith('/') ? path : `/${path}`);
 };
 
 export interface VirtualPageViewEvent {

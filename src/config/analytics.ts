@@ -12,8 +12,10 @@ import {
   updateConsentPreferences,
   type ConsentPreferences,
 } from './consent.ts';
+import { installGa4NetworkGuard } from './ga4-network-guard.ts';
 import type { ServiceKey } from '../i18n/types.ts';
 import {
+  ATTRIBUTION_PARAMETERS,
   createVirtualPageViewEvent,
   createWhatsAppClickEvent,
   resolveProviderAccess,
@@ -21,6 +23,11 @@ import {
   shouldEmitForNavigation,
   shouldInsertGtm,
 } from './analytics-policy.ts';
+import {
+  sanitizeReferrer,
+  stripPersonalHash,
+  stripPersonalSearch,
+} from './url-privacy.ts';
 
 export { getAnalyticsRuntimeConfig } from './analytics-config.ts';
 export { parseUsdAmount } from './analytics-policy.ts';
@@ -53,6 +60,18 @@ const GTM_SCRIPT_ID = 'oraculo-gtm-script';
 // the first page view still carries the campaign attribution.
 const landingAttributionSearch =
   typeof window === 'undefined' ? '' : sanitizeAttributionSearch(window.location?.search);
+
+// Runs before React mounts and before any tag can load. GA4 reads the address
+// bar directly (for example to build view_search_results), so personal data has
+// to leave the URL itself. Campaign and unrelated parameters are preserved.
+export const removePersonalDataFromAddressBar = () => {
+  if (typeof window === 'undefined') return;
+  const { pathname, search, hash } = window.location;
+  const cleanSearch = stripPersonalSearch(search, ATTRIBUTION_PARAMETERS);
+  const cleanHash = stripPersonalHash(hash);
+  if (cleanSearch === search && cleanHash === hash) return;
+  window.history.replaceState(window.history.state, '', `${pathname}${cleanSearch}${cleanHash}`);
+};
 
 const getProviderAccess = (
   config = getAnalyticsRuntimeConfig(),
@@ -88,6 +107,28 @@ let lastAnalyticsPageViewKey = '';
 let lastMetaPageViewKey = '';
 let lastConfigurationSignature = '';
 let lastPageLocation = '';
+let lastPageContext = '';
+
+// Default URL for every GA4 event, including the automatic ones, which would
+// otherwise report the full browser URL and referrer.
+const publishPageContext = (pageLocation: string, pageReferrer: string | undefined) => {
+  if (pageLocation === lastPageContext) return;
+  lastPageContext = pageLocation;
+  window.gtag?.('set', { page_location: pageLocation, page_referrer: pageReferrer ?? '' });
+};
+
+const buildPageView = (pathname: string, search: string) => {
+  const isFirstPageView = !lastPageLocation;
+  const attributionSearch =
+    isFirstPageView && !sanitizeAttributionSearch(search) ? landingAttributionSearch : search;
+  return createVirtualPageViewEvent(
+    pathname,
+    attributionSearch,
+    document.title,
+    CANONICAL_ORIGIN,
+    lastPageLocation || sanitizeReferrer(document.referrer),
+  );
+};
 
 const pushGtmConfiguration = (
   config: Required<AnalyticsRuntimeConfig>,
@@ -130,6 +171,7 @@ const loadGtm = (
   }
 
   window.dataLayer = window.dataLayer ?? [];
+  installGa4NetworkGuard(() => getCurrentConsentPreferences()?.analytics !== true);
   window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
   const script = document.createElement('script');
@@ -155,6 +197,13 @@ export const initializeAnalytics = () => {
   const access = getProviderAccess(config, preferences);
   if (!access.loadGtm && !gtmRequested) return;
 
+  if (access.analytics && !gtmRequested) {
+    const { page_location, page_referrer } = buildPageView(
+      window.location.pathname ?? '/',
+      window.location.search,
+    );
+    publishPageContext(page_location, page_referrer);
+  }
   pushGtmConfiguration(config, access, preferences);
   if (access.loadGtm) loadGtm(config, access);
 };
@@ -170,16 +219,8 @@ export const trackPageView = (pathname: string, search: string, navigationKey: s
 
   if (access.analytics && shouldEmitForNavigation(lastAnalyticsPageViewKey, navigationKey)) {
     lastAnalyticsPageViewKey = navigationKey;
-    const isFirstPageView = !lastPageLocation;
-    const attributionSearch =
-      isFirstPageView && !sanitizeAttributionSearch(search) ? landingAttributionSearch : search;
-    const pageView = createVirtualPageViewEvent(
-      pathname,
-      attributionSearch,
-      document.title,
-      CANONICAL_ORIGIN,
-      lastPageLocation || undefined,
-    );
+    const pageView = buildPageView(pathname, search);
+    publishPageContext(pageView.page_location, pageView.page_referrer);
     lastPageLocation = pageView.page_location;
     window.dataLayer?.push(pageView);
   }

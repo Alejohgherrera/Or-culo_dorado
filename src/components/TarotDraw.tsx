@@ -302,7 +302,7 @@ export default function TarotDraw() {
 
       <div className="tarot-cinema-content">
         <div className="tarot-cinema-brand">
-          <img alt="" decoding="async" height="76" src="/brand-mark.webp" width="76" />
+          <img alt="" decoding="async" height="76" src="/brand-mark-small.webp" width="76" />
           <span>{t.brand.name}</span>
           <span className="tarot-cinema-brand-tagline">{t.brand.tagline}</span>
         </div>

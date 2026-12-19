@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { contactConfig } from '../config/contact';
+import { routes } from '../i18n/paths';
 import { useLocale } from '../i18n/LocaleContext';
 
 type FormStatus = 'idle' | 'configured' | 'unconfigured';
@@ -49,7 +50,8 @@ export default function ContactForm() {
   };
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    // An explicit action keeps the page URL out of GA4's automatic form events.
+    <form action={routes.contact} className="contact-form" onSubmit={handleSubmit}>
       <div className="form-grid">
         <label>
           <span>{t.contact.name} <i aria-hidden="true">*</i></span>

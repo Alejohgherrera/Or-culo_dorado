@@ -13,8 +13,8 @@ const emptyEnvDir = mkdtempSync(join(localNodeModules, '.oraculo-vite-test-env-'
 
 const testRuntimeConfig = {
   environment: 'test',
-  // No separate test container is confirmed. Never load the production GTM ID here.
-  gtmId: '',
+  // Testing container. Never use the production GTM ID (GTM-PLPCS9KC) here.
+  gtmId: 'GTM-5D328WQS',
   ga4MeasurementId: 'G-LRE4TXEDJE',
   metaPixelId: '',
 };

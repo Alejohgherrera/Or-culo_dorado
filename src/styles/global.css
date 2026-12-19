@@ -99,6 +99,12 @@ img {
   transform: translateY(0);
 }
 
+/* Focused only from code, to place the keyboard; they are not controls. */
+#main-content:focus,
+.cookie-consent-preferences:focus {
+  outline: none;
+}
+
 .site-header {
   position: absolute;
   z-index: 10;
