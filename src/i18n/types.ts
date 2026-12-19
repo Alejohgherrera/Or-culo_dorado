@@ -238,7 +238,9 @@ export interface Translation {
     testimonials: {
       title: string;
       intro: string;
-      items: { name: string; location: string; service: string; quote: string }[];
+      items: { name: string; location: string; service: string; quote: string; rating: number }[];
+      // Read by screen readers in place of the stars; {rating} is the number of stars.
+      ratingLabel: string;
       disclaimer: string;
       cta: LoveCta;
     };
@@ -250,7 +252,16 @@ export interface Translation {
       cta: LoveCta;
       support: string;
     };
-    floatingLabel: string;
+    chat: {
+      launcher: string;
+      subtitle: string;
+      welcome: string;
+      quickReplies: string[];
+      fieldLabel: string;
+      send: string;
+      privacy: string;
+      close: string;
+    };
   };
   serviceDetails: Record<Exclude<ServiceKey, 'love'>, {
     h1: string;

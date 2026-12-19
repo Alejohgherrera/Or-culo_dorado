@@ -380,7 +380,7 @@ const es = {
   loveLanding: {
     eyebrow: 'Atención en todo Estados Unidos',
     hero: {
-      title: 'Amarres de amor: ¿tu pareja se alejó, terminó contigo o sientes que estás perdiendo la conexión que tenían?',
+      title: 'Amarres de amor y orientación espiritual para recuperar la conexión sentimental',
       paragraphs: [
         'Cuando una relación atraviesa momentos difíciles, pueden surgir muchas preguntas, incertidumbre y deseos de recuperar ese vínculo especial.',
         'En El Oráculo Dorado ofrecemos orientación y trabajos espirituales personalizados para personas que atraviesan situaciones sentimentales complejas.',
@@ -556,12 +556,14 @@ const es = {
       intro:
         'Cada historia sentimental es diferente. Conoce algunas experiencias compartidas por personas que confiaron en El Oráculo Dorado y recibieron atención espiritual personalizada.',
       // Real client testimonials, published verbatim with their authorization
-      // (confirmed by the owner). Do not edit their wording.
+      // (confirmed by the owner). Do not edit their wording. `rating` is the
+      // rating each client gave, out of 5 (also confirmed by the owner).
       items: [
         {
           name: 'Carlos Andrés R.',
           location: 'Houston, Texas',
           service: 'Endulzamiento',
+          rating: 5,
           quote:
             'Estaba pasando por una etapa de muchos conflictos con mi familia y mi pareja, todo era reclamos y distancia. Hice el endulzamiento buscando calmar ese ambiente tan tenso. Los cambios fueron graduales pero notorios: las conversaciones se volvieron más tranquilas y aprendimos a escucharnos. No fue instantáneo, pero sí sentí un cambio real en la energía de la casa. El servicio fue serio, discreto y a distancia, que era lo que yo necesitaba por mi horario de trabajo.',
         },
@@ -569,10 +571,12 @@ const es = {
           name: 'Andrea P.',
           location: 'Chicago, Illinois',
           service: 'Endulzamiento y ritual de amor propio',
+          rating: 5,
           quote:
             'Yo llegué al servicio por una situación de desamor, pero terminé haciendo un ritual enfocado en amor propio, porque me lo recomendaron y tenían razón. Poco a poco recuperé la confianza en mí misma, dejé de esperar a alguien que no me valoraba y, cuando menos lo esperaba, apareció una relación mucho más sana. El proceso me acompañó emocionalmente y me ayudó a ordenar lo que sentía. Fue más que un ritual: fue un espacio para sanar.',
         },
       ],
+      ratingLabel: 'Valoración: {rating} de 5 estrellas',
       disclaimer:
         'Las experiencias compartidas corresponden a situaciones particulares. Cada caso es diferente y los testimonios no constituyen una garantía de resultados.',
       cta: {
@@ -654,7 +658,21 @@ const es = {
       support:
         'Cuéntanos tu situación. Te atenderemos con respeto, atención personalizada y sin compromiso de contratación.',
     },
-    floatingLabel: 'Consultar gratis por WhatsApp',
+    chat: {
+      launcher: '¿Hablamos?',
+      subtitle: 'Consulta inicial gratuita',
+      welcome:
+        'Hola, bienvenido a El Oráculo Dorado. Cuéntanos qué está sucediendo y te orientaremos sobre nuestros servicios.',
+      quickReplies: [
+        'Quiero consultar sobre un amarre de amor.',
+        'Necesito ayuda con mi situación sentimental.',
+        'Quiero conocer los precios.',
+      ],
+      fieldLabel: 'Escribe tu mensaje',
+      send: 'Abrir WhatsApp',
+      privacy: 'Se abrirá WhatsApp con tu mensaje. No guardamos lo que escribes.',
+      close: 'Cerrar chat',
+    },
   },
   serviceDetails: {
     sweetening: {

@@ -3,35 +3,47 @@ import {
   BadgeCheck,
   Check,
   Clock,
+  CloudRain,
+  CreditCard,
+  Flame,
   Globe,
+  HeartCrack,
   HeartHandshake,
+  Landmark,
   Mail,
   MessageCircle,
   MessagesSquare,
+  RefreshCcw,
+  Search,
   Sparkles,
+  Star,
+  Wallet,
   type LucideIcon,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import FloatingWhatsApp from './FloatingWhatsApp';
 import PageMetadata from './PageMetadata';
 import RelatedServices from './RelatedServices';
+import WhatsAppChat from './WhatsAppChat';
+import { loveImages, srcSetOf, type LoveImage } from './loveImages';
 import { getWhatsAppService, trackWhatsAppClick } from '../config/analytics';
 import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { LoveCta } from '../i18n/types';
 
-// Every WhatsApp button on this page records the same event as the button the
-// page had before: service "amarres", placement "service_detail".
+// Every WhatsApp button on this page, the chat included, records the same
+// event as the button the page had before: service "amarres", placement
+// "service_detail". The message a visitor writes is never passed on.
 const trackLoveWhatsAppClick = () =>
   trackWhatsAppClick({ service: getWhatsAppService('love'), placement: 'service_detail' });
 
+// Decorative icons, in the order of the items they illustrate.
+const situationIcons: LucideIcon[] = [HeartCrack, RefreshCcw, Flame, CloudRain, HeartHandshake];
+const trustIcons: LucideIcon[] = [Sparkles, Globe, MessagesSquare];
+const stepIcons: LucideIcon[] = [MessageCircle, Search, Wallet, Sparkles];
+const methodIcons: LucideIcon[] = [CreditCard, Landmark];
 const commitmentIcons: LucideIcon[] = [Sparkles, HeartHandshake, MessagesSquare, Globe, Clock, BadgeCheck];
 
-// The floating button hides while the hero or the final call to action is on
-// screen: the hero has its own button, and on small phones the floating button
-// would cover the hero text.
-const HERO_ID = 'love-hero';
-const FINAL_CTA_ID = 'love-final-cta';
+const iconAt = (icons: LucideIcon[], index: number) => icons[index % icons.length];
 
 function LoveWhatsAppButton({ cta }: { cta: LoveCta }) {
   const { t, pathFor } = useLocale();
@@ -60,32 +72,55 @@ function LoveWhatsAppButton({ cta }: { cta: LoveCta }) {
   );
 }
 
+// A photo that fills its frame; the frame keeps its size before the file loads.
+function LovePicture({ image, className, priority = false }: { image: LoveImage; className: string; priority?: boolean }) {
+  return (
+    <picture className={className}>
+      <source
+        sizes={image.smallerWidths ? image.sizes : undefined}
+        srcSet={image.smallerWidths ? srcSetOf(image, 'avif') : image.avif}
+        type="image/avif"
+      />
+      <img
+        alt=""
+        decoding="async"
+        // React 18 passes unknown lowercase attributes through to the HTML.
+        {...{ fetchpriority: priority ? 'high' : 'auto' }}
+        height={image.height}
+        loading={priority ? 'eager' : 'lazy'}
+        sizes={image.smallerWidths ? image.sizes : undefined}
+        src={image.webp}
+        srcSet={image.smallerWidths ? srcSetOf(image, 'webp') : undefined}
+        style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
+        width={image.width}
+      />
+    </picture>
+  );
+}
+
 export default function LoveLanding() {
   const { t, pathForService } = useLocale();
   const page = t.loveLanding;
   const service = t.services.items.love;
-  const floatingHref = whatsappUrlWithMessage(page.hero.cta.message);
+  const [heroLead, ...heroMore] = page.hero.paragraphs;
 
   return (
     <>
       <PageMetadata page="love" />
 
-      {/* 1. Hero */}
-      <section className="page-hero love-hero" id={HERO_ID}>
-        <div className="page-hero-glow" aria-hidden="true" />
-        <div className="container page-hero-content">
+      {/* 1. Hero: the first paragraph next to the title, the rest in the band below */}
+      <section aria-labelledby="love-hero-title" className="love-hero">
+        <LovePicture className="love-hero-media" image={loveImages.hero} priority />
+        <div aria-hidden="true" className="love-hero-shade" />
+        <div className="container love-hero-content">
           <span className="eyebrow">{page.eyebrow}</span>
-          <h1>{page.hero.title}</h1>
-          <div className="service-hero-intro">
-            {page.hero.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          <h1 id="love-hero-title">{page.hero.title}</h1>
+          <p className="love-hero-lead">{heroLead}</p>
           <ul className="love-highlights">
-            {page.hero.highlights.map((highlight) => (
-              <li key={highlight}>
-                <Check aria-hidden="true" size={15} />
-                {highlight}
+            {page.hero.highlights.map((highlight, index) => (
+              <li className={index === 0 ? 'is-featured' : undefined} key={highlight}>
+                {index === 0 && <Check aria-hidden="true" size={15} />}
+                {highlight.replace(/\.$/, '')}
               </li>
             ))}
           </ul>
@@ -94,22 +129,39 @@ export default function LoveLanding() {
           </div>
         </div>
       </section>
+      <div className="love-trust">
+        <ul className="container love-trust-list">
+          {heroMore.map((paragraph, index) => {
+            const Icon = iconAt(trustIcons, index);
+            return (
+              <li key={paragraph}>
+                <Icon aria-hidden="true" size={22} />
+                <p>{paragraph}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
       {/* 2. Situations */}
       <section aria-labelledby="love-situations-title" className="section love-section">
         <div className="container">
-          <div className="section-heading section-heading-centered love-heading">
+          <div className="love-heading">
             <span className="eyebrow">{service.title}</span>
             <h2 id="love-situations-title">{page.situations.title}</h2>
             <p>{page.situations.intro}</p>
           </div>
-          <div className="love-card-grid love-situations-grid">
-            {page.situations.items.map((item) => (
-              <article className="love-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
+          <div className="love-situations-grid">
+            {page.situations.items.map((item, index) => {
+              const Icon = iconAt(situationIcons, index);
+              return (
+                <article className="love-situation" key={item.title}>
+                  <span aria-hidden="true" className="love-icon-badge"><Icon size={22} /></span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              );
+            })}
           </div>
           <div className="love-closing">
             {page.situations.closing.map((paragraph) => (
@@ -123,14 +175,16 @@ export default function LoveLanding() {
       {/* 3. Spiritual work, with the definition of amarres de amor */}
       <section aria-labelledby="love-works-title" className="section love-section love-section-alt">
         <div className="container">
-          <div className="section-heading section-heading-centered love-heading">
+          <div className="love-heading">
             <span className="eyebrow">{service.title}</span>
             <h2 id="love-works-title">{page.works.title}</h2>
             <p>{page.works.intro}</p>
           </div>
           <div className="love-definition">
-            <h3>{page.works.definition.title}</h3>
-            <p>{page.works.definition.body}</p>
+            <div>
+              <h3>{page.works.definition.title}</h3>
+              <p>{page.works.definition.body}</p>
+            </div>
             <ul>
               {page.works.definition.points.map((point) => (
                 <li key={point}>
@@ -140,19 +194,25 @@ export default function LoveLanding() {
               ))}
             </ul>
           </div>
-          <div className="love-card-grid love-works-grid">
-            {page.works.items.map((item) => (
-              <article className="love-card love-work-card" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-                {item.service && (
-                  <Link className="text-link" to={pathForService(item.service)}>
-                    {t.services.viewServicePrefix} {t.services.items[item.service].title.toLocaleLowerCase('es')}
-                    <ArrowUpRight aria-hidden="true" size={15} />
-                  </Link>
-                )}
-              </article>
-            ))}
+          <div className="love-works-grid">
+            {page.works.items.map((item, index) => {
+              const image = loveImages.works[index];
+              return (
+                <article className="love-work" key={item.title}>
+                  {image && <LovePicture className="love-work-media" image={image} />}
+                  <div className="love-work-body">
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    {item.service && (
+                      <Link className="text-link" to={pathForService(item.service)}>
+                        {t.services.viewServicePrefix} {t.services.items[item.service].title.toLocaleLowerCase('es')}
+                        <ArrowUpRight aria-hidden="true" size={15} />
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
           <div className="love-closing">
             <p>{page.works.closing}</p>
@@ -164,19 +224,25 @@ export default function LoveLanding() {
       {/* 4. Process */}
       <section aria-labelledby="love-process-title" className="section love-section">
         <div className="container">
-          <div className="section-heading section-heading-centered love-heading">
+          <div className="love-heading">
             <span className="eyebrow">{service.title}</span>
             <h2 id="love-process-title">{page.process.title}</h2>
             <p>{page.process.intro}</p>
           </div>
           <ol className="love-steps">
-            {page.process.steps.map((step, index) => (
-              <li className="love-step" key={step.title}>
-                <span className="love-step-number" aria-hidden="true">0{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
+            {page.process.steps.map((step, index) => {
+              const Icon = iconAt(stepIcons, index);
+              return (
+                <li className="love-step" key={step.title}>
+                  <div aria-hidden="true" className="love-step-marker">
+                    <span className="love-icon-badge"><Icon size={22} /></span>
+                    <span className="love-step-number">0{index + 1}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              );
+            })}
           </ol>
           <div className="love-closing">
             <p className="love-closing-strong">{page.process.closing}</p>
@@ -197,13 +263,16 @@ export default function LoveLanding() {
           </div>
           <div className="love-pricing-panel">
             <h3>{page.pricing.methodsTitle}</h3>
-            <ul>
-              {page.pricing.methods.map((method) => (
-                <li key={method}>
-                  <Check aria-hidden="true" size={15} />
-                  {method}
-                </li>
-              ))}
+            <ul className="love-methods">
+              {page.pricing.methods.map((method, index) => {
+                const Icon = iconAt(methodIcons, index);
+                return (
+                  <li key={method}>
+                    <Icon aria-hidden="true" size={20} />
+                    {method.replace(/\.$/, '')}
+                  </li>
+                );
+              })}
             </ul>
             <h3>{page.pricing.paymentTitle}</h3>
             <p>{page.pricing.payment}</p>
@@ -216,19 +285,21 @@ export default function LoveLanding() {
       {/* 6. Commitment */}
       <section aria-labelledby="love-commitment-title" className="section love-section">
         <div className="container">
-          <div className="section-heading section-heading-centered love-heading">
+          <div className="love-heading">
             <span className="eyebrow">{t.brand.name}</span>
             <h2 id="love-commitment-title">{page.commitment.title}</h2>
             <p>{page.commitment.intro}</p>
           </div>
-          <div className="love-card-grid love-commitment-grid">
+          <div className="love-commitment-grid">
             {page.commitment.items.map((item, index) => {
-              const Icon = commitmentIcons[index % commitmentIcons.length];
+              const Icon = iconAt(commitmentIcons, index);
               return (
-                <article className="love-card love-commitment-card" key={item.title}>
-                  <span className="love-card-icon"><Icon aria-hidden="true" size={20} /></span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
+                <article className="love-commitment" key={item.title}>
+                  <span aria-hidden="true" className="love-icon-badge"><Icon size={22} /></span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </div>
                 </article>
               );
             })}
@@ -240,10 +311,10 @@ export default function LoveLanding() {
         </div>
       </section>
 
-      {/* 7. Testimonials */}
+      {/* 7. Testimonials: the two approved ones, with the rating each client gave */}
       <section aria-labelledby="love-testimonials-title" className="section love-section love-section-alt">
         <div className="container">
-          <div className="section-heading section-heading-centered love-heading">
+          <div className="love-heading">
             <span className="eyebrow">{t.brand.name}</span>
             <h2 id="love-testimonials-title">{page.testimonials.title}</h2>
             <p>{page.testimonials.intro}</p>
@@ -251,13 +322,32 @@ export default function LoveLanding() {
           <div className="love-testimonials">
             {page.testimonials.items.map((item) => (
               <figure className="love-testimonial" key={item.name}>
+                <span aria-hidden="true" className="love-testimonial-mark">“</span>
+                <div
+                  aria-label={page.testimonials.ratingLabel.replace('{rating}', String(item.rating))}
+                  className="love-testimonial-rating"
+                  role="img"
+                >
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <Star
+                      aria-hidden="true"
+                      className={index < item.rating ? 'is-filled' : undefined}
+                      key={index}
+                      size={17}
+                      strokeWidth={1.4}
+                    />
+                  ))}
+                </div>
                 <blockquote>
-                  <p>“{item.quote}”</p>
+                  <p>{item.quote}</p>
                 </blockquote>
                 <figcaption>
-                  <strong>{item.name}</strong>
-                  <span>{item.location}</span>
-                  <span className="love-testimonial-service">{item.service}</span>
+                  <span aria-hidden="true" className="love-testimonial-initial">{item.name.charAt(0)}</span>
+                  <span className="love-testimonial-who">
+                    <strong>{item.name}</strong>
+                    <span>{item.location}</span>
+                    <span className="love-testimonial-service">{item.service}</span>
+                  </span>
                 </figcaption>
               </figure>
             ))}
@@ -270,13 +360,13 @@ export default function LoveLanding() {
       </section>
 
       {/* 8. FAQ: native <details>, so every answer is in the prerendered HTML */}
-      <section aria-labelledby="love-faq-title" className="section service-detail-faq-section">
+      <section aria-labelledby="love-faq-title" className="section service-detail-faq-section love-faq">
         <div className="container">
-          <div className="section-heading">
+          <div className="love-heading">
             <span className="eyebrow">{service.title}</span>
             <h2 id="love-faq-title">{page.faq.title}</h2>
           </div>
-          <div className="service-detail-faq-list">
+          <div className="service-detail-faq-list love-faq-list">
             {page.faq.items.map(({ question, answer }) => (
               <details className="service-detail-faq" key={question}>
                 <summary>{question}</summary>
@@ -288,12 +378,16 @@ export default function LoveLanding() {
       </section>
 
       {/* 9. Final call to action */}
-      <section aria-labelledby="love-final-title" className="love-final-cta" id={FINAL_CTA_ID}>
+      <section aria-labelledby="love-final-title" className="love-final-cta">
+        <LovePicture className="love-final-media" image={loveImages.finalCta} />
+        <div aria-hidden="true" className="love-final-shade" />
         <div className="container love-final-inner">
           <h2 id="love-final-title">{page.finalCta.title}</h2>
-          {page.finalCta.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          <div className="love-final-copy">
+            {page.finalCta.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <h3>{page.finalCta.subtitle}</h3>
           <div className="love-final-actions">
             <LoveWhatsAppButton cta={page.finalCta.cta} />
@@ -309,16 +403,15 @@ export default function LoveLanding() {
         </div>
       </section>
 
+      {/* 10. Related services */}
       <RelatedServices serviceKey="love" />
 
-      {floatingHref && (
-        <FloatingWhatsApp
-          hideWhileVisibleIds={[HERO_ID, FINAL_CTA_ID]}
-          href={floatingHref}
-          label={page.floatingLabel}
-          onClick={trackLoveWhatsAppClick}
-        />
-      )}
+      <WhatsAppChat
+        brandName={t.brand.name}
+        logoSrc="/brand-mark-small.webp"
+        onSend={trackLoveWhatsAppClick}
+        texts={page.chat}
+      />
     </>
   );
 }
