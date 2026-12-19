@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react';
 import { contactConfig } from '../config/contact';
+import { routes } from '../i18n/paths';
 import { useLocale } from '../i18n/LocaleContext';
 
 type FormStatus = 'idle' | 'configured' | 'unconfigured';
 
 export default function ContactForm() {
-  const { t, language } = useLocale();
+  const { t } = useLocale();
   const [status, setStatus] = useState<FormStatus>('idle');
 
   const setValidationMessage = (
@@ -40,20 +41,17 @@ export default function ContactForm() {
     const senderEmail = String(formData.get('email'));
     const service = String(formData.get('service'));
     const message = String(formData.get('message'));
-    const subject = encodeURIComponent(
-      language === 'en' ? `Enquiry from ${name}` : `Consulta de ${name}`,
-    );
+    const subject = encodeURIComponent(`Consulta de ${name}`);
     const body = encodeURIComponent(
-      language === 'en'
-        ? `Name: ${name}\nEmail: ${senderEmail}\nService: ${service}\n\n${message}`
-        : `Nombre: ${name}\nCorreo: ${senderEmail}\nServicio: ${service}\n\n${message}`,
+      `Nombre: ${name}\nCorreo: ${senderEmail}\nServicio: ${service}\n\n${message}`,
     );
     window.location.href = `mailto:${contactConfig.email}?subject=${subject}&body=${body}`;
     setStatus('configured');
   };
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    // An explicit action keeps the page URL out of GA4's automatic form events.
+    <form action={routes.contact} className="contact-form" onSubmit={handleSubmit}>
       <div className="form-grid">
         <label>
           <span>{t.contact.name} <i aria-hidden="true">*</i></span>

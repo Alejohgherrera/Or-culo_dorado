@@ -1,26 +1,27 @@
-import { ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import ServiceCard from '../components/ServiceCard';
+import TarotDraw from '../components/TarotDraw';
+import { getWhatsAppService, parseUsdAmount, trackWhatsAppClick } from '../config/analytics';
 import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
 const relatedServices: Record<ServiceKey, ServiceKey[]> = {
-  spiritual: ['tarot', 'harmony', 'cleansing'],
-  tarot: ['spiritual', 'cleansing', 'harmony'],
-  sweetening: ['love', 'spiritual', 'harmony'],
-  love: ['sweetening', 'tarot', 'spiritual'],
-  cleansing: ['harmony', 'spiritual', 'tarot'],
-  harmony: ['cleansing', 'spiritual', 'tarot'],
-  despojos: ['cleansing', 'spiritual', 'harmony'],
+  love: ['sweetening', 'tarot', 'cleansing'],
+  sweetening: ['love', 'tarot', 'cleansing'],
+  tarot: ['love', 'sweetening', 'spiritual'],
+  cleansing: ['love', 'sweetening', 'tarot'],
+  spiritual: ['tarot', 'cleansing', 'love'],
+  prosperity: ['cleansing', 'tarot', 'spiritual'],
 };
 
 export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceKey }) {
   const { t, pathFor } = useLocale();
-  const whatsappUrl = whatsappUrlWithMessage(t.shared.whatsappMessage);
   const service = t.services.items[serviceKey];
   const detail = t.serviceDetails[serviceKey];
+  const whatsappUrl = whatsappUrlWithMessage(service.whatsappMessage);
 
   return (
     <>
@@ -28,11 +29,77 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
       <section className="page-hero">
         <div className="page-hero-glow" aria-hidden="true" />
         <div className="container page-hero-content">
-          <span className="eyebrow">{t.services.eyebrow}</span>
-          <h1>{service.title}</h1>
-          <p>{detail.intro}</p>
+          <span className="eyebrow">{service.title}</span>
+          <h1>{detail.h1}</h1>
+          <div className="service-hero-intro">
+            {detail.intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </section>
+
+      {serviceKey === 'tarot' && (
+        <section aria-labelledby="tarot-packages-title" className="section tarot-packages-section">
+          <div className="container">
+            <div className="section-heading section-heading-centered">
+              <span className="eyebrow">{t.tarotPackages.eyebrow}</span>
+              <h2 id="tarot-packages-title">{t.tarotPackages.title}</h2>
+              <p>{t.tarotPackages.description}</p>
+            </div>
+            <div className="tarot-packages-grid">
+              {t.tarotPackages.items.map((pkg) => {
+                const packageWhatsappUrl = whatsappUrlWithMessage(pkg.whatsappMessage);
+                return (
+                  <article
+                    className={`tarot-package-card${pkg.id === 'complete' ? ' is-featured' : ''}`}
+                    key={pkg.id}
+                  >
+                    <div className="tarot-package-header">
+                      <span className="tarot-package-duration">{pkg.duration}</span>
+                      <h3>{pkg.name}</h3>
+                      <p className="tarot-package-price">{pkg.price}</p>
+                    </div>
+                    <p className="tarot-package-description">{pkg.description}</p>
+                    <ul className="tarot-package-features">
+                      {pkg.features.map((feature) => (
+                        <li key={feature}>
+                          <Check aria-hidden="true" size={15} />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    {packageWhatsappUrl ? (
+                      <a
+                        className="button button-primary tarot-package-cta"
+                        href={packageWhatsappUrl}
+                        onClick={() =>
+                          trackWhatsAppClick({
+                            service: 'tarot',
+                            placement: 'tarot_package',
+                            packageName: pkg.name,
+                            priceUsd: parseUsdAmount(pkg.price),
+                          })}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <MessageCircle aria-hidden="true" size={16} />
+                        {pkg.buttonLabel}
+                        <ArrowUpRight aria-hidden="true" size={15} />
+                      </a>
+                    ) : (
+                      <Link className="button button-primary tarot-package-cta" to={pathFor('contact')}>
+                        {pkg.buttonLabel}
+                      </Link>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+            <p className="tarot-packages-note">{t.tarotPackages.note}</p>
+          </div>
+        </section>
+      )}
 
       <section aria-label={service.title} className="section service-detail-section">
         <div className="container service-detail-layout">
@@ -46,9 +113,14 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
                 </ul>
               </section>
             ))}
+            <section className="service-pricing-box">
+              <h2>{detail.pricingTitle}</h2>
+              <p>{detail.pricingNote}</p>
+            </section>
           </div>
 
           <aside className="service-detail-aside">
+            <span className="service-price-tag">{service.priceLabel}</span>
             <h2>{detail.expectationsTitle}</h2>
             <p>{detail.expectations}</p>
             <p className="service-local-note">{detail.localNote}</p>
@@ -57,11 +129,16 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
                 <a
                   className="button button-primary"
                   href={whatsappUrl}
+                  onClick={() =>
+                    trackWhatsAppClick({
+                      service: getWhatsAppService(serviceKey),
+                      placement: 'service_detail',
+                    })}
                   rel="noreferrer"
                   target="_blank"
                 >
                   <MessageCircle aria-hidden="true" size={16} />
-                  {t.services.whatsappButton}
+                  {service.ctaLabel ?? t.services.whatsappButton}
                   <ArrowUpRight aria-hidden="true" size={15} />
                 </a>
               ) : (
@@ -128,6 +205,8 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
           </div>
         </div>
       </section>
+
+      {serviceKey === 'tarot' && <TarotDraw />}
     </>
   );
 }

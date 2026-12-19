@@ -1,10 +1,81 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [
+  "framework": null,
+  "cleanUrls": true,
+  "headers": [
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "headers": [
+        {
+          "key": "Content-Security-Policy-Report-Only",
+          "value": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+        },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "accelerometer=(), autoplay=(), bluetooth=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), idle-detection=(), local-fonts=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()" }
+      ]
     }
+  ],
+  "redirects": [
+    { "source": "/", "destination": "/es/", "statusCode": 301 },
+    { "source": "/es", "destination": "/es/", "statusCode": 301 },
+    { "source": "/en", "destination": "/es/", "statusCode": 301 },
+    { "source": "/en/", "destination": "/es/", "statusCode": 301 },
+    { "source": "/en/about", "destination": "/es/nosotros", "statusCode": 301 },
+    { "source": "/en/about/", "destination": "/es/nosotros", "statusCode": 301 },
+    { "source": "/en/services", "destination": "/es/servicios", "statusCode": 301 },
+    { "source": "/en/services/", "destination": "/es/servicios", "statusCode": 301 },
+    { "source": "/en/faq", "destination": "/es/preguntas-frecuentes", "statusCode": 301 },
+    { "source": "/en/faq/", "destination": "/es/preguntas-frecuentes", "statusCode": 301 },
+    { "source": "/en/contact", "destination": "/es/contacto", "statusCode": 301 },
+    { "source": "/en/contact/", "destination": "/es/contacto", "statusCode": 301 },
+    { "source": "/en/privacy", "destination": "/es/privacidad", "statusCode": 301 },
+    { "source": "/en/privacy/", "destination": "/es/privacidad", "statusCode": 301 },
+    { "source": "/nosotros", "destination": "/es/nosotros", "statusCode": 301 },
+    { "source": "/servicios", "destination": "/es/servicios", "statusCode": 301 },
+    { "source": "/preguntas-frecuentes", "destination": "/es/preguntas-frecuentes", "statusCode": 301 },
+    { "source": "/contacto", "destination": "/es/contacto", "statusCode": 301 },
+    { "source": "/privacidad", "destination": "/es/privacidad", "statusCode": 301 },
+    { "source": "/es/amarres-de-amor", "destination": "/es/amarres-de-amor/", "statusCode": 301 },
+    { "source": "/en/love-rituals", "destination": "/es/amarres-de-amor/", "statusCode": 301 },
+    { "source": "/en/love-rituals/", "destination": "/es/amarres-de-amor/", "statusCode": 301 },
+    { "source": "/es/endulzamientos", "destination": "/es/endulzamientos/", "statusCode": 301 },
+    { "source": "/en/sweetening-rituals", "destination": "/es/endulzamientos/", "statusCode": 301 },
+    { "source": "/en/sweetening-rituals/", "destination": "/es/endulzamientos/", "statusCode": 301 },
+    { "source": "/es/tarot", "destination": "/es/tarot/", "statusCode": 301 },
+    { "source": "/en/tarot", "destination": "/es/tarot/", "statusCode": 301 },
+    { "source": "/en/tarot/", "destination": "/es/tarot/", "statusCode": 301 },
+    { "source": "/es/limpiezas-espirituales", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/spiritual-cleansing", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/spiritual-cleansing/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/es/rituales-de-prosperidad", "destination": "/es/rituales-de-prosperidad/", "statusCode": 301 },
+    { "source": "/en/services/spiritual-readings", "destination": "/es/servicios/lecturas-espirituales", "statusCode": 301 },
+    { "source": "/en/services/spiritual-readings/", "destination": "/es/servicios/lecturas-espirituales", "statusCode": 301 },
+    { "source": "/es/servicios/rituales-tradicionales-del-amor", "destination": "/es/amarres-de-amor/", "statusCode": 301 },
+    { "source": "/es/servicios/rituales-tradicionales-del-amor/", "destination": "/es/amarres-de-amor/", "statusCode": 301 },
+    { "source": "/en/services/traditional-love-rituals", "destination": "/es/amarres-de-amor/", "statusCode": 301 },
+    { "source": "/en/services/traditional-love-rituals/", "destination": "/es/amarres-de-amor/", "statusCode": 301 },
+    { "source": "/es/servicios/endulzamientos-tradicionales", "destination": "/es/endulzamientos/", "statusCode": 301 },
+    { "source": "/es/servicios/endulzamientos-tradicionales/", "destination": "/es/endulzamientos/", "statusCode": 301 },
+    { "source": "/en/services/traditional-sweetening-rituals", "destination": "/es/endulzamientos/", "statusCode": 301 },
+    { "source": "/en/services/traditional-sweetening-rituals/", "destination": "/es/endulzamientos/", "statusCode": 301 },
+    { "source": "/es/servicios/lecturas-de-tarot", "destination": "/es/tarot/", "statusCode": 301 },
+    { "source": "/es/servicios/lecturas-de-tarot/", "destination": "/es/tarot/", "statusCode": 301 },
+    { "source": "/en/services/tarot-readings", "destination": "/es/tarot/", "statusCode": 301 },
+    { "source": "/en/services/tarot-readings/", "destination": "/es/tarot/", "statusCode": 301 },
+    { "source": "/es/servicios/limpiezas-energeticas", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/es/servicios/limpiezas-energeticas/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/services/energy-cleansing", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/services/energy-cleansing/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/es/servicios/armonizacion-espiritual", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/es/servicios/armonizacion-espiritual/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/services/spiritual-harmony", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/services/spiritual-harmony/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/es/servicios/despojos", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/es/servicios/despojos/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/services/spiritual-cleansings", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 },
+    { "source": "/en/services/spiritual-cleansings/", "destination": "/es/limpiezas-espirituales/", "statusCode": 301 }
   ]
 }

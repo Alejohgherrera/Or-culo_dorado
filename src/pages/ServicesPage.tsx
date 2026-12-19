@@ -3,16 +3,18 @@ import { Link } from 'react-router-dom';
 import PageMetadata from '../components/PageMetadata';
 import SectionHeading from '../components/SectionHeading';
 import ServiceCard from '../components/ServiceCard';
+import { trackWhatsAppClick } from '../config/analytics';
 import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ServiceKey } from '../i18n/types';
 
 const serviceKeys: ServiceKey[] = [
-  'tarot',
   'love',
   'sweetening',
+  'tarot',
   'cleansing',
-  'despojos',
+  'spiritual',
+  'prosperity',
 ];
 
 export default function ServicesPage() {
@@ -55,6 +57,8 @@ export default function ServicesPage() {
             <a
               className="button button-primary"
               href={whatsappUrl}
+              onClick={() =>
+                trackWhatsAppClick({ service: 'general', placement: 'services_closing' })}
               rel="noreferrer"
               target="_blank"
             >

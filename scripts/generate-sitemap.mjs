@@ -1,31 +1,25 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { loadEnv } from 'vite';
-
-const fileEnv = loadEnv('production', process.cwd(), '');
-const siteUrl = (
-  process.env.VITE_SITE_URL ||
-  process.env.SITE_URL ||
-  fileEnv.VITE_SITE_URL ||
-  fileEnv.SITE_URL ||
-  ''
-).replace(/\/+$/, '');
 const outputDirectory = resolve('dist');
+
+const manifestRaw = await readFile(resolve('src/i18n/routeManifest.json'), 'utf8');
+const manifest = JSON.parse(manifestRaw);
+const siteUrl = new URL(manifest.siteUrl).origin;
+
 const routes = [
-  ['/es/', '/en/'],
-  ['/es/nosotros', '/en/about'],
-  ['/es/servicios', '/en/services'],
-  ['/es/preguntas-frecuentes', '/en/faq'],
-  ['/es/contacto', '/en/contact'],
-  ['/es/privacidad', '/en/privacy'],
-  ['/es/servicios/lecturas-espirituales', '/en/services/spiritual-readings'],
-  ['/es/servicios/lecturas-de-tarot', '/en/services/tarot-readings'],
-  ['/es/servicios/endulzamientos-tradicionales', '/en/services/traditional-sweetening-rituals'],
-  ['/es/servicios/rituales-tradicionales-del-amor', '/en/services/traditional-love-rituals'],
-  ['/es/servicios/limpiezas-energeticas', '/en/services/energy-cleansing'],
-  ['/es/servicios/armonizacion-espiritual', '/en/services/spiritual-harmony'],
-  ['/es/servicios/despojos', '/en/services/spiritual-cleansings'],
+  ...Object.values(manifest.routes),
+  ...Object.values(manifest.serviceRoutes),
 ];
+
+if (siteUrl !== 'https://eloraculodorado.com') {
+  throw new Error(`Unexpected sitemap domain: ${siteUrl}`);
+}
+if (new Set(routes).size !== routes.length) {
+  throw new Error('The route manifest contains duplicate sitemap paths.');
+}
+if (routes.some((pathname) => !pathname.startsWith('/es/'))) {
+  throw new Error('The sitemap can contain only Spanish routes.');
+}
 
 const escapeXml = (value) =>
   value
@@ -34,35 +28,15 @@ const escapeXml = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&apos;');
-const canonicalSiteUrl = siteUrl ? new URL(siteUrl).origin : '';
-const entries = siteUrl
-  ? routes
-      .flatMap(([spanish, english]) =>
-        [
-          { path: spanish, spanish, english },
-          { path: english, spanish, english },
-        ].map(({ path, spanish: spanishPath, english: englishPath }) => {
-          const loc = escapeXml(canonicalSiteUrl + path);
-          const spanishUrl = escapeXml(canonicalSiteUrl + spanishPath);
-          const englishUrl = escapeXml(canonicalSiteUrl + englishPath);
-
-          return [
-            '  <url>',
-            `    <loc>${loc}</loc>`,
-            `    <xhtml:link rel="alternate" hreflang="es" href="${spanishUrl}"/>`,
-            `    <xhtml:link rel="alternate" hreflang="es-US" href="${spanishUrl}"/>`,
-            `    <xhtml:link rel="alternate" hreflang="en" href="${englishUrl}"/>`,
-            `    <xhtml:link rel="alternate" hreflang="en-US" href="${englishUrl}"/>`,
-            `    <xhtml:link rel="alternate" hreflang="x-default" href="${spanishUrl}"/>`,
-            '  </url>',
-          ].join('\n');
-        }),
-      )
-      .join('\n')
-  : '';
+const entries = routes
+  .map((pathname) => {
+    const loc = escapeXml(new URL(pathname, siteUrl).href);
+    return ['  <url>', `    <loc>${loc}</loc>`, '  </url>'].join('\n');
+  })
+  .join('\n');
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries}
 </urlset>
 `;
@@ -71,9 +45,6 @@ await mkdir(outputDirectory, { recursive: true });
 await writeFile(resolve(outputDirectory, 'sitemap.xml'), sitemap);
 await writeFile(
   resolve(outputDirectory, 'robots.txt'),
-  `User-agent: *\nAllow: /\n${siteUrl ? `Sitemap: ${canonicalSiteUrl}/sitemap.xml\n` : ''}`,
+  `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`,
 );
-
-if (!siteUrl) {
-  console.warn('VITE_SITE_URL is not set; sitemap is empty and robots.txt omits its sitemap URL.');
-}
+console.log(`Generated sitemap with ${routes.length} Spanish routes.`);

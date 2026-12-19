@@ -5,14 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit -p tsconfig.json && vite build && node scripts/generate-sitemap.mjs",
+    "build": "tsc --noEmit -p tsconfig.json && vite build && node scripts/prerender.mjs && node scripts/generate-sitemap.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "optimize:images": "node scripts/optimize-images.mjs"
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "test:analytics": "node --experimental-strip-types --test tests/analytics-consent.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-router": "^7.18.7",
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {

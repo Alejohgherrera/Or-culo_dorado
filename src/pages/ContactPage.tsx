@@ -1,6 +1,7 @@
 import { ArrowUpRight, Facebook, Instagram, Mail, MessageCircle } from 'lucide-react';
 import PageMetadata from '../components/PageMetadata';
 import ContactForm from '../components/ContactForm';
+import { trackWhatsAppClick } from '../config/analytics';
 import { contactConfig, whatsappUrlWithMessage } from '../config/contact';
 import { useLocale } from '../i18n/LocaleContext';
 
@@ -31,7 +32,13 @@ export default function ContactPage() {
             <a
               className={`contact-channel${!whatsappUrl ? ' is-disabled' : ''}`}
               href={whatsappUrl}
-              onClick={(event) => !whatsappUrl && event.preventDefault()}
+              onClick={(event) => {
+                if (!whatsappUrl) {
+                  event.preventDefault();
+                  return;
+                }
+                trackWhatsAppClick({ service: 'general', placement: 'contact' });
+              }}
               rel="noreferrer"
               target="_blank"
               aria-disabled={!whatsappUrl}

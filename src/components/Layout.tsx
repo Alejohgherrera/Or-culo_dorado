@@ -1,22 +1,27 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { initializeAnalytics, trackPageView } from '../config/analytics';
+import { resolvePageViewKey, type TrackedLocation } from '../config/analytics-policy';
 import { useLocale } from '../i18n/LocaleContext';
+import { useCookieConsent } from './CookieConsent';
 import Footer from './Footer';
 import Header from './Header';
-import TarotDraw from './TarotDraw';
 
 function Analytics() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash, key } = useLocation();
+  const { preferences } = useCookieConsent();
+  const trackedLocation = useRef<TrackedLocation | null>(null);
 
   useEffect(() => {
+    const pageViewKey = resolvePageViewKey(trackedLocation.current, { key, pathname, search, hash });
+    trackedLocation.current = { key: pageViewKey, pathname, search, hash };
     initializeAnalytics();
-  }, []);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => trackPageView(pathname));
+    if (!preferences) return;
+    // Wait a frame so PageMetadata has applied the new document title.
+    // The navigation key deduplicates StrictMode re-runs of this effect.
+    const frame = window.requestAnimationFrame(() => trackPageView(pathname, search, pageViewKey));
     return () => window.cancelAnimationFrame(frame);
-  }, [pathname]);
+  }, [preferences, pathname, search, hash, key]);
 
   return null;
 }
@@ -24,15 +29,14 @@ function Analytics() {
 export default function Layout() {
   const { t } = useLocale();
   const { pathname } = useLocation();
-  const isHome = /^\/(es|en)\/?$/.test(pathname);
+  const isHome = /^\/es\/?$/.test(pathname);
 
   return (
     <>
       <Analytics />
       <a className="skip-link" href="#main-content">{t.shared.skipToContent}</a>
-      {isHome && <TarotDraw />}
       <Header inFlow={isHome} />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />

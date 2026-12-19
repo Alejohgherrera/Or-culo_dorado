@@ -22,211 +22,199 @@ const es = {
     viewAll: 'Ver todos los servicios',
     consultation: 'Consultar',
     whatsapp: 'Consultar por WhatsApp',
-    whatsappMessage: 'Hola, quiero obtener información sobre sus servicios.',
+    whatsappMessage:
+      'Hola, El Oráculo Dorado. Quisiera recibir orientación sobre sus servicios espirituales a distancia.',
     unavailable: 'Próximamente',
     menu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
-    language: 'Idioma',
     skipToContent: 'Saltar al contenido',
     backHome: 'Volver al inicio',
     ethicalNote: 'Acompañamiento espiritual y reflexivo. Cada camino es personal.',
   },
   seo: {
     home: {
-      title: 'Tarot en español en Houston, TX | El Oráculo Dorado',
+      title: 'El Oráculo Dorado | Amarres, Endulzamientos y Tarot',
       description:
-        'Explora el tarot, las lecturas espirituales y la reflexión personal. Si estás en Houston, confirma modalidad y disponibilidad; no publicamos dirección física.',
+        'Servicios espirituales de El Oráculo Dorado: amarres de amor, endulzamientos, tarot y limpiezas espirituales. Atención a distancia y consulta por WhatsApp.',
     },
     about: {
       title: 'Nuestra filosofía | El Oráculo Dorado',
       description:
-        'Conoce la visión de El Oráculo Dorado: un espacio de escucha, reflexión y acompañamiento espiritual.',
+        'Conoce la visión de El Oráculo Dorado: un espacio de escucha, tradición y orientación espiritual a distancia para Houston y todo Estados Unidos.',
     },
     services: {
-      title: 'Tarot y orientación espiritual en Houston | Servicios',
+      title: 'Servicios Espirituales a Distancia | El Oráculo Dorado',
       description:
-        'Conoce lecturas de tarot, amarres y rituales de unión, endulzamientos, limpiezas espirituales y despojos. Prácticas reflexivas, sin resultados garantizados.',
+        'Servicios espirituales a distancia: amarres de amor, endulzamientos, tarot desde US$25, limpiezas y rituales de prosperidad. Consulta por WhatsApp.',
     },
     faq: {
-      title: 'Preguntas sobre tarot y consultas | El Oráculo Dorado',
+      title: 'Preguntas Frecuentes y Precios | El Oráculo Dorado',
       description:
-        'Resuelve tus dudas sobre las consultas, el tarot y el acompañamiento ofrecido por El Oráculo Dorado.',
+        'Resuelve tus dudas sobre amarres de amor, endulzamientos, paquetes de tarot, atención a distancia y precios en El Oráculo Dorado.',
     },
     contact: {
-      title: 'Contacto | Tarot y orientación espiritual en Houston',
+      title: 'Contacto y Consultas por WhatsApp | El Oráculo Dorado',
       description:
-        'Contacta a El Oráculo Dorado para conocer las opciones de tarot y orientación espiritual. Consulta modalidad y disponibilidad para Houston, TX.',
+        'Inicia una consulta personalizada con El Oráculo Dorado por WhatsApp o correo. Atención a distancia en español para Houston y Estados Unidos.',
     },
     privacy: {
       title: 'Privacidad | El Oráculo Dorado',
       description:
         'Conoce qué información se utiliza al visitar El Oráculo Dorado y cómo funciona el formulario de contacto.',
     },
-    spiritual: {
-      title: 'Orientación espiritual en Houston, TX | El Oráculo Dorado',
+    love: {
+      title: 'Amarres de Amor | Consulta Espiritual – El Oráculo Dorado',
       description:
-        'Conoce un espacio de orientación espiritual y reflexión para explorar tus preguntas. Consulta modalidad y disponibilidad en Houston, sin promesas ni certezas.',
-    },
-    tarot: {
-      title: 'Lectura de tarot en Houston, TX | El Oráculo Dorado',
-      description:
-        'Una lectura simbólica de tarot para explorar preguntas y perspectivas. Consulta modalidad y disponibilidad en Houston; no ofrece predicciones ni resultados garantizados.',
+        'Conoce los amarres de amor de El Oráculo Dorado. Atención a distancia, consulta inicial por WhatsApp y orientación personalizada.',
     },
     sweetening: {
-      title: 'Endulzamientos en Houston | El Oráculo Dorado',
+      title: 'Endulzamientos de Amor | El Oráculo Dorado',
       description:
-        'Conoce los endulzamientos tradicionales desde la intención personal y el autocuidado. Sin promesas ni control sobre las decisiones de otras personas.',
+        'Conoce los endulzamientos de amor y las prácticas espirituales tradicionales de El Oráculo Dorado. Consulta personalizada y atención a distancia.',
     },
-    love: {
-      title: 'Amarres y rituales de unión en Houston | El Oráculo Dorado',
+    tarot: {
+      title: 'Lecturas de Tarot | Precios y Reservas – El Oráculo Dorado',
       description:
-        'Explora los rituales del amor como práctica reflexiva y personal. No prometen cambios ni intervienen en las decisiones de otras personas.',
+        'Lecturas de tarot a distancia en El Oráculo Dorado: Lectura Básica (US$25), Completa (US$45) y Profunda (US$75). Reserva tu sesión por WhatsApp.',
     },
     cleansing: {
-      title: 'Limpiezas espirituales en Houston | El Oráculo Dorado',
+      title: 'Limpiezas Espirituales y Despojos | El Oráculo Dorado',
       description:
-        'Información sobre limpiezas energéticas con enfoque simbólico y de bienestar personal. Consulta disponibilidad para Houston; no sustituye atención profesional.',
+        'Información transparente sobre limpiezas espirituales, despojos y prácticas de renovación energética a distancia. Consulta condiciones por WhatsApp.',
     },
-    harmony: {
-      title: 'Armonización espiritual en Houston | El Oráculo Dorado',
+    spiritual: {
+      title: 'Orientación Espiritual Personalizada | El Oráculo Dorado',
       description:
-        'Explora prácticas reflexivas para cultivar calma y equilibrio personal. Consulta modalidad y disponibilidad en Houston, sin promesas sobrenaturales.',
+        'Un espacio de conversación, introspección y orientación espiritual a distancia. Consulta disponibilidad y condiciones por WhatsApp.',
     },
-    despojos: {
-      title: 'Despojos y renovación espiritual | El Oráculo Dorado',
+    prosperity: {
+      title: 'Rituales de Prosperidad y Abundancia | El Oráculo Dorado',
       description:
-        'Conoce los despojos como prácticas tradicionales de limpieza y renovación espiritual, sin garantías ni sustitución de apoyo profesional.',
+        'Rituales de prosperidad y trabajos esotéricos personalizados para la abundancia y los caminos económicos. Atención a distancia; consulta por WhatsApp.',
     },
   },
   home: {
-    eyebrow: 'Intuición · Reflexión · Bienestar',
-    titleLineOne: 'Escucha lo que',
-    titleLineTwo: 'tu alma ya sabe',
+    eyebrow: 'Orientación · Tradición · Atención a distancia',
+    h1: 'El Oráculo Dorado — Un espacio de orientación y tradición espiritual.',
+    titleLineOne: 'El Oráculo Dorado',
+    titleLineTwo: 'Un espacio de orientación y tradición espiritual.',
     description:
-      'Un espacio sereno para explorar tus preguntas, conectar con tu intuición y encontrar perspectiva en tu propio camino.',
-    heroNote: 'Un momento para ti, guiado por la reflexión.',
-    heroCaption: 'INTUICIÓN · CALMA · CLARIDAD',
-    servicesEyebrow: 'Acompañamiento consciente',
-    servicesTitle: 'Un camino a tu manera',
+      'Servicios espirituales a distancia con consulta inicial personalizada por WhatsApp para Houston y todo Estados Unidos.',
+    introParagraphs: [
+      'En El Oráculo Dorado encontrarás un espacio dedicado a la orientación espiritual y a prácticas tradicionales relacionadas con el amor, la energía y el bienestar personal.',
+      'Ofrecemos amarres de amor, endulzamientos, lecturas de tarot y limpiezas espirituales, con atención a distancia y un proceso que comienza con una consulta personalizada.',
+      'Cada persona tiene una historia diferente. Por eso, antes de hablar de un servicio, escuchamos tu situación y te explicamos las alternativas disponibles, sus condiciones y sus precios.',
+    ],
+    heroNote: 'Atención a distancia en español.',
+    heroCaption: 'TRADICIÓN · CLARIDAD · ACOMPAÑAMIENTO',
+    featuredEyebrow: 'Servicios principales',
+    featuredTitle: 'Prácticas tradicionales centradas en el amor y la armonía',
+    featuredDescription:
+      'Inicia con una conversación privada por WhatsApp para explicarnos tu situación y recibir información clara antes de tomar cualquier decisión.',
+    complementaryEyebrow: 'Servicios complementarios',
+    complementaryTitle: 'Lecturas, limpiezas y acompañamiento espiritual',
+    complementaryDescription:
+      'Explora nuestras opciones de tarot con tarifas fijas en dólares estadounidenses, limpiezas espirituales, despojos, orientación personalizada y rituales de prosperidad.',
+    servicesEyebrow: 'Nuestros servicios',
+    servicesTitle: 'Orientación espiritual a tu medida',
     servicesDescription:
-      'Prácticas tradicionales y espacios de reflexión, siempre desde el respeto a tu historia y tus decisiones.',
-    aboutEyebrow: 'La esencia de nuestro espacio',
-    aboutTitle: 'La claridad comienza cuando te das espacio.',
+      'Prácticas tradicionales y espacios de escucha a distancia, explicándote siempre el procedimiento y las condiciones antes de comenzar.',
+    aboutEyebrow: 'Nuestra filosofía',
+    aboutTitle: 'Escucha honesta y transparencia antes de contratar.',
     aboutDescription:
-      'Creemos en la escucha atenta, la introspección y el valor de mirar hacia dentro. Nuestro propósito es acompañarte con sensibilidad, sin prometer respuestas absolutas ni decidir por ti.',
+      'Creemos en la escucha atenta, la tradición espiritual y el respeto por tu historia. Antes de iniciar cualquier proceso te explicamos alternativas, condiciones y precios con claridad.',
     aboutLink: 'Conoce nuestra filosofía',
     quote:
-      '“La brújula más valiosa es la que aprendes a escuchar dentro de ti.”',
-    faqEyebrow: 'Lo que necesitas saber',
+      '“Cada historia merece ser escuchada con respeto, discreción y claridad desde el primer mensaje.”',
+    faqEyebrow: 'Resuelve tus dudas',
     faqTitle: 'Preguntas frecuentes',
-    closingTitle: 'Tu camino merece un espacio de calma.',
+    closingTitle: 'Comienza tu consulta personalizada por WhatsApp.',
     closingDescription:
-      'Cuéntanos qué estás buscando y te ayudaremos a conocer las opciones disponibles.',
+      'Cuéntanos qué situación deseas explorar. Te orientaremos a distancia sobre el procedimiento, disponibilidad y condiciones antes de contratar.',
   },
   tarotDraw: {
     eyebrow: 'Una experiencia para ti',
-    title: 'Escucha lo que las cartas despiertan en ti',
+    title: 'Una tirada de tres cartas',
     description:
-      'Haz una pausa simbólica para explorar las cartas. Si buscas una lectura de tarot en Houston, TX, consulta la modalidad y disponibilidad antes de reservar; no publicamos una dirección física.',
-    introDescription: 'Un instante de calma. Una pregunta que merece ser escuchada.',
-    instruction: 'Concéntrate en aquello que deseas explorar.',
+      'Haz una pausa simbólica para explorar tu situación actual, aquello que quizá no has visto y los caminos que puedes considerar.',
+    introDescription: 'Elige un tema y concéntrate en aquello que deseas explorar.',
+    instruction: 'Respira, mantén tu pregunta presente y detén el mazo cuando quieras.',
+    focusLabel: '¿Qué aspecto deseas explorar?',
+    categories: {
+      relationships: 'Amor y relaciones',
+      workMoney: 'Trabajo y dinero',
+      personal: 'Vida personal',
+    },
+    positions: {
+      current: 'Situación actual',
+      unnoticed: 'Lo que puede pasar desapercibido',
+      guidance: 'Orientación y posibles caminos',
+    },
+    revealProgress: 'Cartas reveladas',
+    unrevealedCardLabel: 'Carta aún por revelarse',
+    cardCategoryLabel: 'Tema relacionado',
+    keywordsLabel: 'Palabras clave',
+    positionMessageLabel: 'Mensaje de esta posición',
+    focusInterpretationLabel: 'En el tema que elegiste',
+    generalInterpretationLabel: 'Significado general',
+    moreMeaningsLabel: 'Explorar más significados',
+    reflectionLabel: 'Reflexión',
+    questionLabel: 'Pregunta para profundizar',
+    summaryTitle: 'La lectura en conjunto',
+    summaryIntro:
+      'Las tres posiciones ofrecen una mirada simbólica para ordenar tus preguntas, no una conclusión sobre lo que ocurrirá.',
+    summaryInterpretation:
+      'En conjunto, {current} abre una mirada a tu presente; {unnoticed} invita a explorar aquello que quizá aún no tiene respuesta; y {guidance} plantea una posibilidad para avanzar con calma. Puedes tomar la lectura como una invitación a reflexionar, no como una predicción.',
+    summaryQuestionLabel: 'Una pregunta para llevar contigo',
+    invitation:
+      'Las cartas ofrecen una mirada simbólica sobre lo que estás viviendo. Si deseas explorar con mayor profundidad tu situación sentimental, laboral o personal, puedes reservar una lectura personalizada.',
     stopButton: 'Detener el mazo',
-    reselectButton: 'Volver a elegir',
-    discoverInterpretation: 'Descubrir interpretación',
-    reflectionLabel: 'Tu reflexión',
-    reserveButton: 'Reservar una lectura',
+    reselectButton: 'Volver a consultar las cartas',
+    reserveButton: 'Reservar mi lectura personalizada',
     exploreButton: 'Explorar El Oráculo Dorado',
     disclaimer:
-      'Experiencia simbólica y de entretenimiento espiritual; no es una predicción, diagnóstico ni garantía sobre el futuro. Ilustraciones presentadas por El Oráculo Dorado; algunas fueron generadas con IA y no son reproducciones originales Rider-Waite-Smith.',
-    cards: {
-      star: {
-        name: 'La Estrella',
-        romanNumeral: 'XVII',
-        imageAlt: 'Reinterpretación digital de La Estrella, carta XVII.',
-        interpretation:
-          'La Estrella suele asociarse con la pausa, la confianza y la posibilidad de recuperar perspectiva después de un momento exigente.',
-        reflection: '¿Qué gesto pequeño podría ayudarte a cuidar de ti hoy?',
-      },
-      highPriestess: {
-        name: 'La Sacerdotisa',
-        romanNumeral: 'II',
-        imageAlt: 'Reinterpretación digital de La Sacerdotisa, carta II.',
-        interpretation:
-          'La Sacerdotisa se asocia con la observación serena, la intuición y aquello que puedes comprender al darte tiempo para escuchar.',
-        reflection:
-          '¿Qué podrías notar si haces una pausa antes de buscar una respuesta externa?',
-      },
-      sun: {
-        name: 'El Sol',
-        romanNumeral: 'XIX',
-        imageAlt: 'Reinterpretación digital de El Sol, carta XIX.',
-        interpretation:
-          'El Sol representa simbólicamente la vitalidad, la claridad y la posibilidad de reconocer lo que te aporta energía en el presente.',
-        reflection: '¿Qué aspecto de tu vida merece hoy tu atención y gratitud?',
-      },
-      hermit: {
-        name: 'El Ermitaño',
-        romanNumeral: 'IX',
-        imageAlt: 'Reinterpretación digital de El Ermitaño, carta IX.',
-        interpretation:
-          'El Ermitaño representa un momento para bajar el ruido externo y escuchar con atención tu propia perspectiva.',
-        reflection: '¿Qué notas cuando te das un instante de silencio?',
-      },
-      temperance: {
-        name: 'La Templanza',
-        romanNumeral: 'XIV',
-        imageAlt: 'Reinterpretación digital de La Templanza, carta XIV.',
-        interpretation:
-          'La Templanza invita a observar cómo conviven tus necesidades y tus límites, sin exigir que todo se resuelva de inmediato.',
-        reflection: '¿Qué podrías ajustar para sentir más equilibrio esta semana?',
-      },
-      empress: {
-        name: 'La Emperatriz',
-        romanNumeral: 'III',
-        imageAlt: 'Ilustración de La Emperatriz, carta III.',
-        interpretation:
-          'La Emperatriz se relaciona simbólicamente con el cuidado, la creatividad y las condiciones que ayudan a algo valioso a crecer.',
-        reflection: '¿Qué proyecto o vínculo te gustaría cuidar con más intención?',
-      },
-    },
+      'Experiencia simbólica y recreativa de orientación espiritual; no es un diagnóstico ni una predicción garantizada. Las ilustraciones pertenecen a los recursos existentes del proyecto.',
   },
   process: {
-    eyebrow: 'Una consulta, paso a paso',
-    title: 'Tú marcas el ritmo',
+    eyebrow: 'Cómo iniciar tu consulta',
+    title: 'Atención a distancia, paso a paso',
     description:
-      'Un proceso sencillo y transparente para que puedas decidir con calma si este acompañamiento es para ti.',
+      'Un proceso claro desde el primer contacto por WhatsApp para que recibas toda la información antes de decidir.',
     steps: [
       {
-        title: 'Cuéntanos qué buscas',
-        description: 'Comparte tu consulta y qué tipo de orientación te interesa explorar.',
+        title: '1. Consulta inicial por WhatsApp',
+        description:
+          'Escríbenos y cuéntanos brevemente tu inquietud o el servicio que deseas conocer.',
       },
       {
-        title: 'Revisa las opciones',
-        description: 'Te explicaremos las prácticas disponibles y resolveremos tus dudas antes de avanzar.',
+        title: '2. Orientación, condiciones y precio',
+        description:
+          'Escuchamos tu situación y te explicamos el procedimiento, las alternativas y el valor correspondiente antes de contratar.',
       },
       {
-        title: 'Decide con libertad',
-        description: 'Eliges si quieres continuar. Tus decisiones siempre son tuyas.',
+        title: '3. Decides con libertad',
+        description:
+          'Confirmamos disponibilidad para realizar la sesión o el acompañamiento a distancia según tu elección.',
       },
     ],
   },
   freeContent: {
-    eyebrow: 'Un recurso para empezar',
-    title: 'El tarot como espejo, no como sentencia',
+    eyebrow: 'Claridad desde el inicio',
+    title: 'Información honesta antes de tomar una decisión',
     description:
-      'Las cartas reúnen símbolos que pueden servir como punto de partida para conversar y pensar. Su interpretación no ofrece certezas sobre el futuro ni reemplaza decisiones personales.',
+      'Creemos que cada persona merece entender cómo funciona una consulta espiritual a distancia, qué alcance tiene cada práctica y cuáles son sus condiciones económicas reales.',
     points: [
       {
-        title: 'Observa los símbolos',
-        description: 'Fíjate en las imágenes y en las asociaciones que despiertan en ti.',
+        title: 'Tarot con tarifas publicadas',
+        description: 'Lecturas Básica (US$25), Completa (US$45) y Profunda (US$75) con duración definida.',
       },
       {
-        title: 'Haz preguntas abiertas',
-        description: 'Explora qué necesitas, qué valoras y qué posibilidades tienes.',
+        title: 'Cotización personalizada en rituales',
+        description: 'En amarres, endulzamientos y limpiezas escuchamos primero tu caso para informarte el valor exacto.',
       },
       {
-        title: 'Conserva tu autonomía',
-        description: 'Toma cualquier reflexión como una invitación, nunca como una orden.',
+        title: 'Respeto por la autonomía',
+        description: 'Orientación tradicional y reflexiva, sin prometer controlar las decisiones de terceros.',
       },
     ],
     link: 'Explorar preguntas frecuentes',
@@ -235,349 +223,563 @@ const es = {
     eyebrow: 'Nuestra esencia',
     title: 'Un espacio para mirar hacia dentro',
     intro:
-      'El Oráculo Dorado nace del deseo de ofrecer un lugar cálido, respetuoso y consciente para la reflexión personal.',
-    sectionTitle: 'Acompañar, no decidir por ti',
+      'El Oráculo Dorado ofrece orientación espiritual a distancia para personas hispanohablantes en Houston y todo Estados Unidos.',
+    sectionTitle: 'Acompañar con respeto y transparencia',
     paragraphs: [
-      'Cada persona llega con una historia y preguntas únicas. Por eso, entendemos las prácticas espirituales como una oportunidad para pausar, observar y escuchar la propia intuición.',
-      'Nuestro enfoque prioriza la confidencialidad, el respeto y la libertad de cada persona. No ofrecemos certezas ni sustituimos orientación médica, psicológica, legal o financiera.',
+      'Cada persona llega con una historia y preguntas únicas. Por eso, entendemos las prácticas espirituales tradicionales como un espacio de escucha, claridad y conexión personal.',
+      'Nuestro enfoque prioriza la confidencialidad, la explicación previa de condiciones y precios, y el respeto absoluto por la autonomía de cada persona. No ofrecemos certezas absolutas ni sustituimos orientación médica, psicológica, legal o financiera.',
     ],
     valuesTitle: 'Lo que guía nuestro trabajo',
     values: [
       {
-        title: 'Escucha respetuosa',
-        text: 'Cada consulta comienza con atención a lo que realmente necesitas.',
+        title: 'Escucha personalizada',
+        text: 'Toda orientación comienza escuchando tu situación antes de recomendar un servicio.',
       },
       {
-        title: 'Autonomía personal',
-        text: 'Tus decisiones te pertenecen; el acompañamiento nunca reemplaza tu criterio.',
+        title: 'Transparencia comercial',
+        text: 'Informamos claramente precios, duración y condiciones antes de que tomes una decisión.',
       },
       {
-        title: 'Expectativas honestas',
-        text: 'Compartimos con claridad lo que ofrecemos, sin promesas ni garantías.',
+        title: 'Respeto y ética',
+        text: 'No prometemos resultados garantizados ni afirmar que controlamos la voluntad de otras personas.',
       },
     ],
   },
   services: {
-    eyebrow: 'Espacios de acompañamiento',
-    title: '¿Qué te gustaría transformar en tu vida?',
+    eyebrow: 'Servicios espirituales a distancia',
+    title: 'Orientación espiritual para el amor, la energía y la claridad',
     intro:
-      'Cada historia es diferente y cada intención merece un espacio especial. Descubre nuestros servicios de orientación y acompañamiento espiritual.',
-    catalogTitle: 'Conoce cada servicio',
+      'Conoce nuestras prácticas tradicionales y lecturas de tarot a distancia. Cada proceso inicia con una consulta personalizada por WhatsApp.',
+    catalogTitle: 'Explora nuestros servicios',
     catalogDescription:
-      'Cada opción abre un espacio distinto de escucha, reflexión y acompañamiento. Explora con calma y elige qué conecta con tu intención.',
-    discoverButton: 'Descubrir servicio',
-    guideButton: 'Hablar con un guía espiritual',
+      'Descubre nuestros dos servicios principales en el plano afectivo y nuestras opciones complementarias de tarot, limpiezas espirituales, orientación y rituales de prosperidad y abundancia.',
+    featuredBadge: 'Servicio principal',
+    complementaryBadge: 'Servicio complementario',
+    discoverButton: 'Ver detalles del servicio',
+    guideButton: 'Consultar por WhatsApp',
     whatsappButton: 'Consultar por WhatsApp',
     emailButton: 'Consultar por correo',
-    detailFaqTitle: 'Preguntas frecuentes',
+    detailFaqTitle: 'Preguntas frecuentes del servicio',
     items: {
-      spiritual: {
-        title: 'Lecturas espirituales',
+      love: {
+        title: 'Amarres de amor',
         description:
-          'Un espacio de conversación e introspección para observar tu momento presente desde nuevas perspectivas.',
-        imageAlt: 'Carta de tarot de El Ermitaño en un paisaje de montaña.',
-      },
-      tarot: {
-        title: 'Lecturas de tarot',
-        description:
-          'Explora tus inquietudes sobre el amor, el trabajo y las decisiones importantes. Una lectura para reflexionar sobre tu presente y descubrir nuevas perspectivas.',
-        imageAlt: 'Cartas de tarot, esfera de cristal y velas en un ambiente místico.',
+          'Orientación espiritual personalizada sobre vínculos afectivos y relaciones de pareja, con atención a distancia y cotización según cada caso.',
+        imageAlt: 'Rosas rojas, velas y detalles simbólicos para orientación espiritual en el amor.',
+        priceLabel: 'Cotización personalizada',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Quisiera recibir orientación y cotización personalizada sobre amarres de amor a distancia.',
       },
       sweetening: {
         title: 'Endulzamientos',
         description:
-          'Rituales simbólicos enfocados en la armonía, la dulzura y las intenciones personales en tus relaciones.',
-        imageAlt: 'Miel, flores y una vela para un ritual simbólico de endulzamiento.',
+          'Prácticas tradicionales asociadas con la armonía, la dulzura y el cuidado afectivo. Atención a distancia previa consulta por WhatsApp.',
+        imageAlt: 'Miel, flores y una vela para una práctica tradicional de endulzamiento.',
+        priceLabel: 'Cotización personalizada',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Me gustaría recibir información y cotización personalizada sobre endulzamientos de amor a distancia.',
       },
-      love: {
-        title: 'Amarres y rituales de unión',
+      tarot: {
+        title: 'Lecturas de tarot',
         description:
-          'Conoce nuestras prácticas tradicionales de intención afectiva y reflexión sobre los vínculos sentimentales. Siempre respetando la voluntad y autonomía de cada persona.',
-        imageAlt: 'Rosas rojas, velas y corazones decorativos para un ritual de amor.',
+          'Sesiones personalizadas a distancia para explorar inquietudes de amor, trabajo y decisiones. Paquetes fijos: US$25, US$45 y US$75.',
+        imageAlt: 'Cartas de tarot, esfera de cristal y velas en un ambiente místico.',
+        priceLabel: 'Desde US$25 · US$45 · US$75',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Quisiera información para reservar una lectura de tarot a distancia.',
       },
       cleansing: {
         title: 'Limpiezas espirituales',
         description:
-          'Un espacio de renovación simbólica para quienes desean cerrar etapas y comenzar un nuevo ciclo.',
-        imageAlt: 'Salvia humeante, cuarzos y velas para una limpieza energética.',
+          'Limpiezas espirituales, despojos y prácticas tradicionales de renovación y armonización energética a distancia.',
+        imageAlt: 'Salvia, hierbas, cuarzos y velas para una limpieza espiritual y despojo.',
+        priceLabel: 'Precio informado antes de contratar',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Quisiera consultar sobre limpiezas espirituales y despojos a distancia.',
       },
-      harmony: {
-        title: 'Armonización espiritual',
+      spiritual: {
+        title: 'Orientación espiritual',
         description:
-          'Prácticas reflexivas para cultivar una sensación de calma, equilibrio y conexión contigo.',
-        imageAlt: 'La carta del tarot La Estrella bajo un cielo nocturno.',
+          'Un espacio de conversación e introspección personalizada a distancia para ordenar tus ideas y tomar decisiones con calma.',
+        imageAlt: 'Carta de tarot de El Ermitaño en un paisaje sereno de montaña.',
+        priceLabel: 'Precio informado antes de contratar',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Quisiera consultar disponibilidad para orientación espiritual personalizada.',
       },
-      despojos: {
-        title: 'Despojos',
+      prosperity: {
+        title: 'Ritual de Prosperidad y Abundancia',
         description:
-          'Conoce nuestras prácticas tradicionales de limpieza y renovación espiritual.',
-        imageAlt: 'Hierbas, cuarzos y velas en un baño simbólico de purificación y renovación.',
+          'Trabajos esotéricos personalizados a distancia para liberar bloqueos energéticos, fortalecer tu mentalidad de abundancia y abrir caminos hacia nuevas oportunidades.',
+        imageAlt: 'Caldero dorado con monedas, velas, amatistas, cuarzos y cartas de tarot sobre terciopelo púrpura.',
+        priceLabel: 'Precio informado antes de contratar',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Quisiera consultar por el Ritual de Prosperidad y Abundancia a distancia.',
+        ctaLabel: 'Consultar por prosperidad',
       },
     },
     disclaimer:
-      'Las prácticas son de carácter espiritual, simbólico y reflexivo. No garantizan resultados, no controlan las decisiones de otras personas ni sustituyen atención profesional.',
-    closingTitle: '¿No sabes qué servicio elegir?',
+      'Todos los servicios se realizan a distancia desde la tradición espiritual y reflexiva. Informamos el procedimiento y el precio antes de contratar; no garantizamos resultados ni controlamos la voluntad de otras personas.',
+    closingTitle: '¿Quieres saber qué servicio se adapta a tu situación?',
     closingDescription:
-      'Cuéntanos qué estás buscando y te orientaremos sobre las opciones disponibles.',
-    relatedTitle: 'Explora otros servicios',
+      'Escríbenos por WhatsApp para contarnos tu caso. Te explicaremos las opciones disponibles, condiciones y costos antes de decidir.',
+    relatedTitle: 'Otros servicios que pueden interesarte',
     relatedDescription:
-      'Compara otras opciones de acompañamiento y consulta con libertad la que mejor responda a tus preguntas.',
+      'Conoce nuestras demás opciones de acompañamiento espiritual y lecturas de tarot a distancia.',
+  },
+  tarotPackages: {
+    eyebrow: 'Tarifas oficiales en dólares estadounidenses',
+    title: 'Nuestras Lecturas de Tarot',
+    description:
+      'Elige la duración y el alcance que mejor se adapte a tus preguntas. Todas las sesiones se realizan a distancia y se reservan directamente por WhatsApp.',
+    note:
+      'Las lecturas de tarot son espacios de orientación espiritual y reflexión personal. No constituyen predicciones infalibles ni garantizan resultados específicos.',
+    items: [
+      {
+        id: 'basic',
+        name: 'Lectura Básica',
+        price: 'US$25',
+        duration: '15 minutos',
+        features: ['15 minutos.', 'Una pregunta específica.', 'Interpretación de las cartas.'],
+        description: 'Ideal para quienes desean explorar una inquietud puntual.',
+        buttonLabel: 'Reservar lectura básica',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Estoy interesado/a en reservar una lectura básica de tarot de 15 minutos por US$25. Quisiera conocer la disponibilidad.',
+      },
+      {
+        id: 'complete',
+        name: 'Lectura Completa',
+        price: 'US$45',
+        duration: '30 minutos',
+        features: ['30 minutos.', 'Amor, trabajo y dinero.', 'Hasta 3 preguntas.'],
+        description: 'Una lectura para explorar diferentes áreas de tu vida.',
+        buttonLabel: 'Reservar lectura completa',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Estoy interesado/a en reservar una lectura completa de tarot de 30 minutos por US$45. Quisiera conocer la disponibilidad.',
+      },
+      {
+        id: 'deep',
+        name: 'Lectura Profunda',
+        price: 'US$75',
+        duration: '60 minutos',
+        features: [
+          '60 minutos.',
+          'Lectura personalizada.',
+          'Orientación sobre diferentes aspectos de la vida.',
+        ],
+        description:
+          'Una experiencia más amplia para quienes desean dedicar más tiempo a sus inquietudes.',
+        buttonLabel: 'Reservar lectura profunda',
+        whatsappMessage:
+          'Hola, El Oráculo Dorado. Estoy interesado/a en reservar una lectura profunda de tarot de 60 minutos por US$75. Quisiera conocer la disponibilidad.',
+      },
+    ],
   },
   serviceDetails: {
-    spiritual: {
-      intro:
-        'Un espacio de conversación e introspección para observar tus inquietudes desde una perspectiva reflexiva. Si buscas orientación espiritual en Houston, confirma la modalidad y disponibilidad antes de reservar.',
+    love: {
+      h1: 'Amarres de amor — Orientación espiritual personalizada.',
+      intro: [
+        'Los amarres de amor forman parte de distintas tradiciones y creencias espirituales relacionadas con los vínculos afectivos y las relaciones de pareja.',
+        'En El Oráculo Dorado ofrecemos orientación sobre este tipo de prácticas desde una perspectiva tradicional y espiritual.',
+        'Nuestro proceso comienza escuchando tu situación para explicarte qué servicio está disponible y cuáles son sus condiciones.',
+      ],
       sections: [
         {
-          title: 'Qué puedes explorar',
-          body: 'Una lectura puede ayudarte a poner en palabras aquello que ocupa tu atención y considerar distintas perspectivas sobre tu momento presente.',
-          points: ['Identificar qué pregunta quieres explorar', 'Reconocer tus necesidades y límites', 'Elegir tus propios próximos pasos'],
+          title: '¿Qué son los amarres de amor?',
+          body: 'Dentro de la tradición espiritual y popular, los amarres de amor se asocian con rituales y trabajos simbólicos orientados a fortalecer vínculos afectivos, buscar acercamiento o atender situaciones complejas de pareja.',
+          points: [
+            'Se abordan desde el respeto a la historia de cada persona',
+            'No se ofrecen como promesas infalibles ni control sobre la voluntad ajena',
+            'Cada situación requiere escucha previa para definir la mejor alternativa',
+          ],
         },
         {
-          title: 'Cómo prepararte',
-          body: 'No necesitas llegar con una respuesta definida. Una pregunta abierta y un momento para pensar pueden ser un buen punto de partida.',
-          points: ['Enfócate en tu experiencia y decisiones', 'Comparte solo la información que te resulte cómoda'],
+          title: '¿Cómo funciona nuestro servicio?',
+          body: 'Trabajamos paso a paso con total transparencia. Antes de iniciar cualquier práctica tradicional te explicamos el enfoque sugerido, el alcance real y sus condiciones.',
+          points: [
+            'Evaluación individual de tu caso mediante conversación privada',
+            'Explicación clara de las alternativas disponibles',
+            'Acuerdo transparente de condiciones y valor antes de contratar',
+          ],
+        },
+        {
+          title: '¿Cómo se realiza la consulta inicial?',
+          body: 'El primer contacto se realiza directamente por WhatsApp. Nos cuentas qué estás viviendo y qué buscas explorar, y te respondemos con orientación clara y sin presiones.',
+          points: [
+            'Contacto directo, confidencial y sin formularios complejos',
+            'Puedes resolver todas tus dudas antes de tomar una decisión',
+            'Atención en español a distancia para Houston y todo Estados Unidos',
+          ],
+        },
+        {
+          title: '¿Cómo funciona la atención a distancia?',
+          body: 'Todos nuestros servicios se realizan completamente a distancia. No necesitas trasladarte a un local físico; coordinamos horarios, seguimiento y comunicación directamente por WhatsApp.',
+          points: [
+            'Disponible estés en Houston, Texas o en cualquier ciudad de EE. UU.',
+            'Comunicación continua durante el proceso acordado',
+            'Discreción y respeto por tu privacidad en todo momento',
+          ],
         },
       ],
-      expectationsTitle: 'Un enfoque reflexivo',
+      pricingTitle: 'Información sobre precios',
+      pricingNote:
+        'Los amarres de amor no tienen un precio fijo publicado: requieren cotización personalizada según tu situación y las características de la práctica. Siempre conocerás el valor exacto y las condiciones antes de contratar.',
+      expectationsTitle: 'Consulta personalizada',
       expectations:
-        'La orientación espiritual no ofrece certezas ni reemplaza apoyo médico, psicológico, legal o financiero. No se publica una dirección física; consulta disponibilidad y modalidad para Houston.',
+        'Cada caso es distinto. Escríbenos por WhatsApp para escuchar tu situación, explicarte el procedimiento y brindarte tu cotización personalizada antes de decidir.',
       localNote:
-        'Para lecturas espirituales en Houston, escribe para confirmar disponibilidad y modalidad. No se anuncia un local físico.',
-    },
-    tarot: {
-      intro:
-        'Una lectura de tarot puede servir como punto de partida para explorar una pregunta mediante símbolos e interpretaciones. Consulta la modalidad y disponibilidad si buscas tarot en Houston, TX.',
-      sections: [
-        {
-          title: 'El tarot como herramienta simbólica',
-          body: 'Las cartas no determinan lo que ocurrirá. Su lectura ofrece temas para conversar, observar y relacionar con tu propia experiencia.',
-          points: ['Elige una inquietud que dependa de ti', 'Considera qué asociaciones despiertan los símbolos', 'Conserva la libertad de aceptar o descartar una idea'],
-        },
-        {
-          title: 'Preparar una pregunta',
-          body: 'Las preguntas abiertas suelen facilitar una reflexión más útil que buscar una respuesta absoluta sobre el futuro o sobre otra persona.',
-          points: ['Pregunta qué puedes comprender o decidir', 'Evita compartir datos sensibles innecesarios'],
-        },
-      ],
-      expectationsTitle: 'Sin predicciones garantizadas',
-      expectations:
-        'El tarot se presenta como una práctica simbólica y de reflexión, no como certeza, diagnóstico ni sustituto de asesoría profesional. La modalidad para Houston se confirma por contacto; no se publica una dirección física.',
-      localNote:
-        'Para una lectura de tarot en Houston, TX, contacta para confirmar disponibilidad y modalidad antes de reservar.',
+        'Servicio realizado 100% a distancia para Houston, TX y todo Estados Unidos. Sin costos ocultos ni promesas irreales.',
       faqs: [
         {
-          question: '¿La lectura predice el futuro?',
-          answer: 'No. El tarot se ofrece como una práctica simbólica para reflexionar; no garantiza resultados ni reemplaza asesoría profesional.',
+          question: '¿Cuánto cuesta un amarre de amor?',
+          answer:
+            'No manejamos una tarifa fija publicada porque cada situación es particular. Tras escucharte en la consulta inicial por WhatsApp, te informamos la cotización personalizada y las condiciones antes de contratar.',
         },
         {
-          question: '¿Qué necesito preparar?',
-          answer: 'Puedes compartir la inquietud que deseas explorar. La modalidad y cualquier detalle de la consulta se confirman al contactar.',
+          question: '¿Un amarre garantiza controlar los sentimientos de otra persona?',
+          answer:
+            'No. Trabajamos desde una perspectiva espiritual tradicional con honestidad comercial: no afirmamos poder controlar la voluntad, sentimientos o decisiones de terceros ni garantizamos resultados.',
+        },
+        {
+          question: '¿Es necesario acudir en persona?',
+          answer:
+            'No. Todos los servicios se realizan a distancia y la comunicación se coordina directamente por WhatsApp.',
         },
       ],
     },
     sweetening: {
-      intro:
-        'Los endulzamientos tradicionales se presentan aquí como una práctica simbólica vinculada con la intención personal y el autocuidado. Consulta disponibilidad para Houston antes de reservar.',
+      h1: 'Endulzamientos — Tradición espiritual y orientación personal.',
+      intro: [
+        'Los endulzamientos son prácticas presentes en diferentes tradiciones espirituales y populares, asociadas simbólicamente con la armonía, la dulzura y las relaciones afectivas.',
+        'En El Oráculo Dorado ofrecemos orientación sobre estas prácticas, explicando su significado tradicional, las alternativas disponibles y las condiciones de cada servicio.',
+      ],
       sections: [
         {
-          title: 'Intención centrada en ti',
-          body: 'La conversación se enfoca en lo que quieres cultivar en tu propia vida, sin afirmar que un ritual pueda cambiar los sentimientos o las decisiones de alguien más.',
-          points: ['Aclara qué aspecto personal quieres atender', 'Considera acciones cotidianas que acompañen tu intención', 'Respeta siempre los límites de otras personas'],
+          title: '¿Qué son los endulzamientos?',
+          body: 'Un endulzamiento es una práctica tradicional enfocada simbólicamente en suavizar tensiones, propiciar un trato más amable y favorecer un ambiente de armonía en los vínculos afectivos.',
+          points: [
+            'Asociado tradicionalmente con la dulzura, la calma y el diálogo',
+            'Orientado a la armonización afectiva y personal',
+            'Explicación clara del significado y alcance antes de comenzar',
+          ],
         },
         {
-          title: 'Tradición y expectativas',
-          body: 'Las prácticas varían según la tradición y la persona. Antes de continuar, pregunta qué incluye la consulta y decide si te sientes cómodo con ella.',
-          points: ['Pide una explicación clara de la práctica', 'No aceptes promesas de resultados asegurados'],
+          title: 'Diferencias entre amarres y endulzamientos',
+          body: 'Aunque ambos pertenecen a la tradición espiritual en torno al amor, cumplen propósitos distintos. En la consulta inicial te ayudamos a identificar cuál se ajusta mejor a lo que buscas.',
+          points: [
+            'Los endulzamientos buscan armonía, suavidad y apertura emocional en la relación',
+            'Los amarres suelen consultarse ante distanciamientos o situaciones de vínculo más complejas',
+            'Ambos requieren escucha previa para explicarte qué práctica es adecuada para tu caso',
+          ],
+        },
+        {
+          title: '¿Cómo funciona nuestro servicio?',
+          body: 'Iniciamos escuchando tu situación en una consulta por WhatsApp. A partir de allí te explicamos las opciones disponibles, el procedimiento y las condiciones.',
+          points: [
+            'Consulta inicial personalizada y confidencial',
+            'Información transparente sobre alcance y duración del acompañamiento',
+            'Decisión libre y sin compromisos ocultos antes de contratar',
+          ],
+        },
+        {
+          title: 'Atención a distancia',
+          body: 'Nuestros endulzamientos se coordinan y realizan a distancia para personas en Houston y cualquier lugar de Estados Unidos, manteniendo comunicación directa por WhatsApp.',
+          points: [
+            'Sin necesidad de desplazamientos ni citas presenciales',
+            'Orientación en español',
+            'Trato respetuoso, cercano y discreto',
+          ],
         },
       ],
-      expectationsTitle: 'Respeto y autonomía',
+      pricingTitle: 'Información sobre precios',
+      pricingNote:
+        'Los endulzamientos requieren cotización personalizada. Tras escuchar tu situación en la consulta inicial por WhatsApp, te informamos el valor exacto y las condiciones antes de contratar.',
+      expectationsTitle: 'Claridad antes de empezar',
       expectations:
-        'No se garantizan resultados ni se ofrecen prácticas para controlar a otra persona. La disponibilidad y modalidad para Houston deben confirmarse por contacto; no se publica una sede física.',
+        'Antes de contratar te explicamos el significado tradicional de la práctica, sus diferencias con otros servicios y su cotización personalizada.',
       localNote:
-        'Si buscas endulzamientos tradicionales en Houston, confirma por contacto la disponibilidad y el formato; este sitio no indica un local.',
+        'Atención 100% a distancia desde Houston hacia todo Estados Unidos. Consulta directa por WhatsApp.',
       faqs: [
         {
-          question: '¿Un endulzamiento garantiza cambios en una relación?',
-          answer: 'No. Es una práctica simbólica y no garantiza resultados ni cambia la voluntad o las decisiones de otra persona.',
+          question: '¿Cuál es la diferencia principal entre un endulzamiento y un amarre?',
+          answer:
+            'El endulzamiento se asocia tradicionalmente con suavizar tensiones y cultivar armonía en un vínculo, mientras que el amarre se consulta para situaciones afectivas más profundas o distanciamientos. En la consulta inicial te orientamos según tu caso.',
         },
         {
-          question: '¿Qué incluye la práctica?',
-          answer: 'Los detalles disponibles se explican antes de cualquier decisión. Esta página no anuncia materiales, duración ni condiciones.',
+          question: '¿Cuál es el precio de un endulzamiento?',
+          answer:
+            'Requiere cotización personalizada. Te indicamos el precio y las condiciones completas por WhatsApp antes de que decidas contratar.',
+        },
+        {
+          question: '¿Se garantizan cambios obligatorios en la otra persona?',
+          answer:
+            'No. Son prácticas espirituales tradicionales y no afirmamos controlar los sentimientos o decisiones de otra persona.',
         },
       ],
     },
-    love: {
-      intro:
-        'Los rituales tradicionales del amor se abordan como prácticas simbólicas de reflexión personal, sin prometer reconciliaciones ni influir en la voluntad de otras personas.',
+    tarot: {
+      h1: 'Lecturas de tarot — Orientación espiritual a distancia.',
+      intro: [
+        'Una lectura de tarot en El Oráculo Dorado es un espacio personalizado a distancia para explorar tus inquietudes sobre el amor, el trabajo, el dinero y tus decisiones importantes.',
+        'Contamos con tres paquetes oficiales con tarifas fijas en dólares estadounidenses (US$25, US$45 y US$75) para que sepas exactamente la duración y el valor de tu sesión antes de reservar por WhatsApp.',
+      ],
       sections: [
         {
-          title: 'Una práctica con límites claros',
-          body: 'El acompañamiento puede abrir una conversación sobre tus necesidades, expectativas y formas de cuidar tus vínculos desde el respeto mutuo.',
-          points: ['Reflexiona sobre lo que necesitas en una relación', 'Prioriza la comunicación y el consentimiento', 'Respeta la autonomía de cada persona'],
+          title: 'Cómo funciona tu lectura de tarot a distancia',
+          body: 'Eliges el paquete que prefieres según el tiempo y el número de preguntas que deseas explorar, y coordinas tu horario directamente por WhatsApp.',
+          points: [
+            'Selecciona entre Lectura Básica (US$25), Completa (US$45) o Profunda (US$75)',
+            'Confirma disponibilidad y horario por WhatsApp en minutos',
+            'Atención en español desde Houston y cualquier ciudad de EE. UU.',
+          ],
         },
         {
-          title: 'Antes de reservar',
-          body: 'Pregunta cuál es el enfoque de la práctica y qué puedes esperar. La decisión de participar siempre es tuya.',
-          points: ['Desconfía de garantías sobre sentimientos ajenos', 'No compartas información privada de terceros'],
+          title: 'Cómo aprovechar mejor tu sesión',
+          body: 'Preparar tus inquietudes antes de la cita te permite aprovechar cada minuto de la lectura con mayor claridad y calma.',
+          points: [
+            'Formula preguntas claras sobre tu momento presente o tus decisiones',
+            'Evita compartir información sensible que no sea necesaria',
+            'Toma la interpretación como una guía reflexiva para tu bienestar',
+          ],
         },
       ],
-      expectationsTitle: 'Sin promesas sobre otras personas',
+      pricingTitle: 'Precios oficiales en dólares (USD)',
+      pricingNote:
+        'Lectura Básica: US$25 (15 min) · Lectura Completa: US$45 (30 min) · Lectura Profunda: US$75 (60 min). Tarifas claras antes de reservar.',
+      expectationsTitle: 'Reserva tu paquete por WhatsApp',
       expectations:
-        'Ningún ritual garantiza un resultado ni puede asegurar cambios en una relación. Consulta por contacto la disponibilidad y modalidad para Houston; no se publica una dirección física.',
+        'Elige tu paquete arriba en “Nuestras Lecturas de Tarot” para enviar un mensaje directo con la duración y el precio seleccionados.',
       localNote:
-        'Para conocer si hay disponibilidad de rituales tradicionales del amor en Houston, consulta directamente. No se anuncia una sede física.',
+        'Sesiones 100% a distancia. Las lecturas de tarot no constituyen predicciones infalibles ni garantizan resultados específicos.',
       faqs: [
         {
-          question: '¿Un amarre puede controlar la voluntad de otra persona?',
-          answer: 'No. El enfoque respeta la autonomía de cada persona y no promete influir ni garantizar cambios en sus sentimientos o decisiones.',
+          question: '¿Los precios están en dólares estadounidenses?',
+          answer:
+            'Sí. Nuestros tres paquetes tienen tarifas fijas en dólares estadounidenses: Lectura Básica US$25, Lectura Completa US$45 y Lectura Profunda US$75.',
         },
         {
-          question: '¿Puedo consultar antes de decidir?',
-          answer: 'Sí. Puedes preguntar por el alcance, la modalidad y la disponibilidad antes de decidir libremente si quieres continuar.',
+          question: '¿Las lecturas de tarot predicen el futuro con certeza?',
+          answer:
+            'No. Las lecturas de tarot son espacios de orientación espiritual y reflexión personal. No constituyen predicciones infalibles ni garantizan resultados específicos.',
+        },
+        {
+          question: '¿Cómo reservo y pago mi sesión?',
+          answer:
+            'Haz clic en el botón del paquete que deseas para abrir WhatsApp con tu selección. Allí te confirmaremos los horarios disponibles y los detalles previos a la sesión.',
         },
       ],
     },
     cleansing: {
-      intro:
-        'Las limpiezas energéticas se describen como rituales simbólicos de renovación y pausa personal. Si buscas una limpieza energética en Houston, consulta primero la modalidad y disponibilidad.',
+      h1: 'Limpiezas espirituales, despojos y renovación energética.',
+      intro: [
+        'Las limpiezas espirituales, los despojos y las prácticas de renovación y armonización forman parte de tradiciones espirituales orientadas a cerrar ciclos, aliviar cargas simbólicas y recuperar serenidad personal.',
+        'En El Oráculo Dorado te explicamos con claridad en qué consiste cada práctica, cómo se desarrolla a distancia y cuáles son sus condiciones antes de iniciar.',
+      ],
       sections: [
         {
-          title: 'Un momento para renovar la intención',
-          body: 'La práctica puede ofrecer un espacio para marcar una transición y pensar qué hábitos o límites te gustaría cuidar en adelante.',
-          points: ['Define qué cambio personal quieres acompañar', 'Elige acciones seguras y acordes con tus límites', 'Toma la experiencia como reflexión, no como certeza'],
-        },
-        {
-          title: 'Seguridad y bienestar',
-          body: 'No se deben ingerir sustancias ni realizar acciones que puedan causar daño. Puedes preguntar por los pasos antes de aceptar cualquier práctica.',
-          points: ['Solicita una explicación previa', 'Detén la actividad si algo te incomoda'],
-        },
-      ],
-      expectationsTitle: 'Un complemento simbólico',
-      expectations:
-        'Una limpieza energética no diagnostica ni trata condiciones de salud y no sustituye atención profesional. Para Houston, confirma modalidad y disponibilidad; el sitio no publica un local.',
-      localNote:
-        'La modalidad y disponibilidad de limpiezas energéticas en Houston se confirman por contacto; no se indica una dirección de atención.',
-      faqs: [
-        {
-          question: '¿Una limpieza espiritual sustituye atención profesional?',
-          answer: 'No. Es una práctica simbólica de reflexión y no diagnostica ni trata condiciones de salud.',
-        },
-        {
-          question: '¿Cómo se desarrolla la práctica?',
-          answer: 'La información concreta sobre el enfoque y la modalidad se confirma al consultar; no se publican pasos, materiales ni duración.',
-        },
-      ],
-    },
-    harmony: {
-      intro:
-        'La armonización espiritual reúne prácticas reflexivas orientadas a cultivar una sensación personal de calma y equilibrio, sin prometer efectos sobrenaturales.',
-      sections: [
-        {
-          title: 'Observar tu propio equilibrio',
-          body: 'El proceso invita a notar qué rutinas, espacios y relaciones te ayudan a sentirte más presente, y cuáles quisieras revisar.',
-          points: ['Reconoce qué te aporta calma', 'Elige un cambio pequeño que dependa de ti', 'Revisa tus necesidades sin juzgarte'],
-        },
-        {
-          title: 'Un proceso a tu ritmo',
-          body: 'Puedes preguntar cómo se desarrolla la práctica y decidir con libertad si tiene sentido para ti. No necesitas aceptar una interpretación como una verdad absoluta.',
-          points: ['Comparte solo lo que quieras conversar', 'Mantén tus decisiones y límites personales'],
-        },
-      ],
-      expectationsTitle: 'Calma sin garantías',
-      expectations:
-        'La armonización espiritual es una práctica simbólica y no reemplaza servicios profesionales. Consulta por contacto la disponibilidad y modalidad para Houston; no se publica una sede física.',
-      localNote:
-        'Para armonización espiritual en Houston, confirma la disponibilidad y el formato antes de reservar. No se anuncia una ubicación física.',
-    },
-    despojos: {
-      intro:
-        'Conoce los despojos como prácticas tradicionales de limpieza y renovación espiritual, presentadas desde una perspectiva simbólica y reflexiva.',
-      sections: [
-        {
-          title: 'En qué consiste',
-          body: 'Los despojos forman parte de distintas tradiciones espirituales. Esta página ofrece información general y no atribuye resultados garantizados a la práctica.',
+          title: 'Limpiezas espirituales y despojos',
+          body: 'Las limpiezas espirituales buscan renovar el equilibrio energético y simbólico de la persona, mientras que los despojos se asocian tradicionalmente con retirar cargas densas o estancamientos para abrir paso a una nueva etapa.',
           points: [
-            'Explorar qué significa esta práctica para ti',
-            'Preguntar por su enfoque antes de decidir',
-            'Mantener tus límites y decisiones personales',
+            'Prácticas tradicionales enfocadas en la renovación y el bienestar personal',
+            'Orientación clara sobre las diferencias entre limpieza, despojo y armonización',
+            'Sin afirmaciones médicas ni sustitución de atención profesional de salud',
           ],
         },
         {
-          title: 'Cómo se desarrolla',
-          body: 'Los pasos, la modalidad y cualquier otro detalle se explican directamente al consultar. No se publican materiales, duración ni condiciones específicas.',
+          title: 'Prácticas de renovación y armonización',
+          body: 'Además de la limpieza o el despojo, acompañamos procesos de armonización orientados a fortalecer la calma interior, el orden personal y la intención positiva en tu entorno o momento vital.',
           points: [
-            'Solicitar información clara antes de continuar',
-            'Decidir libremente si la opción es adecuada para ti',
+            'Enfoque respetuoso, seguro y adaptado a tu situación actual',
+            'Explicación previa de pasos y recomendaciones',
+            'Acompañamiento reflexivo a tu propio ritmo',
+          ],
+        },
+        {
+          title: 'Cómo se consulta e informa el servicio',
+          body: 'El proceso comienza con una consulta por WhatsApp en la que nos cuentas qué estás atravesando. Con base en ello te explicamos qué incluye la práctica y cuál es su costo exacto antes de contratar.',
+          points: [
+            'Atención 100% a distancia para Houston y todo Estados Unidos',
+            'Información transparente sobre duración, alcance y precio antes de decidir',
+            'Confidencialidad y trato cercano en todo momento',
           ],
         },
       ],
-      expectationsTitle: 'Información clara, sin garantías',
+      pricingTitle: 'Transparencia comercial',
+      pricingNote:
+        'Las limpiezas espirituales, despojos y armonizaciones no tienen tarifas inventadas ni cargos sorpresa: te informamos el precio exacto y lo que incluye el servicio antes de contratar.',
+      expectationsTitle: 'Consulta previa por WhatsApp',
       expectations:
-        'Los despojos se presentan como una práctica tradicional y simbólica. No garantizan cambios, no sustituyen atención profesional y no implican resultados de salud o económicos.',
+        'Cuéntanos qué etapa deseas cerrar o qué buscas armonizar. Te explicaremos el enfoque tradicional disponible y su valor antes de comenzar.',
       localNote:
-        'La modalidad y disponibilidad se confirman al contactar. No se publica una dirección física ni información específica sobre materiales o duración.',
+        'Prácticas espirituales a distancia de carácter tradicional y simbólico. No diagnostican ni sustituyen atención médica o psicológica.',
       faqs: [
         {
-          question: '¿Qué incluye un despojo?',
-          answer: 'Los detalles concretos no están publicados y se deben consultar antes de decidir. No se anuncian materiales ni duración.',
+          question: '¿Qué diferencia hay entre una limpieza espiritual y un despojo?',
+          answer:
+            'En distintas tradiciones, la limpieza espiritual se enfoca en renovar y equilibrar tu energía cotidiana, mientras que el despojo suele consultarse para cerrar etapas más pesadas o sensaciones de bloqueo. En la consulta inicial te orientamos sobre la opción más adecuada.',
         },
         {
-          question: '¿Se garantizan resultados?',
-          answer: 'No. Se describe como una práctica tradicional y simbólica, sin garantías ni sustitución de apoyo profesional.',
+          question: '¿Cuál es el precio de una limpieza espiritual o despojo?',
+          answer:
+            'El valor se informa de manera transparente en la consulta por WhatsApp antes de contratar, luego de conocer qué práctica necesitas.',
+        },
+        {
+          question: '¿Sustituye atención médica o psicológica?',
+          answer:
+            'No. Son prácticas espirituales tradicionales y simbólicas que no diagnostican, tratan ni sustituyen servicios profesionales de salud.',
+        },
+      ],
+    },
+    spiritual: {
+      h1: 'Orientación espiritual personalizada — Escucha y claridad.',
+      intro: [
+        'Un espacio de conversación e introspección a distancia para observar tus inquietudes personales, aclarar prioridades y recibir acompañamiento desde una mirada serena y tradicional.',
+      ],
+      sections: [
+        {
+          title: 'Qué puedes explorar en una orientación',
+          body: 'Una conversación guiada te ayuda a ordenar tus ideas frente a decisiones importantes, cambios personales o dudas sobre tu camino.',
+          points: [
+            'Identificar qué inquietud requiere tu atención hoy',
+            'Explorar alternativas desde la calma y la tradición espiritual',
+            'Recibir información clara si deseas combinarla con tarot o limpieza espiritual',
+          ],
+        },
+        {
+          title: 'Cómo iniciar',
+          body: 'Escríbenos por WhatsApp para contarnos brevemente qué buscas. Te indicaremos modalidad, disponibilidad y condiciones antes de agendar.',
+          points: [
+            'Atención 100% a distancia en español',
+            'Precio y condiciones informados antes de contratar',
+          ],
+        },
+      ],
+      pricingTitle: 'Información sobre precios',
+      pricingNote:
+        'El costo y la duración de la orientación espiritual personalizada se informan con claridad por WhatsApp antes de contratar.',
+      expectationsTitle: 'Acompañamiento consciente',
+      expectations:
+        'Espacio reflexivo y confidencial a distancia. No ofrecemos certezas absolutas ni sustituimos asesoría médica, psicológica, legal o financiera.',
+      localNote:
+        'Atención a distancia disponible para Houston, TX y todo Estados Unidos.',
+    },
+    prosperity: {
+      h1: 'Ritual de Prosperidad y Abundancia — Apertura de caminos económicos.',
+      intro: [
+        '¿Sientes que el dinero no fluye como esperas? ¿Trabajas constantemente, pero las oportunidades parecen no llegar? ¿Deseas abrir nuevos caminos para tu crecimiento económico y atraer una etapa de mayor abundancia?',
+        'En El Oráculo Dorado encontrarás un espacio espiritual dedicado a la prosperidad, la abundancia y la apertura de caminos económicos.',
+        'A través de trabajos esotéricos personalizados, buscamos acompañarte en la intención de liberar bloqueos energéticos, fortalecer tu mentalidad de abundancia y enfocar tus propósitos hacia nuevas oportunidades.',
+        'Tu camino hacia la abundancia comienza con una intención.',
+      ],
+      sections: [
+        {
+          title: 'Rituales de prosperidad y abundancia',
+          body: 'En distintas tradiciones esotéricas, los rituales de prosperidad se dedican a renovar la energía asociada al trabajo, el dinero y los proyectos personales. Cada trabajo se prepara a partir de tu situación y de la intención que deseas fortalecer.',
+          points: [
+            'Trabajo esotérico personalizado, no una fórmula genérica',
+            'Enfoque en la intención, la constancia y la claridad de tus propósitos',
+            'Símbolos tradicionales de prosperidad: velas, cristales, monedas y canela',
+          ],
+        },
+        {
+          title: 'Apertura de caminos económicos',
+          body: 'La apertura de caminos se asocia tradicionalmente con liberar estancamientos y bloqueos energéticos para enfocar tu atención en nuevas oportunidades laborales, comerciales o personales.',
+          points: [
+            'Acompañamiento en la intención de liberar bloqueos y cerrar etapas de estancamiento',
+            'Puede complementarse con una limpieza espiritual o una lectura de tarot',
+            'Recomendaciones simbólicas para sostener tu intención en el día a día',
+          ],
+        },
+        {
+          title: 'Cómo se consulta e informa el servicio',
+          body: 'El proceso comienza con una consulta por WhatsApp en la que nos cuentas qué deseas impulsar. Con base en ello te explicamos qué incluye el ritual y cuál es su costo exacto antes de contratar.',
+          points: [
+            'Atención 100% a distancia para Houston y todo Estados Unidos',
+            'Información transparente sobre alcance, duración y precio antes de decidir',
+            'Confidencialidad y trato cercano en todo momento',
+          ],
+        },
+      ],
+      pricingTitle: 'Transparencia comercial',
+      pricingNote:
+        'El Ritual de Prosperidad y Abundancia no tiene tarifas inventadas ni cargos sorpresa: te informamos el precio exacto y lo que incluye antes de contratar.',
+      expectationsTitle: 'Consulta previa por WhatsApp',
+      expectations:
+        'Cuéntanos qué área de tu vida económica deseas impulsar. Te explicaremos el enfoque tradicional disponible y su valor antes de comenzar.',
+      localNote:
+        'Práctica espiritual a distancia de carácter tradicional y simbólico. No garantiza ingresos ni resultados económicos y no sustituye asesoría financiera, legal o profesional.',
+      faqs: [
+        {
+          question: '¿Qué es un ritual de prosperidad y abundancia?',
+          answer:
+            'Es un trabajo esotérico tradicional dedicado a la intención de atraer prosperidad, liberar bloqueos energéticos y enfocar tus propósitos hacia nuevas oportunidades. En la consulta inicial te explicamos cómo se prepara en tu caso.',
+        },
+        {
+          question: '¿El ritual garantiza dinero o resultados económicos?',
+          answer:
+            'No. Es una práctica espiritual y simbólica que acompaña tu intención; no promete ingresos ni resultados concretos. Las decisiones económicas siguen dependiendo de ti y, si lo necesitas, de asesoría profesional.',
+        },
+        {
+          question: '¿Cuál es el precio del ritual de prosperidad?',
+          answer:
+            'El valor se informa de manera transparente en la consulta por WhatsApp antes de contratar, después de conocer tu situación y lo que deseas trabajar.',
         },
       ],
     },
   },
   faq: {
-    eyebrow: 'Un poco de claridad',
+    eyebrow: 'Información clara',
     title: 'Preguntas frecuentes',
     intro:
-      'Queremos que conozcas cómo funciona nuestro acompañamiento antes de dar el siguiente paso.',
+      'Resuelve tus dudas sobre nuestros servicios espirituales, precios oficiales de tarot, atención a distancia y consultas por WhatsApp.',
     items: [
       {
-        question: '¿Qué puedo esperar de una consulta?',
+        question: '¿Cómo funcionan los servicios a distancia?',
         answer:
-          'Un espacio de escucha y reflexión centrado en tus inquietudes. Te explicaremos la dinámica antes de comenzar y podrás decidir si deseas continuar.',
+          'Toda la orientación y los servicios se realizan a distancia sin necesidad de acudir presencialmente. El primer contacto es por WhatsApp, donde escuchamos tu situación, te explicamos el procedimiento y coordinamos disponibilidad.',
       },
       {
-        question: '¿Las lecturas predicen el futuro?',
+        question: '¿Cuáles son los precios de sus servicios?',
         answer:
-          'No ofrecemos predicciones infalibles. El tarot se utiliza como una herramienta simbólica para explorar perspectivas, no como una certeza sobre el futuro.',
+          'Las lecturas de tarot tienen precios fijos en dólares estadounidenses: Lectura Básica US$25 (15 min), Lectura Completa US$45 (30 min) y Lectura Profunda US$75 (60 min). Los amarres de amor y endulzamientos requieren cotización personalizada. En limpiezas espirituales y otros servicios informamos siempre el precio exacto antes de contratar.',
       },
       {
-        question: '¿Pueden garantizar un resultado o cambiar lo que siente otra persona?',
+        question: '¿Qué diferencia hay entre amarres de amor y endulzamientos?',
         answer:
-          'No. No prometemos resultados ni ofrecemos prácticas para controlar las decisiones o sentimientos de otras personas. Cada quien conserva su autonomía.',
+          'En la tradición espiritual, los endulzamientos se asocian con suavizar tensiones y fomentar la armonía afectiva, mientras que los amarres se consultan ante situaciones de vínculo o distanciamiento más complejas. En la consulta inicial te orientamos con claridad sobre cuál aplica a tu caso.',
       },
       {
-        question: '¿La consulta sustituye ayuda profesional?',
+        question: '¿Las lecturas de tarot predicen el futuro con certeza?',
         answer:
-          'No. El acompañamiento espiritual no reemplaza la atención de profesionales de salud, salud mental, asuntos legales o finanzas.',
+          'No. Las lecturas de tarot son espacios de orientación espiritual y reflexión personal. No constituyen predicciones infalibles ni garantizan resultados específicos.',
       },
       {
-        question: '¿Cómo puedo saber el precio y la disponibilidad?',
+        question: '¿Pueden controlar los sentimientos o decisiones de otra persona?',
         answer:
-          'Escríbenos mediante los canales disponibles para consultar detalles actualizados. No publicamos precios ni disponibilidad hasta confirmarlos contigo.',
+          'No. Trabajamos desde el respeto y la honestidad comercial: no afirmamos poder controlar los sentimientos, la voluntad o las decisiones de otras personas ni prometemos resultados garantizados.',
       },
       {
-        question: '¿Puedo consultar desde Houston, Texas?',
+        question: '¿Atienden a personas en Houston y en el resto de Estados Unidos?',
         answer:
-          'Escríbenos para confirmar si hay disponibilidad para tu zona y cuál es la modalidad. Este sitio no publica una dirección de atención presencial.',
+          'Sí. Brindamos atención a distancia en español para personas en Houston, Texas y en cualquier ciudad de Estados Unidos, iniciando siempre por WhatsApp.',
       },
       {
-        question: '¿Mi información se mantiene privada?',
+        question: '¿La consulta sustituye ayuda médica, psicológica o legal?',
         answer:
-          'Tratamos la información que compartes con respeto y discreción. No incluyas datos sensibles que no sean necesarios para tu consulta.',
+          'No. La orientación espiritual es una práctica tradicional y reflexiva que no reemplaza atención médica, psicológica, legal ni financiera.',
+      },
+      {
+        question: '¿Mi información se mantiene confidencial?',
+        answer:
+          'Sí. Tratamos tu consulta con absoluta discreción y respeto. No compartas datos sensibles que no sean necesarios para orientarte.',
       },
     ],
   },
   contact: {
     eyebrow: 'Estamos para escucharte',
-    title: 'Conversemos',
+    title: 'Inicia tu consulta',
     intro:
-      'Cuéntanos qué te gustaría explorar. Te responderemos con información clara sobre las opciones disponibles.',
-    formTitle: 'Envíanos un mensaje',
+      'Escríbenos por WhatsApp o correo para contarnos qué te gustaría explorar. Te responderemos con información clara sobre disponibilidad, procedimiento y condiciones.',
+    formTitle: 'Envíanos un mensaje por correo',
     name: 'Nombre',
     namePlaceholder: 'Tu nombre',
     email: 'Correo electrónico',
@@ -592,9 +794,9 @@ const es = {
     success: 'Se abrirá tu aplicación de correo para enviar el mensaje.',
     emailNotConfigured:
       'El formulario está validado, pero aún no se ha configurado un correo de recepción. Contáctanos por los canales que aparezcan disponibles.',
-    channelsTitle: 'También puedes encontrarnos',
+    channelsTitle: 'Canales de atención directa',
     channelsDescription:
-      'Elige el canal que prefieras para resolver tus dudas sobre los servicios.',
+      'El primer contacto más rápido es por WhatsApp. También puedes escribirnos por correo electrónico o seguirnos en redes.',
     whatsappUnavailable: 'WhatsApp estará disponible próximamente.',
     socialUnavailable: 'Este canal aún no está configurado.',
     required: 'Este campo es obligatorio.',
@@ -609,28 +811,57 @@ const es = {
       {
         title: 'Formulario de contacto',
         description:
-          'El formulario valida los campos en tu navegador. No envía ni guarda datos en este sitio. Si se configura un correo de recepción, prepara un mensaje en la aplicación de correo que elijas para que tú decidas si enviarlo.',
+          'El formulario valida los campos en tu navegador. No envía ni guarda datos en este sitio. Prepara un mensaje en la aplicación de correo que elijas hacia nuestro correo oficial para que tú decidas si enviarlo.',
       },
       {
-        title: 'Analítica y cookies',
+        title: 'Preferencias de cookies',
         description:
-          'Las etiquetas de Google Analytics, Google Tag Manager y Meta Pixel no se cargan salvo que se configuren sus identificadores. Antes de activar medición o cookies, el responsable del sitio debe revisar los requisitos de consentimiento y privacidad aplicables.',
+          'En tu primera visita mostramos un aviso para aceptar o rechazar la analítica opcional. Mientras no elijas, no se carga Google Tag Manager ni Google Analytics, y los cuatro indicadores de consentimiento de Google (almacenamiento de analítica, almacenamiento publicitario, datos de usuario para publicidad y personalización de anuncios) permanecen denegados. Tu elección se guarda en el almacenamiento local de este navegador, no en una cookie ni en nuestros servidores, y se aplica también a las demás pestañas abiertas del sitio. Puedes cambiarla o retirarla en cualquier momento desde «Configurar cookies», en el pie de página.',
       },
       {
-        title: 'Enlaces externos',
+        title: 'Analítica (Google Analytics 4)',
         description:
-          'Las fuentes tipográficas se sirven desde Google Fonts. Los enlaces a Facebook e Instagram te llevan a servicios de terceros, sujetos a sus propios avisos y prácticas de privacidad.',
+          'Si aceptas la analítica, el sitio carga Google Tag Manager, que administra Google Analytics 4. Los eventos propios del sitio son dos: la visita a cada página (ruta, título, dirección de la página y página anterior dentro del sitio) y el clic en un botón de WhatsApp (tipo de servicio, ubicación del botón y, en los paquetes de tarot, el nombre del paquete y su precio publicado en dólares). Un clic en WhatsApp se registra como intención de contacto, no como una compra. De la dirección de la página solo se conservan los parámetros de campañas publicitarias (por ejemplo utm_source, utm_campaign o gclid); los demás se eliminan, y se descartan los valores que contengan un correo electrónico o un número que pueda ser un teléfono. Si aceptas después de haber navegado, la primera visita registrada conserva los parámetros de campaña de la página por la que llegaste. Los eventos nunca incluyen tu teléfono, el número de destino, la dirección de WhatsApp ni el mensaje prellenado. Google Analytics puede guardar sus propias cookies (como _ga y _ga_*) y recopilar datos técnicos, como el tipo de dispositivo, el navegador y la ubicación aproximada.',
+      },
+      {
+        title: 'Eventos automáticos de Google Analytics',
+        description:
+          'Además, si aceptas la analítica, Google Analytics puede registrar por su cuenta estas interacciones: el inicio de la visita, si es la primera y el tiempo de permanencia; cuando llegas al final de una página; cuando empiezas a rellenar o envías el formulario de contacto (qué formulario es y el texto del botón, nunca lo que escribes en los campos); los clics para descargar archivos (nombre y dirección del archivo); la reproducción de vídeos de YouTube integrados (título y avance); y las búsquedas hechas en el sitio (términos buscados). Actualmente el sitio no tiene buscador, descargas ni vídeos, por lo que estos tres últimos no deberían producirse; si se añaden, también quedarán sujetos a tu consentimiento. Estos eventos tampoco se envían si no aceptas la analítica, y se detienen al retirarla.',
+      },
+      {
+        title: 'Retirar el consentimiento',
+        description:
+          'Si retiras la analítica, el sitio deja de enviar eventos de inmediato, actualiza el consentimiento de Google a denegado e intenta borrar las cookies de Google Analytics accesibles desde este dominio (_ga, _ga_*, _gid y _gat*). Si Google Tag Manager ya estaba cargado, permanece en la página hasta que la recargues, pero no recibe nuevos eventos del sitio. Mientras la analítica no esté autorizada, el sitio repite ese borrado en cada visita. Retirar el consentimiento no elimina los datos que ya se hayan enviado.',
+      },
+      {
+        title: 'Publicidad',
+        description:
+          'Actualmente el sitio no utiliza Meta Pixel ni otras etiquetas publicitarias. Por eso el aviso no ofrece una categoría de marketing. Los indicadores publicitarios de Google (almacenamiento publicitario, datos de usuario para publicidad y personalización de anuncios) permanecen siempre denegados: ninguna opción del aviso los autoriza. En cada visita, el sitio intenta borrar las cookies publicitarias accesibles (_gcl_*, _gac_*, _fbp y _fbc).',
+      },
+      {
+        title: 'Fuentes y enlaces externos',
+        description:
+          'Las fuentes tipográficas se sirven desde este mismo sitio, así que abrir las páginas no envía solicitudes a Google Fonts. Los enlaces a WhatsApp, Facebook e Instagram solo contactan esos servicios cuando los abres. El enlace de WhatsApp incluye nuestro número y un mensaje prellenado que puedes revisar antes de decidir si lo envías. Cada proveedor aplica sus propias prácticas de privacidad.',
       },
     ],
   },
+  notFound: {
+    seoTitle: 'Página no encontrada (404) | El Oráculo Dorado',
+    eyebrow: 'Error 404',
+    title: 'No encontramos esta página',
+    description:
+      'La dirección que buscas no existe o cambió de ubicación. Puedes volver al inicio o explorar directamente nuestros servicios espirituales.',
+    backHome: 'Volver al inicio',
+    exploreServices: 'Ver servicios',
+  },
   footer: {
     description:
-      'Un espacio de orientación espiritual, reflexión y conexión contigo.',
+      'Orientación espiritual a distancia, amarres de amor, endulzamientos, tarot y limpiezas espirituales para Houston y Estados Unidos.',
     navigation: 'Explora',
     connect: 'Conecta',
     copyright: 'Todos los derechos reservados.',
     disclaimer:
-      'El acompañamiento espiritual es reflexivo y no sustituye servicios profesionales.',
+      'Orientación espiritual y tradicional a distancia. No sustituye servicios profesionales.',
     socialFacebook: 'Facebook',
     socialInstagram: 'Instagram',
     privacy: 'Privacidad',
