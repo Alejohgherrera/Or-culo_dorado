@@ -191,6 +191,8 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
         </section>
       )}
 
+      {serviceKey === 'tarot' && <TarotDraw />}
+
       <section aria-labelledby="related-services-title" className="section service-related-section">
         <div className="container">
           <div className="section-heading">
@@ -210,8 +212,6 @@ export default function ServiceDetailPage({ serviceKey }: { serviceKey: ServiceK
           </div>
         </div>
       </section>
-
-      {serviceKey === 'tarot' && <TarotDraw />}
     </>
   );
 }
