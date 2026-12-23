@@ -59,6 +59,11 @@ const es = {
       description:
         'Inicia una consulta personalizada con El Oráculo Dorado por WhatsApp o correo. Atención a distancia en español para todo Estados Unidos.',
     },
+    analyticsTool: {
+      title: 'Oráculo Analytics: herramienta interna | El Oráculo Dorado',
+      description:
+        'Información sobre Oráculo Analytics, la herramienta privada que usa El Oráculo Dorado para consultar las estadísticas de su propio sitio web.',
+    },
     privacy: {
       title: 'Privacidad | El Oráculo Dorado',
       description:
@@ -1128,6 +1133,40 @@ const es = {
           'Las fuentes tipográficas se sirven desde este mismo sitio, así que abrir las páginas no envía solicitudes a Google Fonts. Los enlaces a WhatsApp, Facebook e Instagram solo contactan esos servicios cuando los abres. El enlace de WhatsApp incluye nuestro número y un mensaje prellenado que puedes revisar antes de decidir si lo envías. Cada proveedor aplica sus propias prácticas de privacidad.',
       },
     ],
+  },
+  // Note about the internal reporting tool. Describes only what the tool does today:
+  // read-only weekly reports from Google Analytics 4 and Search Console.
+  analyticsTool: {
+    eyebrow: 'Herramienta interna',
+    title: 'Oráculo Analytics',
+    intro:
+      'Oráculo Analytics es una herramienta privada que utiliza El Oráculo Dorado para consultar las estadísticas de este sitio web y preparar informes internos. No es un servicio ni un producto que se ofrezca al público.',
+    sections: [
+      {
+        title: 'Finalidad',
+        description:
+          'Reúne en un informe semanal los datos de visitas del sitio y su visibilidad en la búsqueda de Google. Sirve para entender cómo llegan los visitantes y qué páginas conviene mejorar.',
+      },
+      {
+        title: 'Qué información consulta',
+        description:
+          'Lee datos estadísticos agregados de Google Analytics 4, como visitas, sesiones y clics en los botones de WhatsApp, y de Google Search Console, como búsquedas, impresiones, clics, posición media y estado de indexación de las páginas del sitio. No obtiene nombres, teléfonos, correos ni mensajes de los visitantes.',
+      },
+      {
+        title: 'Acceso de solo lectura',
+        description:
+          'La herramienta solo tiene permiso para leer esos datos. No puede modificar la configuración de Google Analytics, de Google Search Console ni de ningún otro servicio, y no comparte los informes con terceros.',
+      },
+      {
+        title: 'Uso privado',
+        description:
+          'Solo la utiliza el equipo de El Oráculo Dorado, que autoriza el acceso con su propia cuenta de Google. No está abierta a otros usuarios y no solicita acceso a las cuentas de visitantes ni clientes.',
+      },
+    ],
+    privacyNote: 'El uso de datos de quienes visitan el sitio se explica en el',
+    privacyLink: 'Aviso de privacidad',
+    contactNote: 'Si tienes alguna pregunta sobre esta herramienta, escríbenos desde la página de',
+    contactLink: 'contacto',
   },
   notFound: {
     seoTitle: 'Página no encontrada (404) | El Oráculo Dorado',

@@ -2074,6 +2074,18 @@ img {
   line-height: 1.9;
 }
 
+/* Links in the note of the internal analytics tool page (/es/oraculo-analytics/). */
+.analytics-tool-note a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.analytics-tool-note a:hover,
+.analytics-tool-note a:focus-visible {
+  color: var(--ivory);
+}
+
 @media (max-width: 1020px) {
   .brand-story-copy {
     padding-inline: 46px;

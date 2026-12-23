@@ -7,9 +7,11 @@ const outputDirectory = resolve(projectRoot, 'dist');
 const manifest = JSON.parse(
   await readFile(resolve(projectRoot, 'src/i18n/routeManifest.json'), 'utf8'),
 );
+// Unlisted routes (noindex, not in the sitemap) are prerendered as well.
 const routes = [
   ...Object.values(manifest.routes),
   ...Object.values(manifest.serviceRoutes),
+  ...Object.values(manifest.unlistedRoutes ?? {}),
 ];
 
 if (new Set(routes).size !== routes.length) {
@@ -84,7 +86,7 @@ try {
     .replace(/<html lang="[^"]*">/, `<html lang="${notFound.language}">`);
   await writeFile(resolve(outputDirectory, '404.html'), notFoundDocument);
 
-  console.log(`Prerendered ${routes.length} Spanish routes.`);
+  console.log(`Prerendered ${routes.length} Spanish routes (${Object.keys(manifest.unlistedRoutes ?? {}).length} unlisted).`);
 } finally {
   await vite.close();
 }

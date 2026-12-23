@@ -15,5 +15,8 @@
     "cleansing": "/es/limpiezas-espirituales/",
     "spiritual": "/es/servicios/lecturas-espirituales",
     "prosperity": "/es/rituales-de-prosperidad/"
+  },
+  "unlistedRoutes": {
+    "analyticsTool": "/es/oraculo-analytics/"
   }
 }

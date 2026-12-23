@@ -1,5 +1,8 @@
 export type PageKey = 'home' | 'about' | 'services' | 'faq' | 'contact' | 'privacy';
-export type SeoPageKey = PageKey | ServiceKey;
+// Pages that exist and are prerendered but stay out of the menu, the sitemap and
+// search results (noindex), such as the note about the internal analytics tool.
+export type UnlistedPageKey = 'analyticsTool';
+export type SeoPageKey = PageKey | ServiceKey | UnlistedPageKey;
 export type TarotCardKey =
   | 'star'
   | 'highPriestess'
@@ -312,6 +315,16 @@ export interface Translation {
     title: string;
     intro: string;
     sections: { title: string; description: string }[];
+  };
+  analyticsTool: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    sections: { title: string; description: string }[];
+    privacyNote: string;
+    privacyLink: string;
+    contactNote: string;
+    contactLink: string;
   };
   notFound: {
     seoTitle: string;
