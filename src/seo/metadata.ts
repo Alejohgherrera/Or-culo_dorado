@@ -1,5 +1,5 @@
 import { contactConfig } from '../config/contact';
-import { canonicalSiteUrl, routes, serviceRoutes } from '../i18n/paths';
+import { canonicalSiteUrl, isUnlistedPage, routes, serviceRoutes, unlistedRoutes } from '../i18n/paths';
 import type { PageKey, SeoPageKey, ServiceKey, Translation } from '../i18n/types';
 
 export interface SeoMetaTag {
@@ -38,7 +38,9 @@ const withoutQuery = (url: string) => {
 };
 
 const getPagePaths = (page: SeoPageKey) =>
-  routes[page as PageKey] ?? serviceRoutes[page as ServiceKey];
+  isUnlistedPage(page)
+    ? unlistedRoutes[page]
+    : routes[page as PageKey] ?? serviceRoutes[page as ServiceKey];
 
 export function createPageSeoMetadata(
   page: SeoPageKey,
@@ -49,9 +51,11 @@ export function createPageSeoMetadata(
   const imageUrl = new URL('/cover.webp', `${siteUrl}/`).href;
   const logoUrl = new URL('/brand-mark.webp', `${siteUrl}/`).href;
   const pageMetadata = t.seo[page];
+  const unlisted = isUnlistedPage(page);
 
   const meta: SeoMetaTag[] = [
-    { attribute: 'name', key: 'robots', content: 'index,follow,max-image-preview:large' },
+    // Unlisted pages are informative notes, not services: kept out of search results.
+    { attribute: 'name', key: 'robots', content: unlisted ? 'noindex,follow' : 'index,follow,max-image-preview:large' },
     { attribute: 'name', key: 'description', content: pageMetadata.description },
     { attribute: 'property', key: 'og:site_name', content: t.brand.name },
     { attribute: 'property', key: 'og:title', content: pageMetadata.title },
@@ -109,7 +113,8 @@ export function createPageSeoMetadata(
   if (page === 'home') webPage.about = { '@id': organizationId };
   graph.push(webPage);
 
-  if (page !== 'home') {
+  // Unlisted pages have no menu entry, so they get no breadcrumb.
+  if (page !== 'home' && !unlisted) {
     const breadcrumbItems: Record<string, unknown>[] = [
       {
         '@type': 'ListItem',

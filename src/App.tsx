@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import AboutPage from './pages/AboutPage';
+import AnalyticsToolPage from './pages/AnalyticsToolPage';
 import ContactPage from './pages/ContactPage';
 import FaqPage from './pages/FaqPage';
 import HomePage from './pages/HomePage';
@@ -8,7 +9,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import PrivacyPage from './pages/PrivacyPage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
-import { routes, serviceRoutes } from './i18n/paths';
+import { routes, serviceRoutes, unlistedRoutes } from './i18n/paths';
 import type { ServiceKey } from './i18n/types';
 
 const serviceKeys = Object.keys(serviceRoutes) as ServiceKey[];
@@ -51,6 +52,7 @@ export default function App() {
         <Route path={routes.faq} element={<FaqPage />} />
         <Route path={routes.contact} element={<ContactPage />} />
         <Route path={routes.privacy} element={<PrivacyPage />} />
+        <Route path={unlistedRoutes.analyticsTool} element={<AnalyticsToolPage />} />
 
         {/* Legacy unprefixed redirects */}
         <Route path="/nosotros" element={<Navigate to={routes.about} replace />} />

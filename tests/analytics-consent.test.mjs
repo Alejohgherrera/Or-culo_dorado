@@ -1678,8 +1678,12 @@ test('78. Vercel envía las cabeceras de seguridad y la CSP sigue solo en Report
 
 test('79. Títulos de hasta 60 caracteres, descripciones de hasta 155 y logotipo ligero solo en la interfaz', async () => {
   const { default: es } = await import('../src/i18n/es.ts');
+  const manifest = JSON.parse(await readFile(new URL('../src/i18n/routeManifest.json', import.meta.url), 'utf8'));
+  const unlisted = Object.keys(manifest.unlistedRoutes ?? {});
   const pages = Object.entries(es.seo);
-  assert.equal(pages.length, 12);
+  // The 12 canonical pages plus the unlisted ones; every one keeps the length limits.
+  assert.equal(pages.filter(([page]) => !unlisted.includes(page)).length, 12);
+  assert.equal(pages.length, 12 + unlisted.length);
   for (const [page, { title, description }] of pages) {
     assert.ok(title.length <= 60, `${page}: título de ${title.length}`);
     assert.ok(description.length >= 100 && description.length <= 155, `${page}: descripción de ${description.length}`);
@@ -1695,4 +1699,24 @@ test('79. Títulos de hasta 60 caracteres, descripciones de hasta 155 y logotipo
   const { size: small } = await stat(new URL('../public/brand-mark-small.webp', import.meta.url));
   const { size: original } = await stat(new URL('../public/brand-mark.webp', import.meta.url));
   assert.ok(small < 30000 && small < original / 4, `${small} frente a ${original}`);
+});
+
+test('80. Las páginas no listadas se prerenderizan con noindex y quedan fuera del menú y del sitemap', async () => {
+  const manifest = JSON.parse(await readFile(new URL('../src/i18n/routeManifest.json', import.meta.url), 'utf8'));
+  assert.deepEqual(manifest.unlistedRoutes, { analyticsTool: '/es/oraculo-analytics/' });
+  const { default: es } = await import('../src/i18n/es.ts');
+  assert.ok(es.seo.analyticsTool.title.length <= 60);
+  const source = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
+  const [sitemap, prerender, header, footer, metadata, paths] = await Promise.all([
+    source('scripts/generate-sitemap.mjs'), source('scripts/prerender.mjs'),
+    source('src/components/Header.tsx'), source('src/components/Footer.tsx'),
+    source('src/seo/metadata.ts'), source('src/i18n/paths.ts'),
+  ]);
+  // noindex for unlisted pages, the usual robots value for the rest, and no breadcrumb.
+  assert.match(metadata, /content: unlisted \? 'noindex,follow' : 'index,follow,max-image-preview:large'/);
+  assert.match(metadata, /if \(page !== 'home' && !unlisted\)/);
+  assert.match(paths, /routeManifest\.unlistedRoutes/);
+  assert.doesNotMatch(sitemap, /unlistedRoutes/);
+  assert.match(prerender, /manifest\.unlistedRoutes/);
+  for (const file of [header, footer]) assert.doesNotMatch(file, /analyticsTool|oraculo-analytics/);
 });
